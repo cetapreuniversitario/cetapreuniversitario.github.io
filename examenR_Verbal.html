@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Simulador — Razonamiento Verbal | CETA Preuniversitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #f4f6fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #eef1f7;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #991b1b;
+      --accent-gold: #d97706;
+      --accent-gold-bg: rgba(217, 119, 6, 0.12);
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+    }
+
+    html.dark {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #131a26;
+      --bg-tertiary: #1b2434;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #283548;
+      --accent-red: #dc2626;
+      --accent-red-hover: #ef4444;
+      --accent-gold: #f59e0b;
+      --accent-gold-bg: rgba(245, 158, 11, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    /* Botones generales */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Pantalla de acceso */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, rgba(185, 28, 28, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.12), transparent 45%),
+                  var(--bg-primary);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fef08a;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .login-card h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .exam-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-color);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .spec-item strong {
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Header fijo del examen */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #facc15;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .student-info h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .student-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      color: var(--accent-gold);
+    }
+
+    .timer-box.warning {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Layout principal */
+    .main-container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Barra de estado del examen */
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .standard-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Encabezados de bloque temático dentro del flujo */
+    .section-divider {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.14), rgba(245, 158, 11, 0.08));
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 22px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-divider:first-child {
+      margin-top: 0;
+    }
+
+    .section-divider h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-divider span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Tarjetas de preguntas */
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .question-card.correct-card {
+      border-left: 4px solid var(--success);
+    }
+
+    .question-card.incorrect-card {
+      border-left: 4px solid var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+    }
+
+    .q-topic-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .reading-passage {
+      background-color: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-red);
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .reading-passage strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 0.93rem;
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.94rem;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: var(--accent-gold);
+    }
+
+    .option-label.selected {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold-bg);
+      font-weight: 600;
+    }
+
+    .option-label.locked {
+      cursor: not-allowed;
+    }
+
+    .option-label.is-correct {
+      border-color: var(--success) !important;
+      background-color: var(--success-bg) !important;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .option-label.is-wrong {
+      border-color: var(--danger) !important;
+      background-color: var(--danger-bg) !important;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .option-label input[type="radio"] {
+      display: none;
+    }
+
+    .feedback-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* Panel lateral derecho */
+    .sidebar-card {
+      position: sticky;
+      top: 78px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-summary {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-tertiary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b91c1c, #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-dot {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-dot.done {
+      background-color: var(--accent-gold);
+      color: #111827;
+      border-color: var(--accent-gold);
+    }
+
+    .nav-dot.res-ok {
+      background-color: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .nav-dot.res-bad {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Panel de resultados e IA */
+    #resultsPanel {
+      display: none;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .score-circle .big-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #facc15;
+      line-height: 1.1;
+    }
+
+    .score-circle span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .topic-stat {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .topic-stat h4 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .topic-stat .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .ai-box {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .ai-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ai-box-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-gold);
+    }
+
+    .ai-api-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ai-api-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .ai-content {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .locked-banner {
+      display: none;
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--danger);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INGRESO -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="brand-badge">CETA PREUNIVERSITARIO</div>
+      <h1>Simulador de Razonamiento Verbal</h1>
+      <p class="subtitle">Evaluación Estandarizada — Módulo Oficial (Temas 1 al 4)</p>
+
+      <div class="exam-specs">
+        <div class="spec-item">
+          <span>Reactivos</span>
+          <strong>80 Preguntas</strong>
+        </div>
+        <div class="spec-item">
+          <span>Puntaje</span>
+          <strong>80 Puntos</strong>
+        </div>
+        <div class="spec-item">
+          <span>Duración</span>
+          <strong>80 Minutos</strong>
+        </div>
+      </div>
+
+      <div id="loginError" class="error-msg"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="accessCode">Código de Acceso del Estudiante</label>
+          <input type="password" id="accessCode" class="form-control" placeholder="Ingresa tu código asignado" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          Ingresar al Examen
+        </button>
+      </form>
+
+      <div style="margin-top: 18px; display: flex; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="toggleTheme()" style="font-size: 0.82rem; padding: 7px 14px;">
+          🌓 Cambiar Modo Oscuro / Claro
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERFAZ DEL EXAMEN -->
+  <div id="examApp" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-title">
+          <div class="logo-box">CETA</div>
+          <div class="student-info">
+            <h2 id="studentNameDisplay">Estudiante</h2>
+            <span id="studentCodeDisplay">Código: ---</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div id="timerBox" class="timer-box" title="Tiempo restante">
+            ⏱️ <span id="timerDisplay">80:00</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleTheme()">
+            🌓 Modo
+          </button>
+          <button type="button" id="btnDownloadPdfTop" class="btn btn-gold" onclick="generateFullPDF()">
+            📄 Descargar PDF
+          </button>
+          <button type="button" id="btnFinishTop" class="btn btn-primary" onclick="confirmFinishExam()">
+            ✅ Finalizar Examen
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div>
+        <div id="lockedBanner" class="locked-banner">
+          🔒 Examen finalizado y bloqueado. No se permiten modificaciones en las respuestas.
+        </div>
+
+        <!-- PANEL DE RESULTADOS Y ANÁLISIS DE IA -->
+        <section id="resultsPanel">
+          <div class="results-header">
+            <div>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase;">Acta de Calificación Oficial</span>
+              <h2 id="resStudentName" style="font-size: 1.45rem; font-weight: 800; margin-top: 2px;">Estudiante</h2>
+              <p id="resReasonText" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;"></p>
+            </div>
+            <div class="score-circle">
+              <div class="big-score"><span id="resTotalScore" style="font-size: 2rem; opacity: 1;">0</span> / 80</div>
+              <span id="resPercentage">0.0% de acierto</span>
+            </div>
+          </div>
+
+          <div class="topic-breakdown" id="topicBreakdown"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" class="btn btn-gold" onclick="generateFullPDF()">
+              📥 Descargar Reporte Completo en PDF
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="runAIAnalysis()">
+              🤖 Regenerar Análisis Pedagógico con IA
+            </button>
+          </div>
+
+          <div class="ai-box">
+            <div class="ai-box-header">
+              <h3>✨ Análisis Psicopedagógico de IA Integrada</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Diagnóstico personalizado por bloque temático</span>
+            </div>
+            <div class="ai-api-row">
+              <input type="password" id="geminiApiKey" placeholder="Opcional: Pega tu API Key de Google Gemini para análisis generativo en vivo" />
+              <button type="button" class="btn btn-secondary" onclick="runAIAnalysis()" style="padding: 8px 14px; font-size: 0.83rem;">
+                Analizar con Gemini AI
+              </button>
+            </div>
+            <div id="aiAnalysisOutput" class="ai-content">
+              Finaliza el examen para generar el diagnóstico inteligente de fortalezas y áreas de mejora.
+            </div>
+          </div>
+        </section>
+
+        <!-- ENCABEZADO DEL EXAMEN COMPLETO -->
+        <div class="exam-banner">
+          <div class="exam-banner-title">
+            <span>📋 Examen Completo (80 Preguntas · 1 punto c/u)</span>
+          </div>
+          <span class="standard-pill" id="blockOrderBadge">Formato Estandarizado</span>
+        </div>
+
+        <!-- CONTENEDOR DE PREGUNTAS -->
+        <div id="questionsContainer"></div>
+      </div>
+
+      <!-- BARRA LATERAL DE NAVEGACIÓN -->
+      <aside class="sidebar-card">
+        <h3>Navegador de Reactivos</h3>
+        <div class="progress-summary">
+          Respondidas: <strong id="answeredCount">0</strong> de <strong>80</strong>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <button type="button" id="btnFinishSide" class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" onclick="confirmFinishExam()">
+          ✅ Finalizar y Calificar
+        </button>
+        <button type="button" class="btn btn-gold" style="width: 100%;" onclick="generateFullPDF()">
+          📄 Descargar PDF Completo
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONTROL DE ACCESO RESTRINGIDO
+    // =========================================================================
+    const AUTHORIZED_USERS = {
+      "MelinaCETA": "Melina Mercedes Cusme Rivas",
+      "ByronCETA": "Byron Serrano",
+      "AnrhonyCETA": "Anrhony Maubricio Barberan Cusme",
+      "admin": "Admin"
+    };
+
+    // =========================================================================
+    // 2. BANCO ESTANDARIZADO DE 80 PREGUNTAS (4 PRIMEROS TEMAS DEL MÓDULO)
+    //    20 Sinónimos + 20 Antónimos + 20 Analogías + 20 Comprensión Lectora
+    // =========================================================================
+    const RAW_QUESTION_BANK = [
+      // --- TEMA 1: SINÓNIMOS (20 ejercicios) ---
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: DILIGENTE", options: ["Perezoso", "Aplicado", "Descuidado", "Negligente"], answer: 1, explanation: "Diligente significa cuidadoso, activo y aplicado al realizar una tarea." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: EFÍMERO", options: ["Eterno", "Duradero", "Pasajero", "Permanente"], answer: 2, explanation: "Efímero refiere a aquello que dura poco tiempo o es pasajero." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: HOSTIL", options: ["Amistoso", "Cordial", "Adverso", "Agradable"], answer: 2, explanation: "Hostil significa contrario, enemigo o adverso." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: PERSUADIR", options: ["Convencer", "Rechazar", "Ignorar", "Contradecir"], answer: 0, explanation: "Persuadir es inducir o convencer a alguien con razones." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: ADVERSIDAD", options: ["Ventaja", "Dificultad", "Éxito", "Beneficio"], answer: 1, explanation: "Adversidad hace referencia a una situación desfavorable o dificultad." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: MITIGAR", options: ["Agravar", "Intensificar", "Disminuir", "Aumentar"], answer: 2, explanation: "Mitigar equivale a moderar, aplacar o disminuir el rigor de algo." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: VERAZ", options: ["Falso", "Sincero", "Engañoso", "Mentiroso"], answer: 1, explanation: "Veraz es quien dice, usa o profesa siempre la verdad (sincero)." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: OBSOLETO", options: ["Moderno", "Actual", "Anticuado", "Innovador"], answer: 2, explanation: "Obsoleto significa poco usado, anticuado o inadecuado a las circunstancias actuales." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: IDÓNEO", options: ["Inadecuado", "Apropiado", "Incapaz", "Deficiente"], answer: 1, explanation: "Idóneo designa a alguien o algo adecuado y apropiado para una función." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: SAGAZ", options: ["Astuto", "Ingenuo", "Torpe", "Despistado"], answer: 0, explanation: "Sagaz significa astuto, prudente y que prevé las cosas." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: PERSPICAZ", options: ["Ingenuo", "Agudo", "Desatento", "Torpe"], answer: 1, explanation: "Perspicaz refiere a un ingenio agudo y penetrativo." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: RETICENTE", options: ["Reservado", "Comunicativo", "Expresivo", "Entusiasta"], answer: 0, explanation: "Reticente es quien se muestra reservado o desconfiado al expresarse." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: LACÓNICO", options: ["Extenso", "Breve", "Detallado", "Prolongado"], answer: 1, explanation: "Lacónico significa breve, conciso y compendioso." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: CONSPICUO", options: ["Oculto", "Desconocido", "Destacado", "Insignificante"], answer: 2, explanation: "Conspicuo significa ilustre, visible, sobresaliente o destacado." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: INEXORABLE", options: ["Flexible", "Implacable", "Compasivo", "Tolerante"], answer: 1, explanation: "Inexorable es aquello que no se puede evitar ni detener; implacable." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: PRÍSTINO", options: ["Antiguo", "Original", "Deteriorado", "Usado"], answer: 1, explanation: "Prístino significa antiguo, primero, primitivo u original." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: ACIAGO", options: ["Feliz", "Desafortunado", "Favorable", "Venturoso"], answer: 1, explanation: "Aciago significa infeliz, desgraciado o desafortunado." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: PARSIMONIA", options: ["Rapidez", "Lentitud", "Violencia", "Energía"], answer: 1, explanation: "Parsimonia equivale a calma, lentitud o sosiego en el modo de actuar." },
+      { topic: "Sinónimos", prompt: "Seleccione el sinónimo de: FÚTIL", options: ["Importante", "Trivial", "Fundamental", "Esencial"], answer: 1, explanation: "Fútil es aquello de poco aprecio o importancia (trivial)." },
+      { topic: "Sinónimos", prompt: "En la oración: 'La explicación del profesor fue diáfana', el sinónimo de DIÁFANA es:", options: ["Confusa", "Clara", "Oscura", "Ambigua"], answer: 1, explanation: "Diáfano en sentido figurado significa claro, limpio y comprensible." },
+
+      // --- TEMA 2: ANTÓNIMOS (20 ejercicios) ---
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: ABUNDANTE", options: ["Numeroso", "Excesivo", "Escaso", "Suficiente"], answer: 2, explanation: "Lo opuesto a abundante (gran cantidad) es escaso (poca cantidad)." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: VALIENTE", options: ["Audaz", "Intrépido", "Cobarde", "Decidido"], answer: 2, explanation: "Cobarde expresa falta de ánimo y valor, opuesto a valiente." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: DILIGENTE", options: ["Aplicado", "Responsable", "Perezoso", "Cuidadoso"], answer: 2, explanation: "Perezoso es el antónimo directo de diligente y trabajador." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: EFÍMERO", options: ["Pasajero", "Breve", "Duradero", "Momentáneo"], answer: 2, explanation: "Frente a lo fugaz o efímero, lo contrario es duradero." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: HOSTIL", options: ["Agresivo", "Adverso", "Amistoso", "Violento"], answer: 2, explanation: "Amistoso denota afinidad y buen trato, opuesto a hostil." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: SERENO", options: ["Tranquilo", "Calmado", "Agitado", "Pacífico"], answer: 2, explanation: "Agitado o alterado es lo contrario de sereno y apacible." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: HUMILDE", options: ["Sencillo", "Modesto", "Soberbio", "Respetuoso"], answer: 2, explanation: "Soberbio expresa altivez y arrogancia, opuesto a humilde." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: PERSUADIR", options: ["Convencer", "Disuadir", "Motivar", "Aconsejar"], answer: 1, explanation: "Disuadir significa inducir a alguien a desistir de un propósito." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: OBSOLETO", options: ["Anticuado", "Viejo", "Moderno", "Pasado"], answer: 2, explanation: "Moderno o actual se opone a lo anticuado u obsoleto." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: IDÓNEO", options: ["Apropiado", "Adecuado", "Incompetente", "Capaz"], answer: 2, explanation: "Incompetente o inepto se opone a quien es idóneo." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: SAGAZ", options: ["Astuto", "Perspicaz", "Ingenuo", "Inteligente"], answer: 2, explanation: "Ingenuo denota candor y falta de malicia frente a la astucia del sagaz." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: MITIGAR", options: ["Reducir", "Suavizar", "Agravar", "Disminuir"], answer: 2, explanation: "Agravar es hacer más pesado o intenso un mal, opuesto a mitigar." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: CONSPICUO", options: ["Destacado", "Notable", "Oculto", "Sobresaliente"], answer: 2, explanation: "Oculto o inadvertido es lo opuesto a visible y conspicuo." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: LACÓNICO", options: ["Breve", "Conciso", "Extenso", "Sucinto"], answer: 2, explanation: "Extenso o prolijo se opone a la brevedad del estilo lacónico." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: PRÍSTINO", options: ["Original", "Puro", "Deteriorado", "Intacto"], answer: 2, explanation: "Deteriorado o alterado se opone al estado puro y original de lo prístino." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: ECUÁNIME", options: ["Imparcial", "Justo", "Parcial", "Equitativo"], answer: 2, explanation: "Parcial indica falta de neutralidad, opuesto a ecuánime." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: FÚTIL", options: ["Trivial", "Insignificante", "Importante", "Intrascendente"], answer: 2, explanation: "Importante es lo opuesto a fútil o carente de relevancia." },
+      { topic: "Antónimos", prompt: "Seleccione el antónimo de: CONTUMAZ", options: ["Persistente", "Obstinado", "Dócil", "Tenaz"], answer: 2, explanation: "Dócil y obediente se oponen a la terquedad del contumaz." },
+      { topic: "Antónimos", prompt: "En la oración: 'El joven fue LOCUAZ durante la entrevista', el antónimo de LOCUAZ es:", options: ["Hablador", "Comunicativo", "Callado", "Expresivo"], answer: 2, explanation: "Locuaz es quien habla mucho; su opuesto es callado o taciturno." },
+      { topic: "Antónimos", prompt: "En la oración: 'El candidato fue EXPLÍCITO en su respuesta', el antónimo de EXPLÍCITO es:", options: ["Claro", "Directo", "Implícito", "Evidente"], answer: 2, explanation: "Implícito es aquello que está incluido sin expresarse abiertamente." },
+
+      // --- TEMA 3: ANALOGÍAS (20 ejercicios) ---
+      { topic: "Analogías", prompt: "LIBRO : LEER ::", options: ["Lápiz : escribir", "Mesa : dormir", "Zapato : comer", "Ventana : correr"], answer: 0, explanation: "Relación objeto - función principal: el libro sirve para leer como el lápiz para escribir." },
+      { topic: "Analogías", prompt: "MÉDICO : HOSPITAL ::", options: ["Profesor : escuela", "Agricultor : avión", "Cocinero : biblioteca", "Alumno : farmacia"], answer: 0, explanation: "Relación agente - lugar de trabajo: el médico labora en el hospital y el profesor en la escuela." },
+      { topic: "Analogías", prompt: "PÁGINA : LIBRO ::", options: ["Rueda : automóvil", "Motor : gasolina", "Árbol : bosque", "Casa : ciudad"], answer: 0, explanation: "Relación parte - todo estructural: la página integra el libro como la rueda al automóvil." },
+      { topic: "Analogías", prompt: "MARTILLO : CLAVO ::", options: ["Tijera : papel", "Libro : lápiz", "Mesa : silla", "Puerta : ventana"], answer: 0, explanation: "Relación herramienta - objeto sobre el que actúa." },
+      { topic: "Analogías", prompt: "VACA : TERNERO ::", options: ["Oveja : cordero", "Perro : gato", "Gallina : caballo", "León : tigre"], answer: 0, explanation: "Relación progenitor - cría." },
+      { topic: "Analogías", prompt: "SEMILLA : ÁRBOL ::", options: ["Huevo : ave", "Agua : vaso", "Libro : página", "Casa : puerta"], answer: 0, explanation: "Relación origen - ser desarrollado." },
+      { topic: "Analogías", prompt: "PINTOR : PINCEL ::", options: ["Escritor : pluma", "Médico : hospital", "Alumno : escuela", "Agricultor : campo"], answer: 0, explanation: "Relación profesional - instrumento de trabajo." },
+      { topic: "Analogías", prompt: "HAMBRE : COMER ::", options: ["Sed : beber", "Sueño : caminar", "Frío : correr", "Cansancio : estudiar"], answer: 0, explanation: "Relación necesidad fisiológica - acción que la satisface." },
+      { topic: "Analogías", prompt: "LLAVE : PUERTA ::", options: ["Contraseña : computadora", "Libro : biblioteca", "Zapato : pie", "Mesa : silla"], answer: 0, explanation: "Relación medio de acceso - sistema o espacio protegido." },
+      { topic: "Analogías", prompt: "PIEL : CUERPO ::", options: ["Corteza : árbol", "Hoja : bosque", "Agua : río", "Techo : casa"], answer: 0, explanation: "Relación cubierta protectora externa - organismo." },
+      { topic: "Analogías", prompt: "SOLDADO : EJÉRCITO ::", options: ["Jugador : equipo", "Médico : enfermedad", "Profesor : examen", "Libro : biblioteca"], answer: 0, explanation: "Relación elemento individual - conjunto organizado." },
+      { topic: "Analogías", prompt: "ORO : METAL ::", options: ["Rosa : flor", "Perro : animal", "Manzana : fruta", "Todas las anteriores"], answer: 3, explanation: "Todas representan la relación especie - género." },
+      { topic: "Analogías", prompt: "PRÓLOGO : LIBRO ::", options: ["Introducción : discurso", "Final : comienzo", "Índice : palabra", "Título : capítulo"], answer: 0, explanation: "Relación parte inicial preliminar - obra completa." },
+      { topic: "Analogías", prompt: "CAUSA : EFECTO ::", options: ["Esfuerzo : resultado", "Libro : página", "Médico : hospital", "Agua : vaso"], answer: 0, explanation: "Relación causalidad directa." },
+      { topic: "Analogías", prompt: "PULMÓN : RESPIRACIÓN ::", options: ["Corazón : circulación", "Estómago : pensamiento", "Cerebro : digestión", "Ojo : audición"], answer: 0, explanation: "Relación órgano vital - función fisiológica." },
+      { topic: "Analogías", prompt: "JUEZ : SENTENCIA ::", options: ["Médico : diagnóstico", "Alumno : escuela", "Libro : lectura", "Agricultor : campo"], answer: 0, explanation: "Relación autoridad o especialista - dictamen profesional." },
+      { topic: "Analogías", prompt: "BRÚJULA : ORIENTACIÓN ::", options: ["Termómetro : temperatura", "Reloj : distancia", "Balanza : tiempo", "Microscopio : peso"], answer: 0, explanation: "Relación instrumento de medición - magnitud o función." },
+      { topic: "Analogías", prompt: "MÚSICA : OÍDO ::", options: ["Pintura : vista", "Perfume : tacto", "Comida : oído", "Libro : gusto"], answer: 0, explanation: "Relación manifestación artística - sentido receptor." },
+      { topic: "Analogías", prompt: "PREGUNTA : RESPUESTA ::", options: ["Problema : solución", "Camino : automóvil", "Libro : biblioteca", "Médico : hospital"], answer: 0, explanation: "Relación planteamiento - resolución." },
+      { topic: "Analogías", prompt: "OVEJA : LANA :: gusano de seda : ?", options: ["Miel", "Leche", "Seda", "Algodón"], answer: 2, explanation: "Relación animal productor - fibra obtenida." },
+
+      // --- TEMA 4: COMPRENSIÓN LECTORA (20 ejercicios) ---
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Estructura funcional de la comunicación",
+        passage: "En todo acto comunicativo intervienen elementos fundamentales: el emisor es quien produce y transmite el mensaje con una intención comunicativa; el mensaje es la información o idea transmitida; y el receptor es quien recibe e interpreta dicho mensaje.",
+        prompt: "¿Cuál es la función específica del receptor dentro del proceso comunicativo?",
+        options: ["Producir e iniciar la transmisión de ideas", "Recibir e interpretar el mensaje enviado por el emisor", "Codificar señales sonoras únicamente", "Sustituir la intención del emisor"],
+        answer: 1,
+        explanation: "Según el módulo, el receptor es la persona que recibe e interpreta el mensaje enviado por el emisor."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Definición de Comprensión Lectora",
+        passage: "La comprensión lectora no se limita a reconocer palabras o leerlas en voz alta, sino que implica entender, interpretar, analizar y reflexionar sobre el mensaje del autor, permitiendo además realizar inferencias a partir de las pistas del texto.",
+        prompt: "¿Qué significa 'hacer inferencias' durante la lectura?",
+        options: ["Memorizar literalmente cada párrafo", "Deducir información que no está escrita expresamente usando pistas del texto", "Ignorar el contexto de las palabras desconocidas", "Confundir las opiniones del autor con datos exactos"],
+        answer: 1,
+        explanation: "Inferir consiste en obtener información implícita deduciéndola a partir de los indicios que ofrece el texto."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Niveles de información en un texto",
+        passage: "La información de un texto se organiza jerárquicamente en tres niveles: la idea principal (expresa el tema central más importante), las ideas secundarias (explican, complementan o amplían la idea principal) y las informaciones puntuales o de tercer orden (datos concretos, fechas o ejemplos).",
+        prompt: "¿A qué pregunta responde generalmente la idea principal de un párrafo?",
+        options: ["¿Cuántos ejemplos se mencionan?", "¿De qué trata principalmente el texto?", "¿En qué fecha ocurrió el suceso?", "¿Qué palabras son sinónimas?"],
+        answer: 1,
+        explanation: "La idea principal resume el contenido fundamental y responde a la pregunta: ¿De qué trata principalmente el texto?"
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Niveles de información en un texto",
+        passage: "Dentro de la pirámide estructural del texto, las ideas secundarias sostienen la idea central, mientras que las informaciones de tercer orden aportan datos específicos como cifras, nombres propios o casos ilustrativos.",
+        prompt: "Si un texto afirma que 'Leer 20 minutos al día ayuda a formar el hábito lector', esta afirmación corresponde a:",
+        options: ["Una idea principal", "Una información puntual o detalle de tercer orden", "Un elemento externo ajeno al texto", "La conclusión general de toda obra literaria"],
+        answer: 1,
+        explanation: "Los datos concretos y cifras específicas (como '20 minutos al día') constituyen informaciones puntuales o detalles."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 1: El cuidado del agua",
+        passage: "El agua es un recurso indispensable para la vida de las personas, los animales y las plantas. Sin embargo, muchas veces la desperdiciamos al dejar los grifos abiertos o al utilizar más agua de la necesaria. Para cuidar este recurso, podemos cerrar el grifo mientras nos cepillamos los dientes, reparar las fugas y reutilizar el agua cuando sea posible.",
+        prompt: "¿Cuál es la idea principal del texto?",
+        options: ["El agua solo es necesaria para las personas", "Es importante cuidar y no desperdiciar el agua", "Los grifos deben permanecer abiertos", "El agua se utiliza solamente para limpiar"],
+        answer: 1,
+        explanation: "El texto gira en torno a la necesidad indispensable del agua y la importancia de cuidarla evitando su desperdicio."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 2: Los beneficios de leer",
+        passage: "Leer es una actividad que ayuda a desarrollar la imaginación y ampliar los conocimientos. Cuando una persona lee con frecuencia, aprende nuevas palabras y mejora su capacidad para comprender diferentes textos. Además, permite conocer lugares y culturas sin necesidad de viajar. Por estas razones, leer unos minutos cada día puede convertirse en un hábito muy beneficioso.",
+        prompt: "¿Qué consecuencia positiva se deduce de convertir la lectura en un hábito diario?",
+        options: ["Se elimina la necesidad de estudiar otras materias", "Se amplía el vocabulario, la imaginación y la comprensión textual", "Se vuelve obligatorio viajar a otros países", "Se reduce el interés por diversas culturas"],
+        answer: 1,
+        explanation: "El texto señala explícitamente que la lectura frecuente desarrolla la imaginación, amplía conocimientos y mejora el vocabulario."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 3: Los árboles y el medioambiente",
+        passage: "Los árboles cumplen una función muy importante en el cuidado del medio ambiente. Producen oxígeno, ayudan a reducir la contaminación y proporcionan refugio a muchos animales. También ofrecen sombra y ayudan a mantener la humedad del suelo.",
+        prompt: "¿Cuál de los siguientes enunciados funciona como idea secundaria que apoya el rol ecológico de los árboles?",
+        options: ["Los árboles producen oxígeno y reducen la contaminación", "Los muebles de madera son costosos", "Los bosques solo existen en zonas frías", "La humedad del suelo impide el crecimiento vegetal"],
+        answer: 0,
+        explanation: "La producción de oxígeno y reducción de contaminación explican por qué los árboles son esenciales para el medioambiente."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 4: Las abejas",
+        passage: "Las abejas son insectos muy importantes para la naturaleza. Al visitar las flores para recoger néctar y polen, transportan polen de una flor a otra. Este proceso permite que muchas plantas puedan reproducirse y producir frutos y semillas. Además, producen miel y cera aprovechadas por las personas.",
+        prompt: "¿Por qué son fundamentales las abejas para la reproducción de las plantas?",
+        options: ["Porque consumen todas las semillas", "Porque transportan polen de una flor a otra al recoger néctar", "Porque producen cera exclusivamente para las flores", "Porque evitan que las plantas den frutos"],
+        answer: 1,
+        explanation: "El transporte de polen entre flores (polinización) permite que las plantas se reproduzcan y generen frutos y semillas."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 5: La alimentación saludable",
+        passage: "Una alimentación saludable es fundamental para mantener nuestro cuerpo en buenas condiciones. Comer frutas y verduras proporciona vitaminas y minerales necesarios para el organismo. También es importante consumir suficiente agua y evitar el exceso de alimentos con mucha azúcar, sal o grasa.",
+        prompt: "De acuerdo con la lectura, ¿qué debemos evitar consumir en exceso para mantener una dieta equilibrada?",
+        options: ["Frutas y verduras frescas", "Vitaminas y minerales esenciales", "Alimentos con mucha azúcar, sal o grasa", "Agua potable durante el día"],
+        answer: 2,
+        explanation: "El texto recomienda evitar el exceso de productos altos en azúcar, sal o grasa."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 6: El reciclaje",
+        passage: "Reciclar consiste en aprovechar materiales que ya han sido utilizados para convertirlos en nuevos productos. El papel, el cartón, el vidrio y algunos tipos de plástico pueden reciclarse. Para facilitar este proceso, es necesario separar correctamente los residuos y depositarlos en los recipientes correspondientes.",
+        prompt: "¿Cuál es un requisito indispensable para facilitar el proceso de reciclaje?",
+        options: ["Mezclar todos los desechos en un solo contenedor", "Separar correctamente los residuos y depositarlos en sus recipientes", "Incinerar el papel y el cartón antes de clasificarlos", "Utilizar únicamente envases no reutilizables"],
+        answer: 1,
+        explanation: "La separación adecuada de los residuos en los recipientes correspondientes facilita su transformación en nuevos productos."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 7: Los volcanes",
+        passage: "Los volcanes son estructuras de la Tierra por las que pueden salir lava, gases y cenizas desde el interior del planeta. Las erupciones volcánicas pueden transformar el paisaje y representar un peligro para las poblaciones cercanas. Sin embargo, los materiales volcánicos también pueden enriquecer los suelos y favorecer la agricultura.",
+        prompt: "¿Qué aspecto positivo presentan los materiales volcánicos según el texto?",
+        options: ["Detienen toda actividad agrícola", "Enriquecen los suelos y favorecen la agricultura", "Eliminan los gases de la atmósfera", "Impiden el cambio del paisaje natural"],
+        answer: 1,
+        explanation: "A pesar del peligro de las erupciones, los materiales expulsados aportan minerales que enriquecen los suelos agrícolas."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 10: La importancia de dormir",
+        passage: "Dormir bien es necesario para mantener una buena salud. Durante el sueño, el cuerpo y el cerebro realizan procesos importantes para recuperarse del cansancio. Mantener horarios regulares y evitar el uso excesivo de dispositivos electrónicos antes de dormir puede ayudar a conseguir un descanso adecuado.",
+        prompt: "¿Qué recomendación plantea el autor para lograr un descanso adecuado?",
+        options: ["Usar dispositivos electrónicos justo antes de acostarse", "Mantener horarios regulares y limitar pantallas antes de dormir", "Dormir únicamente durante el día", "Evitar la recuperación cerebral nocturna"],
+        answer: 1,
+        explanation: "El texto sugiere mantener horarios regulares y evitar el uso excesivo de dispositivos electrónicos antes de dormir."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 12: El ahorro de energía",
+        passage: "Ahorrar energía es una forma sencilla de cuidar el medio ambiente y reducir los gastos del hogar. Para conseguirlo, podemos apagar las luces cuando no las necesitamos, desconectar los aparatos eléctricos y aprovechar la luz natural durante el día.",
+        prompt: "¿Qué doble beneficio produce el ahorro de energía eléctrica en el hogar?",
+        options: ["Aumenta el consumo y encarece las facturas", "Cuida el medio ambiente y reduce los gastos del hogar", "Sustituye la luz natural por focos encendidos", "Daña los electrodomésticos desconectados"],
+        answer: 1,
+        explanation: "El ahorro energético protege el entorno natural y disminuye el gasto económico doméstico."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 14: El cuidado de los océanos",
+        passage: "Los océanos cubren gran parte de la superficie de nuestro planeta y son el hogar de miles de especies. Sin embargo, la contaminación causada por plásticos, petróleo y otros residuos amenaza la vida marina. Para proteger los océanos debemos reducir el uso de plásticos y evitar arrojar basura.",
+        prompt: "¿Cuál es la principal amenaza contra la vida marina señalada en el fragmento?",
+        options: ["La extensión de la superficie oceánica", "La contaminación causada por plásticos, petróleo y otros residuos", "Las actividades de limpieza costera", "La diversidad de especies acuáticas"],
+        answer: 1,
+        explanation: "Plásticos, petróleo y otros desechos constituyen los agentes contaminantes que amenazan los ecosistemas marinos."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 16: La bicicleta",
+        passage: "La bicicleta es un medio de transporte económico y beneficioso para la salud. Al utilizarla, las personas realizan actividad física y pueden desplazarse sin producir contaminación por combustibles. Además, ocupa poco espacio y resulta ideal para distancias cortas.",
+        prompt: "¿Por qué la bicicleta contribuye a mejorar las ciudades?",
+        options: ["Porque consume combustibles fósiles limpios", "Porque permite desplazarse sin emitir contaminación por combustibles y ocupa poco espacio", "Porque está diseñada exclusivamente para viajes intercontinentales", "Porque reemplaza la actividad física"],
+        answer: 1,
+        explanation: "Su uso fomenta el ejercicio, no emite gases contaminantes por combustible y optimiza el espacio urbano."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 18: La música",
+        passage: "La música forma parte de la vida cotidiana de muchas personas. Escuchar música puede ayudar a relajarse y mejorar el estado de ánimo. Además, aprender a tocar un instrumento permite desarrollar habilidades como la concentración, la disciplina y la memoria.",
+        prompt: "¿Qué habilidades cognitivas y formativas se desarrollan al aprender a tocar un instrumento musical?",
+        options: ["Únicamente la fuerza física", "La concentración, la disciplina y la memoria", "La evasión de toda actividad cotidiana", "La pérdida del estado de ánimo"],
+        answer: 1,
+        explanation: "El texto destaca que ejecutar un instrumento fortalece la concentración, la disciplina y la memoria."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 20: La lluvia",
+        passage: "La lluvia es una parte importante del ciclo del agua y resulta necesaria para la vida, pues mantiene los niveles de ríos y lagos. Sin embargo, cuando las precipitaciones son demasiado intensas pueden producir inundaciones y deslizamientos de tierra. Por eso, es importante respetar las zonas de riesgo.",
+        prompt: "¿Qué contraste presenta el texto respecto a la lluvia?",
+        options: ["Nunca beneficia a los ríos ni a las plantas", "Es vital para el ciclo del agua, pero en exceso puede provocar inundaciones y deslizamientos", "Solo ocurre en zonas de riesgo", "Impide el crecimiento de la vegetación"],
+        answer: 1,
+        explanation: "Se expone tanto su función indispensable en el ciclo hidrológico como los riesgos de precipitaciones extremas."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 25: Los delfines",
+        passage: "Los delfines son animales marinos conocidos por su inteligencia y comportamiento social. Viven generalmente en grupos y se comunican mediante diferentes sonidos, los cuales también emplean para orientarse bajo el agua. Necesitan salir a la superficie para respirar, ya que son mamíferos y no peces.",
+        prompt: "¿Por qué razón los delfines deben salir periódicamente a la superficie del mar?",
+        options: ["Porque carecen de inteligencia social", "Porque son mamíferos y necesitan respirar aire", "Porque no pueden emitir sonidos bajo el agua", "Porque son peces de agua dulce"],
+        answer: 1,
+        explanation: "Al ser mamíferos con respiración pulmonar, requieren subir a la superficie para tomar oxígeno."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 31: La energía solar",
+        passage: "La energía solar se obtiene de la radiación del Sol y los paneles solares permiten convertirla en electricidad. Una de sus ventajas es que utiliza una fuente renovable y produce poca contaminación durante su funcionamiento, ayudando a disminuir el uso de combustibles fósiles.",
+        prompt: "¿Cuál es la función de los paneles solares descrita en el texto?",
+        options: ["Incrementar el consumo de combustibles fósiles", "Aprovechar la radiación solar y convertirla en electricidad", "Almacenar contaminación atmosférica", "Sustituir la radiación del Sol"],
+        answer: 1,
+        explanation: "Los paneles fotovoltaicos transforman la radiación solar en energía eléctrica limpia."
+      },
+      {
+        topic: "Comprensión Lectora",
+        passageTitle: "Ejercicio 34: Las mariposas",
+        passage: "Las mariposas ayudan a transportar polen de una planta a otra. Su vida comienza como un huevo, del que nace una oruga que posteriormente forma una crisálida. Después de un tiempo, emerge la mariposa adulta. Estos cambios forman parte de un proceso llamado metamorfosis.",
+        prompt: "¿Cuál es la secuencia correcta del ciclo de vida de la mariposa (metamorfosis)?",
+        options: ["Crisálida → huevo → mariposa adulta → oruga", "Huevo → oruga → crisálida → mariposa adulta", "Oruga → huevo → mariposa adulta → crisálida", "Mariposa adulta → crisálida → huevo → oruga"],
+        answer: 1,
+        explanation: "El ciclo biológico descrito sigue el orden: huevo, oruga, crisálida y mariposa adulta."
+      }
+    ];
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL Y ESTANDARIZACIÓN POR BLOQUES
+    // =========================================================================
+    const TOTAL_EXAM_SECONDS = 80 * 60; // 80 minutos exactos
+    let currentUser = null;
+    let examQuestions = [];      // 80 preguntas con orden estandarizado por sesión
+    let orderedTopicNames = [];  // Orden de los 4 temas en la sesión actual
+    let userAnswers = new Array(80).fill(null);
+    let remainingSeconds = TOTAL_EXAM_SECONDS;
+    let timerInterval = null;
+    let isExamFinished = false;
+    let finishReason = "";
+
+    // Algoritmo Fisher-Yates para permutación uniforme
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Genera un examen estandarizado:
+     * - Mantiene intactas las 80 preguntas exactas del módulo (20 por cada uno de los 4 temas).
+     * - Mantiene intacto el orden original de las opciones (A, B, C, D) de cada pregunta.
+     * - Únicamente cambia de posición el orden de los 4 temas y el orden de las preguntas dentro de cada tema.
+     */
+    function buildStandardizedExam() {
+      const topicNames = ["Sinónimos", "Antónimos", "Analogías", "Comprensión Lectora"];
+      orderedTopicNames = shuffleArray(topicNames);
+
+      const finalQuestions = [];
+      let sequentialId = 1;
+
+      orderedTopicNames.forEach((topicName) => {
+        const questionsOfTopic = RAW_QUESTION_BANK.filter(q => q.topic === topicName);
+        const shuffledQuestionsInTopic = shuffleArray(questionsOfTopic);
+
+        shuffledQuestionsInTopic.forEach((q) => {
+          finalQuestions.push({
+            ...q,
+            id: sequentialId++
+          });
+        });
+      });
+
+      examQuestions = finalQuestions;
+      userAnswers = new Array(examQuestions.length).fill(null);
+    }
+
+    // =========================================================================
+    // 4. INICIO DE SESIÓN Y CONTROL DE ACCESO
+    // =========================================================================
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const codeInput = document.getElementById("accessCode").value.trim();
+      const errorBox = document.getElementById("loginError");
+
+      if (AUTHORIZED_USERS[codeInput]) {
+        currentUser = {
+          code: codeInput,
+          name: AUTHORIZED_USERS[codeInput]
+        };
+        errorBox.style.display = "none";
+        startExamSession();
+      } else {
+        errorBox.textContent = "⛔ Código de acceso no válido. Verifica tus credenciales de CETA Preuniversitario.";
+        errorBox.style.display = "block";
+      }
+    });
+
+    function startExamSession() {
+      buildStandardizedExam();
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("examApp").style.display = "block";
+      document.getElementById("studentNameDisplay").textContent = currentUser.name;
+      document.getElementById("studentCodeDisplay").textContent = `Código: ${currentUser.code}`;
+      document.getElementById("blockOrderBadge").textContent = `Secuencia: ${orderedTopicNames.join(" → ")}`;
+
+      renderQuestions();
+      renderNavGrid();
+      startTimer();
+    }
+
+    // =========================================================================
+    // 5. MODO OSCURO / CLARO
+    // =========================================================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+    }
+
+    // =========================================================================
+    // 6. TEMPORIZADOR DE 80 MINUTOS CON CALIFICACIÓN AUTOMÁTICA
+    // =========================================================================
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isExamFinished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          remainingSeconds = 0;
+          updateTimerUI();
+          finishExam("Tiempo agotado (80:00 minutos cumplidos). Calificación automática ejecutada.");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = formatted;
+
+      const timerBox = document.getElementById("timerBox");
+      if (remainingSeconds <= 300) {
+        timerBox.classList.add("warning");
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERIZADO DEL EXAMEN COMPLETO (80 PREGUNTAS EN BLOQUES REORDENADOS)
+    // =========================================================================
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      let currentBlockTopic = "";
+      let blockCounter = 0;
+
+      examQuestions.forEach((q, idx) => {
+        // Insertar separador visual al iniciar cada bloque temático
+        if (q.topic !== currentBlockTopic) {
+          currentBlockTopic = q.topic;
+          blockCounter++;
+          const startNum = idx + 1;
+          const endNum = idx + 20;
+
+          const divider = document.createElement("div");
+          divider.className = "section-divider";
+          divider.innerHTML = `
+            <h3>Bloque ${blockCounter}: ${q.topic}</h3>
+            <span>Preguntas ${startNum} a ${endNum} (20 puntos)</span>
+          `;
+          container.appendChild(divider);
+        }
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `question-card-${idx}`;
+
+        if (userAnswers[idx] !== null) {
+          card.classList.add("answered");
+        }
+
+        if (isExamFinished) {
+          if (userAnswers[idx] === q.answer) {
+            card.classList.add("correct-card");
+          } else {
+            card.classList.add("incorrect-card");
+          }
+        }
+
+        let passageHTML = "";
+        if (q.passage) {
+          passageHTML = `
+            <div class="reading-passage">
+              <strong>📖 ${q.passageTitle || "Texto de lectura"}</strong>
+              ${q.passage}
+            </div>
+          `;
+        }
+
+        let optionsHTML = `<div class="options-grid">`;
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = userAnswers[idx] === optIdx;
+          let extraClasses = "";
+          if (isSelected) extraClasses += " selected";
+          if (isExamFinished) {
+            extraClasses += " locked";
+            if (optIdx === q.answer) {
+              extraClasses += " is-correct";
+            } else if (isSelected && optIdx !== q.answer) {
+              extraClasses += " is-wrong";
+            }
+          }
+
+          optionsHTML += `
+            <label class="option-label ${extraClasses}" onclick="selectOption(${idx}, ${optIdx})">
+              <input type="radio" name="q_${idx}" value="${optIdx}" ${isSelected ? "checked" : ""} ${isExamFinished ? "disabled" : ""} />
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+        optionsHTML += `</div>`;
+
+        let feedbackHTML = "";
+        if (isExamFinished) {
+          const statusIcon = userAnswers[idx] === q.answer ? "✅ Correcta (+1 pt)" : (userAnswers[idx] === null ? "⚪ Sin responder (0 pts)" : "❌ Incorrecta (0 pts)");
+          feedbackHTML = `
+            <div class="feedback-note">
+              <strong>${statusIcon} — Respuesta correcta: ${letters[q.answer]}) ${q.options[q.answer]}</strong><br/>
+              ${q.explanation}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${q.id} de 80 · (1 punto)</span>
+            <span class="q-topic-badge">${q.topic}</span>
+          </div>
+          ${passageHTML}
+          <div class="q-prompt">${q.prompt}</div>
+          ${optionsHTML}
+          ${feedbackHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIndex, optIndex) {
+      if (isExamFinished) return; // Bloqueo estricto tras finalizar
+      userAnswers[qIndex] = optIndex;
+      updateProgressUI();
+      renderQuestions();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      examQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        btn.textContent = q.id;
+        btn.title = `Ir a pregunta ${q.id} (${q.topic})`;
+
+        if (isExamFinished) {
+          btn.classList.add(userAnswers[idx] === q.answer ? "res-ok" : "res-bad");
+        } else if (userAnswers[idx] !== null) {
+          btn.classList.add("done");
+        }
+
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${idx}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgressUI() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("progressBarFill").style.width = `${(answered / examQuestions.length) * 100}%`;
+      renderNavGrid();
+    }
+
+    // =========================================================================
+    // 8. FINALIZACIÓN, BLOQUEO DE RESPUESTAS Y CALIFICACIÓN
+    // =========================================================================
+    function confirmFinishExam() {
+      if (isExamFinished) return;
+      const answered = userAnswers.filter(a => a !== null).length;
+      const pending = examQuestions.length - answered;
+      const msg = pending > 0
+        ? `Tienes ${pending} pregunta(s) sin responder de 80. ¿Deseas finalizar y bloquear el examen ahora?`
+        : "¿Has completado las 80 preguntas. Deseas finalizar y calificar el examen ahora?";
+
+      if (confirm(msg)) {
+        finishExam("Examen enviado manualmente por el estudiante.");
+      }
+    }
+
+    function calculateResults() {
+      let totalScore = 0;
+      const topicStats = {};
+      orderedTopicNames.forEach(t => {
+        topicStats[t] = { correct: 0, total: 20 };
+      });
+
+      examQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          totalScore++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      return {
+        totalScore,
+        percentage: ((totalScore / examQuestions.length) * 100).toFixed(1),
+        topicStats
+      };
+    }
+
+    function finishExam(reason) {
+      if (isExamFinished) return;
+      isExamFinished = true;
+      finishReason = reason;
+      clearInterval(timerInterval);
+
+      // Bloqueo de interfaz y botones de envío
+      document.getElementById("lockedBanner").style.display = "block";
+      document.getElementById("btnFinishTop").disabled = true;
+      document.getElementById("btnFinishSide").disabled = true;
+      document.getElementById("btnFinishTop").textContent = "🔒 Examen Finalizado";
+      document.getElementById("btnFinishSide").textContent = "🔒 Respuestas Bloqueadas";
+
+      const results = calculateResults();
+
+      // Mostrar panel de resultados
+      const resultsPanel = document.getElementById("resultsPanel");
+      resultsPanel.style.display = "block";
+      document.getElementById("resStudentName").textContent = `${currentUser.name} (${currentUser.code})`;
+      document.getElementById("resReasonText").textContent = `${reason} · Tiempo restante: ${document.getElementById("timerDisplay").textContent}`;
+      document.getElementById("resTotalScore").textContent = results.totalScore;
+      document.getElementById("resPercentage").textContent = `${results.percentage}% de efectividad (${results.totalScore} / 80 pts)`;
+
+      const breakdownContainer = document.getElementById("topicBreakdown");
+      breakdownContainer.innerHTML = "";
+      orderedTopicNames.forEach((topic, idx) => {
+        const st = results.topicStats[topic];
+        const pct = ((st.correct / st.total) * 100).toFixed(0);
+        const div = document.createElement("div");
+        div.className = "topic-stat";
+        div.innerHTML = `
+          <h4>Bloque ${idx + 1}: ${topic}</h4>
+          <div class="stat-val">${st.correct} / ${st.total} <span style="font-size: 0.85rem; color: var(--text-muted);">(${pct}%)</span></div>
+        `;
+        breakdownContainer.appendChild(div);
+      });
+
+      // Re-renderizar preguntas bloqueadas con retroalimentación y actualizar navegador
+      renderQuestions();
+      renderNavGrid();
+
+      // Ejecutar análisis de IA integrado
+      runAIAnalysis();
+
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // 9. ANÁLISIS DE IA INTEGRADA (GEMINI API + MOTOR DIAGNÓSTICO LOCAL)
+    // =========================================================================
+    async function runAIAnalysis() {
+      const outputEl = document.getElementById("aiAnalysisOutput");
+      const results = calculateResults();
+      const apiKey = document.getElementById("geminiApiKey").value.trim();
+
+      outputEl.textContent = "⏳ Analizando desempeño académico y patrones de respuesta...";
+
+      // Construir diagnóstico pedagógico determinista de respaldo
+      const buildLocalDiagnostic = () => {
+        const entries = Object.entries(results.topicStats).map(([topic, s]) => ({
+          topic,
+          correct: s.correct,
+          pct: Math.round((s.correct / s.total) * 100)
+        }));
+        entries.sort((a, b) => b.pct - a.pct);
+
+        const best = entries[0];
+        const weakest = entries[entries.length - 1];
+        const level = results.totalScore >= 70 ? "Sobresaliente (Listo para examen de admisión)"
+                    : results.totalScore >= 56 ? "Satisfactorio (Buen dominio general)"
+                    : results.totalScore >= 40 ? "En proceso (Requiere refuerzo focalizado)"
+                    : "Inicial (Necesita nivelación intensiva)";
+
+        let plan = "";
+        entries.forEach(item => {
+          if (item.pct < 70) {
+            if (item.topic === "Sinónimos") plan += "• Sinónimos: Repasar raíces griegas/latinas y practicar sustitución léxica en contexto (págs. 3-12).\n";
+            if (item.topic === "Antónimos") plan += "• Antónimos: Identificar primero el campo semántico exacto antes de buscar el opuesto (págs. 13-22).\n";
+            if (item.topic === "Analogías") plan += "• Analogías: Verbalizar el tipo de relación (parte-todo, agente-función, causa-efecto) antes de evaluar alternativas (págs. 23-31).\n";
+            if (item.topic === "Comprensión Lectora") plan += "• Comprensión Lectora: Diferenciar jerárquicamente idea principal, ideas secundarias y detalles puntuales (págs. 32-50).\n";
+          }
+        });
+        if (!plan) {
+          plan = "• Mantener el ritmo de práctica con simuladores cronometrados de alta exigencia.";
+        }
+
+        return `📊 DIAGNÓSTICO ACADÉMICO — ${currentUser.name}\n` +
+               `• Calificación Global: ${results.totalScore}/80 puntos (${results.percentage}%) — Nivel: ${level}.\n` +
+               `• Mayor Fortaleza: ${best.topic} (${best.correct}/20 aciertos, ${best.pct}%).\n` +
+               `• Área Prioritaria de Mejora: ${weakest.topic} (${weakest.correct}/20 aciertos, ${weakest.pct}%).\n\n` +
+               `🎯 PLAN DE ESTUDIO RECOMENDADO (MÓDULO CETA):\n${plan}`;
+      };
+
+      if (!apiKey) {
+        outputEl.textContent = buildLocalDiagnostic();
+        return;
+      }
+
+      try {
+        const promptText = `Actúa como tutor experto en Razonamiento Verbal de CETA Preuniversitario. Analiza los resultados del estudiante ${currentUser.name}:
+        Puntaje total: ${results.totalScore}/80 (${results.percentage}%).
+        Desglose por temas:
+        ${orderedTopicNames.map(t => `- ${t}: ${results.topicStats[t].correct}/20`).join("\n")}
+        Genera un análisis conciso, motivador y técnico en español con: 1) Valoración general, 2) Fortalezas detectadas, y 3) Recomendaciones concretas de estudio para cada tema con menor puntaje.`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        });
+
+        if (!response.ok) throw new Error("Error en la respuesta de Gemini API");
+        const data = await response.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        outputEl.textContent = aiText ? aiText : buildLocalDiagnostic();
+      } catch (err) {
+        outputEl.textContent = buildLocalDiagnostic() + "\n\n(Nota: Se utilizó el motor de diagnóstico local al no poder conectar con la API externa).";
+      }
+    }
+
+    // =========================================================================
+    // 10. EXPORTACIÓN COMPLETA A PDF (jsPDF)
+    // =========================================================================
+    function generateFullPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const results = calculateResults();
+      const letters = ["A", "B", "C", "D"];
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const maxLineWidth = pageWidth - margin * 2;
+      let y = 18;
+
+      const checkPageBreak = (neededHeight = 12) => {
+        if (y + neededHeight > pageHeight - 15) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      // Encabezado institucional
+      doc.setFillColor(153, 27, 27);
+      doc.rect(0, 0, pageWidth, 28, "F");
+      doc.setTextColor(250, 204, 21);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("CETA PREUNIVERSITARIO", margin, 12);
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(10);
+      doc.text("EXAMEN ESTANDARIZADO DE RAZONAMIENTO VERBAL (TEMAS 1 AL 4)", margin, 20);
+
+      y = 36;
+      doc.setTextColor(20, 20, 20);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Estudiante: ${currentUser.name}`, margin, y);
+      doc.text(`Código: ${currentUser.code}`, pageWidth - margin - 55, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.text(`Fecha de emisión: ${new Date().toLocaleString("es-EC")}`, margin, y);
+      doc.text(`Estado: ${isExamFinished ? "FINALIZADO Y CALIFICADO" : "EN CURSO (BORRADOR)"}`, pageWidth - margin - 75, y);
+      y += 6;
+      doc.setFontSize(8.5);
+      doc.text(`Orden de bloques asignado: ${orderedTopicNames.join(" -> ")}`, margin, y);
+      y += 8;
+
+      // Cuadro resumen de calificación
+      doc.setDrawColor(180, 180, 180);
+      doc.setFillColor(245, 247, 250);
+      doc.roundedRect(margin, y, maxLineWidth, 24, 3, 3, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(`Calificación Total: ${results.totalScore} / 80 puntos (${results.percentage}%)`, margin + 5, y + 8);
+      doc.setFontSize(8.5);
+      doc.setFont("helvetica", "normal");
+      const summaryLine = orderedTopicNames.map(t => `${t}: ${results.topicStats[t].correct}/20`).join("   |   ");
+      doc.text(summaryLine, margin + 5, y + 16);
+      y += 31;
+
+      // Diagnóstico IA si el examen ya finalizó
+      if (isExamFinished) {
+        const aiText = document.getElementById("aiAnalysisOutput").textContent;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("ANÁLISIS PEDAGÓGICO DE IA:", margin, y);
+        y += 5;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        const aiLines = doc.splitTextToSize(aiText, maxLineWidth);
+        aiLines.forEach(line => {
+          checkPageBreak(5);
+          doc.text(line, margin, y);
+          y += 4.3;
+        });
+        y += 5;
+      }
+
+      // Listado completo de los 80 ejercicios
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      checkPageBreak(10);
+      doc.text("DETALLE COMPLETO DE LOS 80 EJERCICIOS", margin, y);
+      y += 7;
+
+      examQuestions.forEach((q, idx) => {
+        checkPageBreak(26);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.2);
+        doc.setTextColor(153, 27, 27);
+        doc.text(`Pregunta ${q.id} [${q.topic}] — (1 pt)`, margin, y);
+        y += 4.5;
+
+        doc.setTextColor(25, 25, 25);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.8);
+
+        if (q.passage) {
+          const pLines = doc.splitTextToSize(`Lectura: ${q.passage}`, maxLineWidth);
+          pLines.forEach(pl => {
+            checkPageBreak(4.5);
+            doc.text(pl, margin, y);
+            y += 4.1;
+          });
+        }
+
+        const qLines = doc.splitTextToSize(q.prompt, maxLineWidth);
+        qLines.forEach(ql => {
+          checkPageBreak(4.5);
+          doc.text(ql, margin, y);
+          y += 4.2;
+        });
+
+        q.options.forEach((opt, oIdx) => {
+          checkPageBreak(4.5);
+          const isUser = userAnswers[idx] === oIdx;
+          const isRight = q.answer === oIdx;
+          let prefix = `   ${letters[oIdx]}) ${opt}`;
+          if (isExamFinished) {
+            if (isRight) prefix += "  [CORRECTA]";
+            if (isUser && !isRight) prefix += "  [TU RESPUESTA]";
+            if (isUser && isRight) prefix += "  [TU RESPUESTA - ACERTADA]";
+          } else if (isUser) {
+            prefix += "  [SELECCIONADA]";
+          }
+          doc.text(prefix, margin, y);
+          y += 4.1;
+        });
+
+        if (isExamFinished) {
+          checkPageBreak(5);
+          doc.setFont("helvetica", "italic");
+          doc.setTextColor(80, 80, 80);
+          const expLines = doc.splitTextToSize(`Sustento: ${q.explanation}`, maxLineWidth);
+          expLines.forEach(el => {
+            checkPageBreak(4.2);
+            doc.text(el, margin + 3, y);
+            y += 4;
+          });
+          doc.setTextColor(25, 25, 25);
+          doc.setFont("helvetica", "normal");
+        }
+
+        y += 3.5;
+      });
+
+      doc.save(`Examen_Razonamiento_Verbal_${currentUser.code}_CETA.pdf`);
+    }
+  </script>
+</body>
+</html>
