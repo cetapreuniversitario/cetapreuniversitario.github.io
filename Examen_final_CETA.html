@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Simulador Integral — Razonamiento Lógico y Verbal | CETA Preuniversitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #f4f6fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #eef1f7;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #991b1b;
+      --accent-navy: #1d4ed8;
+      --accent-gold: #d97706;
+      --accent-gold-bg: rgba(217, 119, 6, 0.12);
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+    }
+
+    html.dark {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #131a26;
+      --bg-tertiary: #1b2434;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #283548;
+      --accent-red: #dc2626;
+      --accent-red-hover: #ef4444;
+      --accent-navy: #3b82f6;
+      --accent-gold: #f59e0b;
+      --accent-gold-bg: rgba(245, 158, 11, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    /* Botones generales */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-secondary.active-tab {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Pantalla de acceso */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, rgba(185, 28, 28, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(29, 78, 216, 0.16), transparent 45%),
+                  var(--bg-primary);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fef08a;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .login-card h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .exam-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-color);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .spec-item strong {
+      font-size: 0.93rem;
+      color: var(--accent-gold);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Header fijo del examen */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #facc15;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .student-info h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .student-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      color: var(--accent-gold);
+    }
+
+    .timer-box.warning {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Panel de Administrador */
+    #adminPanelBar {
+      display: none;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.14), rgba(245, 158, 11, 0.10));
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-navy);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .admin-bar-top strong {
+      font-size: 0.92rem;
+      color: var(--accent-gold);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Layout principal */
+    .main-container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Barra de estado del examen */
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .standard-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Separador de Examen (para modo Admin ALL) */
+    .exam-group-header {
+      background: linear-gradient(135deg, #1b365d, #0f172a);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 26px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .exam-group-header:first-child {
+      margin-top: 0;
+    }
+
+    .exam-group-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .exam-group-header span {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    /* Encabezados de área (R. Lógico / R. Verbal) */
+    .section-divider {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.14), rgba(245, 158, 11, 0.06));
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-navy);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 18px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-divider.verbal {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.14), rgba(245, 158, 11, 0.08));
+      border-left-color: var(--accent-red);
+    }
+
+    .section-divider:first-child {
+      margin-top: 0;
+    }
+
+    .section-divider h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-divider span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Tarjetas de preguntas */
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .question-card.correct-card {
+      border-left: 4px solid var(--success);
+    }
+
+    .question-card.incorrect-card {
+      border-left: 4px solid var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-topic-badge {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .q-exam-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .reading-passage {
+      background-color: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-red);
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .reading-passage strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 0.93rem;
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+      white-space: pre-line;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.94rem;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: var(--accent-gold);
+    }
+
+    .option-label.selected {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold-bg);
+      font-weight: 600;
+    }
+
+    .option-label.locked {
+      cursor: not-allowed;
+    }
+
+    .option-label.is-correct {
+      border-color: var(--success) !important;
+      background-color: var(--success-bg) !important;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .option-label.is-wrong {
+      border-color: var(--danger) !important;
+      background-color: var(--danger-bg) !important;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .option-label input[type="radio"] {
+      display: none;
+    }
+
+    .feedback-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* Panel lateral derecho */
+    .sidebar-card {
+      position: sticky;
+      top: 78px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-summary {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-tertiary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #b91c1c, #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-dot {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-dot.done {
+      background-color: var(--accent-gold);
+      color: #111827;
+      border-color: var(--accent-gold);
+    }
+
+    .nav-dot.res-ok {
+      background-color: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .nav-dot.res-bad {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Panel de resultados e IA */
+    #resultsPanel {
+      display: none;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .score-circle .big-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #facc15;
+      line-height: 1.1;
+    }
+
+    .score-circle span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .topic-stat {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .topic-stat h4 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .topic-stat .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .ai-box {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .ai-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ai-box-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-gold);
+    }
+
+    .ai-api-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ai-api-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .ai-content {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .locked-banner {
+      display: none;
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--danger);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+  
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Cuadro / Modal de Aviso previo al Login */
+    #preLoginModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 10, 17, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .notice-card {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid #25d366;
+      border-radius: 16px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-md);
+      text-align: left;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .notice-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .notice-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .notice-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .notice-header span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #25d366;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .notice-highlight {
+      background-color: var(--bg-tertiary);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 9px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .notice-steps {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .notice-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--bg-tertiary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .notice-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .notice-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .notice-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: #25d366;
+      cursor: pointer;
+    }
+
+  
+
+  
+
+  </style>
+</head>
+<body>
+
+  <!-- CUADRO DE AVISO OBLIGATORIO ANTES DEL LOGIN -->
+  <div id="preLoginModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="notice-card">
+      <div class="notice-header">
+        <div class="notice-icon">📲</div>
+        <div>
+          <span>CETA Preuniversitario · Instrucción Obligatoria</span>
+          <h2 id="noticeTitle">Entrega del Examen por WhatsApp</h2>
+        </div>
+      </div>
+
+      <div class="notice-highlight">
+        <strong>Atención estudiante:</strong> Al finalizar tu examen, deberás <strong>descargar el reporte en PDF</strong> y <strong>enviar el resultado completo junto con el archivo PDF</strong> utilizando el <strong>botón de WhatsApp (+593 98 846 8474)</strong> que se activará automáticamente dentro de la evaluación.
+      </div>
+
+      <ul class="notice-steps">
+        <li>
+          <span class="notice-step-num">1</span>
+          <span>Ingresa con tu código asignado y resuelve las 60 preguntas (30 de Razonamiento Lógico y 30 de Razonamiento Verbal) dentro del tiempo establecido.</span>
+        </li>
+        <li>
+          <span class="notice-step-num">2</span>
+          <span>Al terminar, presiona <strong>«Finalizar Examen»</strong> para obtener tu calificación oficial y activar el envío.</span>
+        </li>
+        <li>
+          <span class="notice-step-num">3</span>
+          <span>Descarga tu <strong>Reporte Completo en PDF</strong> y haz clic en el botón verde <strong>«Enviar por WhatsApp»</strong> para remitir tu resultado completo y adjuntar el PDF.</span>
+        </li>
+      </ul>
+
+      <label class="notice-check">
+        <input type="checkbox" id="confirmNoticeCheck" onchange="toggleNoticeContinue()" />
+        <span>He leído las instrucciones y enviaré mi reporte PDF por WhatsApp al finalizar.</span>
+      </label>
+
+      <button type="button" id="btnContinueLogin" class="btn btn-whatsapp" style="width: 100%; padding: 13px;" disabled onclick="closePreLoginModal()">
+        ✅ Entendido, ir al Inicio de Sesión
+      </button>
+    </div>
+  </div>
+
+
+  <!-- PANTALLA DE INGRESO -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="brand-badge">CETA PREUNIVERSITARIO</div>
+      <h1>Examen Integral de Admisión</h1>
+      <p class="subtitle">Razonamiento Lógico (30) + Razonamiento Verbal (30)</p>
+
+      <div class="exam-specs">
+        <div class="spec-item">
+          <span>Reactivos</span>
+          <strong>60 Preguntas</strong>
+        </div>
+        <div class="spec-item">
+          <span>Puntaje</span>
+          <strong>60 Puntos</strong>
+        </div>
+        <div class="spec-item">
+          <span>Duración</span>
+          <strong>60 Minutos</strong>
+        </div>
+      </div>
+
+      <div id="loginError" class="error-msg"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="accessCode">Código de Acceso</label>
+          <input type="text" id="accessCode" class="form-control" placeholder="Ingresa tu código asignado" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          Ingresar al Examen
+        </button>
+      </form>
+
+      <div style="margin-top: 18px; display: flex; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="toggleTheme()" style="font-size: 0.82rem; padding: 7px 14px;">
+          🌓 Cambiar Modo Oscuro / Claro
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERFAZ DEL EXAMEN -->
+  <div id="examApp" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-title">
+          <div class="logo-box">CETA</div>
+          <div class="student-info">
+            <h2 id="studentNameDisplay">Estudiante</h2>
+            <span id="studentCodeDisplay">Código: ---</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div id="timerBox" class="timer-box" title="Tiempo restante">
+            ⏱️ <span id="timerDisplay">60:00</span>
+          </div>
+          <button type="button" id="btnThemeTop" class="btn btn-secondary" onclick="toggleTheme()" disabled title="Se habilitará al finalizar el examen">
+            🌓 Modo
+          </button>
+          <button type="button" id="btnDownloadPdfTop" class="btn btn-gold" onclick="generateFullPDF()" disabled title="Se habilitará al finalizar el examen">
+            📄 PDF
+          </button>
+          <button type="button" id="btnWhatsappTop" class="btn btn-whatsapp" onclick="sendResultsViaWhatsApp()" disabled title="Se habilitará al finalizar el examen">
+            📲 WhatsApp
+          </button>
+          <button type="button" id="btnFinishTop" class="btn btn-primary" onclick="confirmFinishExam()">
+            ✅ Finalizar
+          </button>
+          <button type="button" id="btnLogoutTop" class="btn btn-secondary" onclick="confirmLogout()" disabled title="Se habilitará al finalizar el examen">
+            🚪 Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div>
+        <!-- PANEL EXCLUSIVO PARA ADMINISTRADOR -->
+        <section id="adminPanelBar">
+          <div class="admin-bar-top">
+            <strong>🛡️ Modo Administrador — Acceso Total a los 3 Exámenes (180 Preguntas)</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Selecciona el examen que deseas visualizar o evaluar:</span>
+          </div>
+          <div class="admin-tabs">
+            <button type="button" class="btn btn-secondary active-tab" id="tab-ALL" onclick="switchAdminExam('ALL')">
+              📚 Todos los Exámenes (180)
+            </button>
+            <button type="button" class="btn btn-secondary" id="tab-A" onclick="switchAdminExam('A')">
+              📝 Examen Tipo A (60)
+            </button>
+            <button type="button" class="btn btn-secondary" id="tab-B" onclick="switchAdminExam('B')">
+              📝 Examen Tipo B (60)
+            </button>
+            <button type="button" class="btn btn-secondary" id="tab-C" onclick="switchAdminExam('C')">
+              📝 Examen Tipo C (60)
+            </button>
+          </div>
+        </section>
+
+        <div id="lockedBanner" class="locked-banner">
+          🔒 Examen finalizado y bloqueado. No se permiten modificaciones en las respuestas.
+        </div>
+
+        <!-- PANEL DE RESULTADOS Y ANÁLISIS DE IA -->
+        <section id="resultsPanel">
+          <div class="results-header">
+            <div>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase;">Acta de Calificación Oficial</span>
+              <h2 id="resStudentName" style="font-size: 1.45rem; font-weight: 800; margin-top: 2px;">Estudiante</h2>
+              <p id="resReasonText" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;"></p>
+            </div>
+            <div class="score-circle">
+              <div class="big-score"><span id="resTotalScore" style="font-size: 2rem; opacity: 1;">0</span> / <span id="resMaxScore" style="font-size: 1.4rem; opacity: 0.9;">60</span></div>
+              <span id="resPercentage">0.0% de acierto</span>
+            </div>
+          </div>
+
+          <div class="topic-breakdown" id="topicBreakdown"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" class="btn btn-gold" onclick="generateFullPDF()">
+              📥 Descargar Reporte Completo en PDF
+            </button>
+            <button type="button" id="btnWhatsappResults" class="btn btn-whatsapp" onclick="sendResultsViaWhatsApp()">
+              📲 Enviar PDF por WhatsApp (+593 98 846 8474)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="runAIAnalysis()">
+              🤖 Regenerar Análisis Pedagógico con IA
+            </button>
+          </div>
+
+          <div class="ai-box">
+            <div class="ai-box-header">
+              <h3>✨ Análisis Psicopedagógico de IA Integrada</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Diagnóstico personalizado por área y tema</span>
+            </div>
+            <div class="ai-api-row">
+              <input type="password" id="geminiApiKey" placeholder="Opcional: Pega tu API Key de Google Gemini para análisis generativo en vivo" />
+              <button type="button" class="btn btn-secondary" onclick="runAIAnalysis()" style="padding: 8px 14px; font-size: 0.83rem;">
+                Analizar con Gemini AI
+              </button>
+            </div>
+            <div id="aiAnalysisOutput" class="ai-content">
+              Finaliza el examen para generar el diagnóstico inteligente de fortalezas y áreas de mejora.
+            </div>
+          </div>
+        </section>
+
+        <!-- ENCABEZADO DEL EXAMEN ACTIVO -->
+        <div class="exam-banner">
+          <div class="exam-banner-title">
+            <span id="examBannerTitle">📋 Examen Integral</span>
+          </div>
+          <span class="standard-pill" id="examAssignedBadge">Asignación Oficial</span>
+        </div>
+
+        <!-- CONTENEDOR DE PREGUNTAS -->
+        <div id="questionsContainer"></div>
+      </div>
+
+      <!-- BARRA LATERAL DE NAVEGACIÓN -->
+      <aside class="sidebar-card">
+        <h3>Navegador de Reactivos</h3>
+        <div class="progress-summary">
+          Respondidas: <strong id="answeredCount">0</strong> de <strong id="totalCountDisplay">60</strong>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <button type="button" id="btnFinishSide" class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" onclick="confirmFinishExam()">
+          ✅ Finalizar y Calificar
+        </button>
+        <button type="button" id="btnDownloadPdfSide" class="btn btn-gold" style="width: 100%; margin-bottom: 8px;" onclick="generateFullPDF()" disabled title="Se habilitará al finalizar el examen">
+          📄 Descargar PDF Completo
+        </button>
+        <button type="button" id="btnWhatsappSide" class="btn btn-whatsapp" style="width: 100%;" onclick="sendResultsViaWhatsApp()" disabled title="Se habilitará al finalizar el examen">
+          📲 Enviar por WhatsApp
+        </button>
+      </aside>
+    </main>
+  </div>
+
+
+
+  <script>
+    // =========================================================================
+    // 0. CONFIGURACIÓN DE WHATSAPP Y AVISO PREVIO AL LOGIN
+    // =========================================================================
+    const WHATSAPP_NUMBER = "593988468474"; // Formato internacional sin '+' ni espacios
+
+    function toggleNoticeContinue() {
+      const checked = document.getElementById("confirmNoticeCheck").checked;
+      document.getElementById("btnContinueLogin").disabled = !checked;
+    }
+
+    function closePreLoginModal() {
+      document.getElementById("preLoginModal").style.display = "none";
+      const codeInput = document.getElementById("accessCode");
+      if (codeInput) codeInput.focus();
+    }
+
+    // =========================================================================
+    // 1. CONTROL DE ACCESO RESTRINGIDO Y ASIGNACIÓN DE EXÁMENES
+    // =========================================================================
+    const AUTHORIZED_USERS = {
+      "admin": {
+        name: "Administrador",
+        examType: "ALL",
+        label: "Todos los Exámenes Completos (Tipos A, B y C)"
+      },
+      "MelinaCETA": {
+        name: "Melina Mercedes Cusme Rivas",
+        examType: "A",
+        label: "Examen Tipo A"
+      },
+      "ByronCETA": {
+        name: "Byron Serrano",
+        examType: "B",
+        label: "Examen Tipo B"
+      },
+      "AnrhonyCETA": {
+        name: "Anrhony Maubricio Barberan Cusme",
+        examType: "C",
+        label: "Examen Tipo C"
+      }
+    };
+
+    // =========================================================================
+    // 2. BANCO COMPLETO DE 3 EXÁMENES (180 PREGUNTAS ÚNICAS: 60 POR EXAMEN)
+    //    Cada examen: 30 Razonamiento Lógico + 30 Razonamiento Verbal
+    // =========================================================================
+    const EXAM_BANK = {"A": {"title": "Examen Tipo A", "subtitle": "Evaluación Integral — Razonamiento Lógico y Razonamiento Verbal (60 Preguntas)", "questions": [{"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una mochila cuesta $50 y tiene un descuento del 20%. ¿Cuál es su precio final?", "options": ["$35", "$40", "$42", "$45"], "answer": 1, "explanation": "El 20% de $50 es $10. Precio final: $50 - $10 = $40."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una bicicleta cuesta $240 y tiene un descuento del 25%. ¿Cuánto dinero se ahorra y cuál es su precio final?", "options": ["Se ahorra $60 y paga $180", "Se ahorra $50 y paga $190", "Se ahorra $65 y paga $175", "Se ahorra $48 y paga $192"], "answer": 0, "explanation": "El 25% de $240 es $60 (ahorro). Precio final: $240 - $60 = $180."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una mochila cuesta $80. Primero se aplica un descuento del 20% y posteriormente un descuento adicional del 10% sobre el nuevo precio. ¿Cuál es el precio final?", "options": ["$56,00", "$57,60", "$58,40", "$60,00"], "answer": 1, "explanation": "Primer descuento (20%): $80 × 0,80 = $64. Segundo descuento (10%): $64 × 0,90 = $57,60."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Un estudiante dispone de $100 para comprar materiales escolares. Si utiliza el 35% de su dinero en libros y el 25% en cuadernos, ¿cuánto dinero le queda?", "options": ["$30", "$35", "$40", "$45"], "answer": 2, "explanation": "Gasta 35% + 25% = 60% ($60). Le queda el 40% de $100 = $40."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "De cuatro corredores en una prueba de atletismo se sabe que C ha llegado inmediatamente detrás de B, y D ha llegado en medio de A y C. ¿Cuál es el orden de llegada?", "options": ["A - D - B - C", "B - C - D - A", "D - A - B - C", "A - B - D - C"], "answer": 1, "explanation": "C va inmediatamente después de B (B-C) y D está entre C y A, formando la secuencia B - C - D - A."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "En una competencia participan Ana, Beatriz, Carla y Diana. Se sabe que: Ana llegó antes que Beatriz, Carla llegó después de Beatriz, y Diana llegó antes que Ana. ¿Cuál fue el orden de llegada?", "options": ["Ana - Diana - Beatriz - Carla", "Diana - Ana - Beatriz - Carla", "Diana - Beatriz - Ana - Carla", "Beatriz - Ana - Diana - Carla"], "answer": 1, "explanation": "Diana < Ana < Beatriz < Carla, por lo tanto el orden es Diana - Ana - Beatriz - Carla."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "En una competencia, Carlos, Diego, Elena, Fernando y Gabriela ocuparon los cinco primeros lugares. Elena llegó antes que Carlos; Carlos llegó antes que Diego; Fernando llegó después de Diego; Gabriela llegó antes que Elena. ¿Quién llegó en primer lugar?", "options": ["Carlos", "Elena", "Diego", "Gabriela"], "answer": 3, "explanation": "La cadena completa es Gabriela → Elena → Carlos → Diego → Fernando. Gabriela llegó primero."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En un aula hay cierto número de estudiantes que pueden ubicarse en filas de 8. Si se colocan 2 estudiantes menos en cada fila, sería necesario formar 3 filas más. ¿Cuántos estudiantes hay en total?", "options": ["54 estudiantes", "64 estudiantes", "72 estudiantes", "80 estudiantes"], "answer": 2, "explanation": "8x = 6(x + 3) → 2x = 18 → x = 9 filas. Total: 9 × 8 = 72 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "Un grupo de estudiantes puede distribuirse en filas de 12 estudiantes. Si se colocaran 3 estudiantes menos en cada fila, habría que formar 2 filas más. ¿Cuántos estudiantes conforman el grupo?", "options": ["60 estudiantes", "72 estudiantes", "84 estudiantes", "96 estudiantes"], "answer": 1, "explanation": "12x = 9(x + 2) → 3x = 18 → x = 6 filas. Total: 6 × 12 = 72 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En un auditorio, las personas pueden acomodarse en filas de 18. Si se colocaran 3 personas menos en cada fila, habría que formar 2 filas adicionales. ¿Cuántas personas hay en el auditorio?", "options": ["150 personas", "162 personas", "180 personas", "198 personas"], "answer": 2, "explanation": "18x = 15(x + 2) → 3x = 30 → x = 10 filas. Total: 10 × 18 = 180 personas."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En una institución educativa, los estudiantes pueden formar filas de 24. Si en cada fila se colocaran 4 estudiantes menos, sería necesario formar 3 filas adicionales. ¿Cuántos estudiantes hay en total?", "options": ["320 estudiantes", "340 estudiantes", "360 estudiantes", "384 estudiantes"], "answer": 2, "explanation": "24x = 20(x + 3) → 4x = 60 → x = 15 filas. Total: 15 × 24 = 360 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A es mayor que B, C es menor que B, mientras que D es mayor que A, entonces podemos afirmar necesariamente que:", "options": ["D es menor que C", "C es mayor que D", "D es mayor que C", "A es menor que C"], "answer": 2, "explanation": "Se cumple D > A > B > C, por lo que necesariamente D es mayor que C."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A > B, C < B y D > A, ¿cuál es el orden correcto de mayor a menor?", "options": ["C - B - A - D", "D - A - B - C", "B - A - D - C", "D - B - A - C"], "answer": 1, "explanation": "Ordenando las desigualdades: D > A > B > C."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si X es menor que Y, Z es mayor que X pero menor que Y, y W es mayor que Y, ¿cuál es el orden de menor a mayor?", "options": ["W - Y - Z - X", "X - Z - Y - W", "Z - X - Y - W", "X - Y - Z - W"], "answer": 1, "explanation": "De menor a mayor: X < Z < Y < W."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A es mayor que B, B es mayor que C, D es menor que C y E es mayor que A, ¿cuál es el orden de mayor a menor?", "options": ["E - A - B - C - D", "A - E - B - C - D", "E - B - A - D - C", "D - C - B - A - E"], "answer": 0, "explanation": "Ordenando de mayor a menor: E > A > B > C > D."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "La edad de un padre es el cuádruple de la de su hijo. Hace 3 años, la edad del padre era el quíntuplo de la del hijo. ¿Cuál es la edad actual del hijo?", "options": ["10 años", "12 años", "15 años", "18 años"], "answer": 1, "explanation": "4x - 3 = 5(x - 3) → 4x - 3 = 5x - 15 → x = 12 años."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Tres tractores aran 60 hectáreas en 10 días. ¿Cuántas hectáreas ararán 5 tractores en 8 días?", "options": ["70 hectáreas", "80 hectáreas", "90 hectáreas", "100 hectáreas"], "answer": 1, "explanation": "Rendimiento: 60 / (3 × 10) = 2 ha por tractor-día. En 5 × 8 = 40 tractor-días: 40 × 2 = 80 hectáreas."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Un pozo de 12 metros de profundidad fue cavado por 8 hombres en 5 días. ¿Cuántos hombres se necesitarán para cavar un pozo de 18 metros en 4 días?", "options": ["12 hombres", "14 hombres", "15 hombres", "18 hombres"], "answer": 2, "explanation": "x = 8 × (18/12) × (5/4) = 8 × 1,5 × 1,25 = 15 hombres."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Con 200 kg de caña se producen 25 litros de guarapo en 2 horas. ¿Cuántos litros se producirán con 300 kg de caña en 3 horas?", "options": ["45 litros", "50 litros", "56,25 litros", "60 litros"], "answer": 2, "explanation": "x = 25 × (300/200) × (3/2) = 25 × 1,5 × 1,5 = 56,25 litros."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Un albergue con 40 perros consume 100 kg de comida en 5 días. Si llegan 10 perros más, ¿cuántos kg de comida se necesitarán para 8 días?", "options": ["160 kg", "180 kg", "200 kg", "220 kg"], "answer": 2, "explanation": "Consumo: 100 / (40 × 5) = 0,5 kg por perro-día. Para 50 perros en 8 días: 50 × 8 × 0,5 = 200 kg."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Si 8 libros cuestan $120, ¿cuánto costarán 14 libros del mismo precio?", "options": ["$180", "$200", "$210", "$220"], "answer": 2, "explanation": "Regla de tres directa: (14 × 120) / 8 = $210."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Para construir una pared se utilizan 1.250 ladrillos por cada 5 metros cuadrados. ¿Cuántos ladrillos se necesitarán para construir una pared de 18 metros cuadrados?", "options": ["3.500 ladrillos", "4.000 ladrillos", "4.250 ladrillos", "4.500 ladrillos"], "answer": 3, "explanation": "250 ladrillos por m² × 18 m² = 4.500 ladrillos."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Si 6 obreros construyen una pared en 12 días, ¿cuántos días necesitarán 8 obreros para realizar el mismo trabajo, si todos trabajan al mismo ritmo?", "options": ["6 días", "8 días", "9 días", "10 días"], "answer": 2, "explanation": "Regla de tres inversa: (6 × 12) / 8 = 9 días."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Una reserva de alimentos alcanza para 40 personas durante 24 días. Si llegan 20 personas más y el consumo diario por persona permanece constante, ¿cuántos días durarán los alimentos?", "options": ["12 días", "14 días", "16 días", "18 días"], "answer": 2, "explanation": "Regla de tres inversa con 60 personas: (40 × 24) / 60 = 16 días."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "Si A = {1, 2, 3, 4, 5} y B = {3, 4, 5, 6, 7}, ¿cuántos elementos tiene A ∪ B?", "options": ["5", "7", "8", "10"], "answer": 1, "explanation": "A ∪ B = {1, 2, 3, 4, 5, 6, 7}, que tiene 7 elementos."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "En un curso de 80 estudiantes, 45 estudian inglés, 35 francés y 15 ambos idiomas. ¿Cuántos estudian al menos uno de estos idiomas?", "options": ["50", "65", "75", "80"], "answer": 1, "explanation": "n(I ∪ F) = 45 + 35 - 15 = 65 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "Si n(A) = 20, n(B) = 25 y n(A ∩ B) = 8, ¿cuánto vale n(A ∪ B)?", "options": ["37", "45", "53", "17"], "answer": 0, "explanation": "n(A ∪ B) = n(A) + n(B) - n(A ∩ B) = 20 + 25 - 8 = 37."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Calcula el resultado de: 3/4 + 2/5", "options": ["5/9", "23/20", "6/20", "1/20"], "answer": 1, "explanation": "MCM(4,5) = 20: (15 + 8)/20 = 23/20."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Una persona estudia 3/8 del día y duerme 1/3 del día. ¿Qué fracción del día le queda para otras actividades?", "options": ["7/24", "13/24", "5/24", "1/24"], "answer": 0, "explanation": "3/8 + 1/3 = (9 + 8)/24 = 17/24. Restante: 1 - 17/24 = 7/24."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Calcula el resultado de: (7/8 - 1/4) ÷ (3/2)", "options": ["5/12", "1/2", "3/8", "7/12"], "answer": 0, "explanation": "7/8 - 2/8 = 5/8. Luego (5/8) ÷ (3/2) = (5/8) × (2/3) = 10/24 = 5/12."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra DILIGENTE:", "options": ["Perezoso", "Aplicado", "Descuidado", "Negligente"], "answer": 1, "explanation": "Diligente significa cuidadoso, activo y aplicado en sus labores."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra EFÍMERO:", "options": ["Eterno", "Duradero", "Pasajero", "Permanente"], "answer": 2, "explanation": "Efímero refiere a aquello de corta duración o pasajero."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra PERSUADIR:", "options": ["Convencer", "Rechazar", "Ignorar", "Contradecir"], "answer": 0, "explanation": "Persuadir equivale a convencer a alguien mediante razones."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra SAGAZ:", "options": ["Astuto", "Ingenuo", "Torpe", "Despistado"], "answer": 0, "explanation": "Sagaz describe a una persona astuta, prudente y perspicaz."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra LACÓNICO:", "options": ["Extenso", "Breve", "Detallado", "Prolongado"], "answer": 1, "explanation": "Lacónico significa breve, conciso y exacto al expresarse."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "En la oración: «El investigador realizó una observación minuciosa», el sinónimo de MINUCIOSA es:", "options": ["Superficial", "Detallada", "Rápida", "Incompleta"], "answer": 1, "explanation": "Minucioso equivale a detallado, cuidadoso y preciso."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de ABUNDANTE:", "options": ["Numeroso", "Excesivo", "Escaso", "Suficiente"], "answer": 2, "explanation": "El opuesto de abundante (gran cantidad) es escaso."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de HOSTIL:", "options": ["Agresivo", "Adverso", "Amistoso", "Violento"], "answer": 2, "explanation": "Amistoso es lo contrario de hostil o contrario."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de HUMILDE:", "options": ["Sencillo", "Modesto", "Soberbio", "Respetuoso"], "answer": 2, "explanation": "Soberbio expresa arrogancia, en oposición directa a humilde."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de PERSUADIR:", "options": ["Convencer", "Disuadir", "Motivar", "Aconsejar"], "answer": 1, "explanation": "Disuadir es inducir a desistir de una acción, opuesto a persuadir."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de MITIGAR:", "options": ["Reducir", "Suavizar", "Agravar", "Disminuir"], "answer": 2, "explanation": "Agravar intensifica un daño, lo opuesto a mitigar o atenuar."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "En la oración: «La información era FIDEDIGNA», el antónimo de FIDEDIGNA es:", "options": ["Confiable", "Verdadera", "Falsa", "Segura"], "answer": 2, "explanation": "Fidedigno significa digno de fe y crédito; su antónimo es falsa."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: LIBRO : LEER ::", "options": ["Lápiz : escribir", "Mesa : dormir", "Zapato : comer", "Ventana : correr"], "answer": 0, "explanation": "Relación objeto - función: libro es para leer como lápiz es para escribir."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: MÉDICO : HOSPITAL ::", "options": ["Profesor : escuela", "Agricultor : avión", "Cocinero : biblioteca", "Alumno : farmacia"], "answer": 0, "explanation": "Relación profesional - lugar de trabajo."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: SEMILLA : ÁRBOL ::", "options": ["Huevo : ave", "Agua : vaso", "Libro : página", "Casa : puerta"], "answer": 0, "explanation": "Relación origen - ser desarrollado."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: PIEL : CUERPO ::", "options": ["Corteza : árbol", "Hoja : bosque", "Agua : río", "Techo : casa"], "answer": 0, "explanation": "Relación cubierta protectora externa - organismo."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: PULMÓN : RESPIRACIÓN ::", "options": ["Corazón : circulación", "Estómago : pensamiento", "Cerebro : digestión", "Ojo : audición"], "answer": 0, "explanation": "Relación órgano - función fisiológica."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: Termómetro : temperatura :: reloj : ?", "options": ["Peso", "Distancia", "Tiempo", "Velocidad"], "answer": 2, "explanation": "Relación instrumento de medición - magnitud que mide."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "El cuidado del agua", "passage": "El agua es un recurso indispensable para la vida de las personas, los animales y las plantas. Sin embargo, muchas veces la desperdiciamos al dejar los grifos abiertos o al utilizar más agua de la necesaria. Para cuidar este recurso, podemos cerrar el grifo mientras nos cepillamos los dientes, reparar las fugas y reutilizar el agua cuando sea posible. De esta manera, contribuimos a proteger el medio ambiente y a garantizar que haya agua para el futuro.", "prompt": "¿Cuál es la idea principal del texto anterior?", "options": ["El agua solo es necesaria para las personas.", "Es importante cuidar y no desperdiciar el agua.", "Los grifos deben permanecer abiertos.", "El agua se utiliza solamente para limpiar."], "answer": 1, "explanation": "El texto se centra en la importancia de cuidar el agua y evitar su desperdicio."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "Los volcanes", "passage": "Los volcanes son estructuras de la Tierra por las que pueden salir lava, gases y cenizas desde el interior del planeta. Algunos volcanes permanecen inactivos durante muchos años, mientras que otros pueden entrar en erupción. Las erupciones volcánicas pueden transformar el paisaje y, en algunos casos, representar un peligro para las poblaciones cercanas. Sin embargo, los materiales volcánicos también pueden enriquecer los suelos y favorecer la agricultura.", "prompt": "Según el texto anterior, ¿qué beneficio pueden producir los materiales volcánicos?", "options": ["Detienen por completo la actividad sísmica de la región.", "Enriquecen los suelos y favorecen la agricultura.", "Evitan que los volcanes vuelvan a entrar en erupción.", "Transforman el clima haciéndolo permanentemente frío."], "answer": 1, "explanation": "El texto señala explícitamente que los materiales volcánicos enriquecen los suelos y favorecen la agricultura."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "Los delfines", "passage": "Los delfines son animales marinos conocidos por su inteligencia y comportamiento social. Viven generalmente en grupos y se comunican mediante diferentes sonidos. También utilizan sonidos para orientarse y localizar objetos bajo el agua. Los delfines necesitan salir a la superficie para respirar, ya que son mamíferos y no peces.", "prompt": "De acuerdo con el texto, ¿por qué los delfines necesitan salir a la superficie?", "options": ["Para cazar aves marinas que sobrevuelan el océano.", "Para calentarse con la luz directa del Sol.", "Para respirar, ya que son mamíferos y no peces.", "Para comunicarse con otros grupos mediante saltos."], "answer": 2, "explanation": "Al ser mamíferos, los delfines necesitan salir a la superficie para respirar."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La contaminación ambiental»:\nI. Entre sus principales causas se encuentran la acumulación de basura, el humo de los vehículos y las emisiones industriales.\nII. Por ello, es necesario promover el reciclaje y reducir la emisión de sustancias contaminantes.\nIII. La contaminación ambiental es uno de los problemas más preocupantes de la actualidad.\nIV. Estas acciones perjudican los ecosistemas y pueden provocar enfermedades en las personas.\nV. Para enfrentar esta situación, tanto las autoridades como los ciudadanos deben asumir responsabilidades.", "options": ["I - III - IV - II - V", "III - I - IV - V - II", "III - IV - I - II - V", "IV - III - I - V - II"], "answer": 1, "explanation": "Secuencia lógica: presentación (III) → causas (I) → consecuencias (IV) → responsables (V) → medidas (II)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La inteligencia artificial y el aprendizaje»:\nI. Sin embargo, la información generada por estos sistemas debe verificarse, pues pueden producir respuestas incorrectas o incompletas.\nII. La inteligencia artificial ha comenzado a transformar los métodos de enseñanza al ofrecer herramientas capaces de adaptar actividades a las necesidades de cada estudiante.\nIII. Esta posibilidad permite que los alumnos reciban explicaciones adicionales, practiquen a su propio ritmo y exploren diferentes formas de resolver un problema.\nIV. Por ello, su incorporación en las aulas debe acompañarse de orientación docente y del desarrollo del pensamiento crítico.\nV. De esta manera, la tecnología puede complementar la educación sin sustituir la reflexión ni la participación activa del estudiante.", "options": ["II - III - I - IV - V", "III - II - IV - I - V", "II - I - III - V - IV", "II - III - IV - V - I"], "answer": 0, "explanation": "Secuencia lógica: introducción (II) → beneficio (III) → advertencia (I) → recomendación (IV) → cierre (V)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «El ciclo del agua»:\nI. Al ascender, el vapor se enfría y se condensa, formando pequeñas gotas que originan las nubes.\nII. El ciclo del agua es un proceso natural mediante el cual el agua circula continuamente entre la superficie terrestre y la atmósfera.\nIII. Cuando las gotas aumentan de tamaño, el agua puede regresar a la superficie en forma de lluvia, nieve o granizo.\nIV. La energía solar provoca la evaporación del agua de mares, ríos, lagos y suelos húmedos.\nV. Una vez en la superficie, parte del agua se infiltra en el suelo y otra parte fluye hacia ríos y océanos, desde donde el ciclo puede comenzar nuevamente.", "options": ["II - IV - I - III - V", "IV - II - III - I - V", "II - I - IV - V - III", "II - III - IV - I - V"], "answer": 0, "explanation": "Secuencia natural del ciclo hidrológico: definición (II) → evaporación (IV) → condensación (I) → precipitación (III) → retorno (V)."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que debe eliminarse por inatingencia temática (Tema: La lectura):\nI. La lectura permite adquirir nuevos conocimientos.\nII. Leer diariamente mejora el vocabulario.\nIII. El fútbol es uno de los deportes más practicados del mundo.\nIV. La lectura fortalece la comprensión de los textos.", "options": ["I", "II", "III", "IV"], "answer": 2, "explanation": "La oración III trata sobre fútbol y rompe la unidad temática de la lectura."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que debe eliminarse por inatingencia por oposición (Tema: La importancia de la educación):\nI. La educación es fundamental para el desarrollo de las personas.\nII. La educación no tiene ninguna utilidad para el crecimiento de la sociedad.\nIII. Permite adquirir conocimientos y desarrollar habilidades.\nIV. Favorece la formación de ciudadanos responsables y críticos.", "options": ["I", "II", "III", "IV"], "answer": 1, "explanation": "La oración II contradice directamente el enfoque positivo del texto sobre la educación."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que debe eliminarse por redundancia (Tema: El agua):\nI. El agua es un recurso indispensable para la vida.\nII. Participa en numerosos procesos biológicos.\nIII. Es fundamental para el funcionamiento de los ecosistemas.\nIV. El agua constituye un elemento necesario e imprescindible para la existencia de los seres vivos.", "options": ["I", "II", "III", "IV"], "answer": 3, "explanation": "La oración IV repite innecesariamente la misma idea expresada en la oración I."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «La inteligencia artificial facilita el acceso a la información; ________, permite desarrollar nuevas estrategias de aprendizaje.»", "options": ["Sin embargo", "Además", "Por lo tanto", "Aunque"], "answer": 1, "explanation": "Se requiere un conector de adición («Además») para sumar un segundo beneficio."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «La lectura mejora el vocabulario y la comprensión textual; ________, estimula la imaginación.»", "options": ["En cambio", "Debido a que", "También", "Aunque"], "answer": 2, "explanation": "«También» añade una idea complementaria en el mismo sentido positivo."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «La educación virtual ofrece flexibilidad de horarios; ________, permite acceder a recursos digitales desde diferentes lugares.»", "options": ["Sin embargo", "Por ende", "De igual manera", "Aunque"], "answer": 2, "explanation": "«De igual manera» funciona como conector aditivo para incorporar otra ventaja."}]}, "B": {"title": "Examen Tipo B", "subtitle": "Evaluación Integral — Razonamiento Lógico y Razonamiento Verbal (60 Preguntas)", "questions": [{"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Un par de zapatos cuesta $80 y tiene un descuento del 15%. ¿Cuánto se debe pagar finalmente?", "options": ["$64", "$68", "$70", "$72"], "answer": 1, "explanation": "El 15% de $80 es $12. Precio final: $80 - $12 = $68."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una tienda ofrece una camiseta de $30 con un descuento del 30%. ¿Cuál será el precio que deberá pagar el cliente?", "options": ["$18", "$20", "$21", "$24"], "answer": 2, "explanation": "El 30% de $30 es $9. Precio final: $30 - $9 = $21."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una computadora portátil cuesta $750. Si se aplica un descuento del 18%, ¿cuál será su precio final?", "options": ["$600", "$615", "$625", "$630"], "answer": 1, "explanation": "El 18% de $750 es $135. Precio final: $750 - $135 = $615."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Un artículo cuesta $200. En una promoción se realiza un descuento del 15%. Si el cliente paga con $200, ¿cuánto dinero recibirá de cambio?", "options": ["$15", "$25", "$30", "$35"], "answer": 2, "explanation": "El cambio equivale al descuento aplicado: 15% de $200 = $30."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "Cuatro estudiantes, Luis, Pedro, Juan y Carlos, obtuvieron diferentes posiciones en un concurso. Luis quedó antes que Pedro; Juan quedó después de Pedro; Carlos quedó antes que Luis. ¿Quién ocupó el primer lugar?", "options": ["Luis", "Pedro", "Juan", "Carlos"], "answer": 3, "explanation": "Orden: Carlos → Luis → Pedro → Juan. Carlos ocupó el primer lugar."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "Cinco corredores, A, B, C, D y E, participaron en una carrera. A llegó antes que C; B llegó inmediatamente después de D; E llegó antes que A; C llegó después de B. ¿Cuál es un orden válido de llegada?", "options": ["D - B - E - A - C", "E - D - B - A - C", "A - E - D - B - C", "E - A - B - D - C"], "answer": 1, "explanation": "E - D - B - A - C cumple todas las condiciones: E antes de A, D-B consecutivos y C después de A y B."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "Seis corredores A, B, C, D, E y F llegaron en diferentes posiciones: A llegó antes que B; C llegó inmediatamente después de D; E llegó antes que A; F llegó después de B; D llegó antes que E. ¿Cuál es el orden correcto?", "options": ["D - C - E - A - B - F", "E - D - C - A - B - F", "D - E - C - A - B - F", "A - B - D - C - E - F"], "answer": 0, "explanation": "D-C van juntos antes de E, seguido de A, B y finalmente F: D - C - E - A - B - F."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En una escuela, los estudiantes pueden organizarse en filas de 10. Si se colocaran 2 estudiantes menos en cada fila, se necesitarían 2 filas adicionales. ¿Cuántos estudiantes hay?", "options": ["60 estudiantes", "70 estudiantes", "80 estudiantes", "90 estudiantes"], "answer": 2, "explanation": "10x = 8(x + 2) → 2x = 16 → x = 8 filas. Total: 8 × 10 = 80 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "Un grupo de estudiantes se organiza en filas de 16 estudiantes. Si se colocaran 4 estudiantes menos en cada fila, se necesitarían 3 filas más. ¿Cuántos estudiantes hay en el grupo?", "options": ["120 estudiantes", "132 estudiantes", "144 estudiantes", "160 estudiantes"], "answer": 2, "explanation": "16x = 12(x + 3) → 4x = 36 → x = 9 filas. Total: 9 × 16 = 144 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En una competencia participan varios estudiantes que pueden organizarse en filas de 14. Si se colocaran 2 estudiantes menos en cada fila, se necesitarían 3 filas más. ¿Cuántos estudiantes participan?", "options": ["210 estudiantes", "224 estudiantes", "240 estudiantes", "252 estudiantes"], "answer": 3, "explanation": "14x = 12(x + 3) → 2x = 36 → x = 18 filas. Total: 18 × 14 = 252 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "Para una ceremonia, los asistentes pueden ubicarse en filas de 20 personas. Si se colocaran 5 personas más en cada fila, serían necesarias 3 filas menos. ¿Cuántas personas asistirán a la ceremonia?", "options": ["240 personas", "275 personas", "300 personas", "320 personas"], "answer": 2, "explanation": "20x = 25(x - 3) → 5x = 75 → x = 15 filas. Total: 15 × 20 = 300 personas."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si M es menor que N, P es mayor que N y Q nunca es mayor que M, entonces podemos afirmar que:", "options": ["Q es mayor que P", "P es mayor que Q", "M es mayor que P", "N es menor que Q"], "answer": 1, "explanation": "Se cumple P > N > M ≥ Q, por lo tanto P es necesariamente mayor que Q."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si M < N, P > M y P < N, ¿cuál de las siguientes opciones representa correctamente la relación?", "options": ["P < M < N", "N < P < M", "M < P < N", "M < N < P"], "answer": 2, "explanation": "P se encuentra estrictamente entre M y N: M < P < N."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si P > Q, R < Q, S > P y T < R, ¿cuál es el orden correcto de mayor a menor?", "options": ["S - P - Q - R - T", "P - S - Q - T - R", "S - Q - P - R - T", "T - R - Q - P - S"], "answer": 0, "explanation": "Ordenando de mayor a menor: S > P > Q > R > T."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si M > N, N > P, Q < P y R > M, ¿cuál es el orden correcto de mayor a menor?", "options": ["R - M - N - P - Q", "M - R - N - Q - P", "R - N - M - P - Q", "Q - P - N - M - R"], "answer": 0, "explanation": "Ordenando de mayor a menor: R > M > N > P > Q."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Si al triple de la edad que tendré dentro de 4 años le resto el triple de la edad que tenía hace 4 años, obtengo mi edad actual. ¿Cuántos años tengo?", "options": ["18 años", "20 años", "24 años", "28 años"], "answer": 2, "explanation": "3(x + 4) - 3(x - 4) = x → 3x + 12 - 3x + 12 = x → x = 24 años."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Si 3 gatos cazan 6 ratones en 9 minutos, ¿cuántos minutos tardarán 5 gatos en cazar 10 ratones?", "options": ["6 minutos", "8 minutos", "9 minutos", "12 minutos"], "answer": 2, "explanation": "Cada gato caza 2 ratones en 9 minutos; trabajando en paralelo, 5 gatos cazan 10 ratones en los mismos 9 minutos."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Si 25 gallinas necesitan 50 kg de maíz para 10 días, ¿cuántos kg de maíz necesitarán 40 gallinas para 7 días?", "options": ["42 kg", "48 kg", "56 kg", "64 kg"], "answer": 2, "explanation": "Consumo: 50 / (25 × 10) = 0,2 kg por gallina-día. Para 40 × 7: 280 × 0,2 = 56 kg."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Diez agricultores siembran un terreno de 4 hectáreas en 6 días. ¿Cuántos agricultores se necesitarán para sembrar 6 hectáreas en 5 días?", "options": ["15 agricultores", "16 agricultores", "18 agricultores", "20 agricultores"], "answer": 2, "explanation": "x = 10 × (6/4) × (6/5) = 18 agricultores."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Ocho pintores trabajando 7 horas diarias pintan 2 casas en 10 días. ¿Cuántos días tardarán 10 pintores trabajando 8 horas diarias en pintar 3 casas?", "options": ["9 días", "10 días", "10,5 días", "12 días"], "answer": 2, "explanation": "x = 10 × (8/10) × (7/8) × (3/2) = 10,5 días."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Una máquina produce 240 piezas en 6 horas. ¿Cuántas piezas producirá en 9 horas, si mantiene el mismo ritmo de trabajo?", "options": ["300 piezas", "320 piezas", "340 piezas", "360 piezas"], "answer": 3, "explanation": "Regla de tres directa: (240 × 9) / 6 = 360 piezas."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Un trabajador gana $315 por 7 días de trabajo, con una remuneración diaria constante. ¿Cuánto ganará por 18 días de trabajo?", "options": ["$720", "$765", "$810", "$850"], "answer": 2, "explanation": "Salario diario: $315 / 7 = $45. En 18 días: 18 × $45 = $810."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Cuatro grifos iguales llenan un tanque en 15 horas. ¿Cuánto tiempo tardarán 6 grifos iguales en llenar el mismo tanque?", "options": ["8 horas", "10 horas", "12 horas", "18 horas"], "answer": 1, "explanation": "Regla de tres inversa: (4 × 15) / 6 = 10 horas."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Veinte obreros, trabajando 6 horas diarias, terminan una obra en 18 días. ¿Cuántos días necesitarán 30 obreros si trabajan 8 horas diarias y todos mantienen el mismo rendimiento?", "options": ["6 días", "7 días", "8 días", "9 días"], "answer": 3, "explanation": "x = 18 × (20/30) × (6/8) = 9 días."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "Si A = {a, b, c, d} y B = {c, d, e}, ¿cuál es el resultado de A ∩ B?", "options": ["{a, b}", "{c, d}", "{a, b, e}", "{a, b, c, d, e}"], "answer": 1, "explanation": "La intersección contiene los elementos comunes a ambos conjuntos: {c, d}."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "En una encuesta, 60 personas consumen el producto A, 50 el producto B y 20 ambos. ¿Cuántas personas consumen solamente el producto A?", "options": ["20", "30", "40", "60"], "answer": 2, "explanation": "Solamente A = n(A) - n(A ∩ B) = 60 - 20 = 40 personas."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "Un conjunto tiene 5 elementos. ¿Cuántos subconjuntos propios no vacíos tiene?", "options": ["30", "31", "32", "25"], "answer": 0, "explanation": "Total subconjuntos = 2⁵ = 32. Restando el vacío y el propio conjunto: 32 - 2 = 30."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Resuelve la operación: 7/8 - 1/3", "options": ["6/5", "13/24", "5/24", "17/24"], "answer": 1, "explanation": "MCM(8,3) = 24: (21 - 8)/24 = 13/24."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Si x + 2/5 = 7/6, ¿cuánto vale x?", "options": ["23/30", "19/30", "5/11", "3/10"], "answer": 0, "explanation": "x = 7/6 - 2/5 = (35 - 12)/30 = 23/30."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Una estudiante completó 2/5 de un libro el lunes y 1/4 el martes. ¿Qué fracción del libro le falta por leer?", "options": ["7/20", "13/20", "3/20", "1/2"], "answer": 0, "explanation": "Leído: 2/5 + 1/4 = (8 + 5)/20 = 13/20. Le falta: 1 - 13/20 = 7/20."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra AUDAZ:", "options": ["Cobarde", "Valiente", "Temeroso", "Tímido"], "answer": 1, "explanation": "Audaz significa osado, atrevido o valiente."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra ADVERSIDAD:", "options": ["Ventaja", "Dificultad", "Éxito", "Beneficio"], "answer": 1, "explanation": "Adversidad refiere a una situación contraria o dificultad."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra OBSOLETO:", "options": ["Moderno", "Actual", "Anticuado", "Innovador"], "answer": 2, "explanation": "Obsoleto equivale a anticuado o en desuso."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra CONSPICUO:", "options": ["Oculto", "Desconocido", "Destacado", "Insignificante"], "answer": 2, "explanation": "Conspicuo significa ilustre, sobresaliente o destacado."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra PRÍSTINO:", "options": ["Antiguo", "Original", "Deteriorado", "Usado"], "answer": 1, "explanation": "Prístino designa lo primero, primitivo u original."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "En la oración: «El estudiante mostró una actitud ecuánime», el sinónimo de ECUÁNIME es:", "options": ["Imparcial", "Violenta", "Parcial", "Injusta"], "answer": 0, "explanation": "Ecuánime significa equilibrado, sereno e imparcial."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de DILIGENTE:", "options": ["Aplicado", "Responsable", "Perezoso", "Cuidadoso"], "answer": 2, "explanation": "Perezoso es lo opuesto a diligente y activo."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de SERENO:", "options": ["Tranquilo", "Calmado", "Agitado", "Pacífico"], "answer": 2, "explanation": "Agitado o alterado es el antónimo directo de sereno."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de OBSOLETO:", "options": ["Anticuado", "Viejo", "Moderno", "Pasado"], "answer": 2, "explanation": "Moderno se opone directamente a lo anticuado u obsoleto."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de VERAZ:", "options": ["Sincero", "Honesto", "Falso", "Auténtico"], "answer": 2, "explanation": "Falso se opone a veraz (que dice la verdad)."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de FÚTIL:", "options": ["Trivial", "Insignificante", "Importante", "Intrascendente"], "answer": 2, "explanation": "Importante es lo contrario de fútil o carente de valor."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "En la oración: «El joven fue LOCUAZ durante la entrevista», el antónimo de LOCUAZ es:", "options": ["Hablador", "Comunicativo", "Callado", "Expresivo"], "answer": 2, "explanation": "Locuaz significa hablador; su opuesto es callado."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: PERRO : LADRAR ::", "options": ["Gato : maullar", "Pez : volar", "Caballo : escribir", "Ave : nadar"], "answer": 0, "explanation": "Relación animal - sonido característico."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: MARTILLO : CLAVO ::", "options": ["Tijera : papel", "Libro : lápiz", "Mesa : silla", "Puerta : ventana"], "answer": 0, "explanation": "Relación herramienta - material sobre el que actúa."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: PINTOR : PINCEL ::", "options": ["Escritor : pluma", "Médico : hospital", "Alumno : escuela", "Agricultor : campo"], "answer": 0, "explanation": "Relación oficio - instrumento principal."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: SOLDADO : EJÉRCITO ::", "options": ["Jugador : equipo", "Médico : enfermedad", "Profesor : examen", "Libro : biblioteca"], "answer": 0, "explanation": "Relación individuo - conjunto organizado."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: BRÚJULA : ORIENTACIÓN ::", "options": ["Termómetro : temperatura", "Reloj : distancia", "Balanza : tiempo", "Microscopio : peso"], "answer": 0, "explanation": "Relación instrumento - función o magnitud medida."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: Arquitecto : edificio :: escritor : ?", "options": ["Biblioteca", "Libro", "Lector", "Papel"], "answer": 1, "explanation": "Relación creador - obra producida."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "Las abejas", "passage": "Las abejas son insectos muy importantes para la naturaleza. Al visitar las flores para recoger néctar y polen, transportan polen de una flor a otra. Este proceso permite que muchas plantas puedan reproducirse y producir frutos y semillas. Además, las abejas producen miel, cera y otros productos que son aprovechados por las personas. Por estas razones, es importante proteger a las abejas y conservar los lugares donde viven.", "prompt": "Según el texto anterior, ¿qué proceso permite que muchas plantas puedan reproducirse y producir frutos?", "options": ["La producción de miel dentro de la colmena.", "El transporte de polen de una flor a otra realizado por las abejas.", "La recolección exclusiva de cera en los bosques.", "El almacenamiento de néctar durante el invierno."], "answer": 1, "explanation": "El transporte de polen de una flor a otra (polinización) permite la reproducción vegetal."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "La importancia de dormir", "passage": "Dormir bien es necesario para mantener una buena salud. Durante el sueño, el cuerpo y el cerebro realizan procesos importantes para recuperarse del cansancio. Los niños y adolescentes necesitan dormir varias horas cada noche para favorecer su crecimiento y aprendizaje. Mantener horarios regulares y evitar el uso excesivo de dispositivos electrónicos antes de dormir puede ayudar a conseguir un descanso adecuado.", "prompt": "De acuerdo con el texto anterior, ¿qué se recomienda para conseguir un descanso adecuado?", "options": ["Estudiar hasta altas horas de la madrugada.", "Utilizar dispositivos electrónicos justo antes de dormir.", "Mantener horarios regulares y evitar el uso excesivo de dispositivos electrónicos antes de dormir.", "Dormir únicamente durante los fines de semana."], "answer": 2, "explanation": "El texto recomienda horarios regulares y limitar dispositivos electrónicos antes de acostarse."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "La energía solar", "passage": "La energía solar se obtiene de la radiación del Sol y puede utilizarse para producir electricidad y calor. Los paneles solares permiten aprovechar esta energía y convertirla en electricidad. Una de sus ventajas es que utiliza una fuente renovable y produce poca contaminación durante su funcionamiento. Por ello, la energía solar puede contribuir a disminuir el uso de combustibles fósiles.", "prompt": "¿Cuál es la ventaja principal de la energía solar mencionada en el texto?", "options": ["Requiere grandes cantidades de combustibles fósiles.", "Utiliza una fuente renovable y produce poca contaminación durante su funcionamiento.", "Solo funciona durante la noche en zonas frías.", "Elimina por completo la necesidad de paneles eléctricos."], "answer": 1, "explanation": "El texto destaca que usa una fuente renovable y genera poca contaminación."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La pérdida de biodiversidad»:\nI. La destrucción de hábitats, la contaminación y la explotación excesiva de los recursos naturales figuran entre las principales amenazas para esta diversidad.\nII. La biodiversidad comprende la variedad de seres vivos, sus diferencias genéticas y los ecosistemas en los que habitan.\nIII. Cuando estas presiones aumentan, algunas poblaciones disminuyen y determinadas especies pueden llegar a desaparecer.\nIV. La conservación de la biodiversidad requiere proteger los espacios naturales, restaurar los ecosistemas dañados y utilizar los recursos de forma sostenible.\nV. Su importancia radica en que contribuye al equilibrio ecológico y proporciona recursos esenciales, como alimentos, medicinas y materias primas.", "options": ["II - I - III - V - IV", "V - II - I - IV - III", "II - V - I - III - IV", "II - III - I - IV - V"], "answer": 2, "explanation": "Definición (II) → importancia (V) → amenazas (I) → consecuencias (III) → conservación (IV)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La urbanización y sus desafíos»:\nI. Por esta razón, la planificación urbana debe considerar tanto las necesidades actuales como el crecimiento futuro de la población.\nII. La urbanización es el proceso mediante el cual aumenta la proporción de personas que viven en ciudades.\nIII. Si este crecimiento ocurre sin una planificación adecuada, pueden intensificarse la congestión vehicular, la contaminación y la desigualdad en el acceso a los servicios.\nIV. Este fenómeno suele relacionarse con la búsqueda de empleo, el acceso a la educación y la concentración de actividades económicas.\nV. Para afrontar estos desafíos, las autoridades necesitan mejorar el transporte público, ampliar los servicios básicos y proteger las áreas verdes.", "options": ["II - III - IV - V - I", "II - IV - III - V - I", "IV - II - V - III - I", "II - IV - V - I - III"], "answer": 1, "explanation": "Concepto (II) → causas (IV) → problemas (III) → acciones (V) → conclusión (I)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «El pensamiento crítico»:\nI. Por tanto, desarrollar esta capacidad resulta esencial para tomar decisiones fundamentadas y participar responsablemente en la sociedad.\nII. El pensamiento crítico es la capacidad de analizar información, evaluar argumentos y formular juicios razonados.\nIII. Para hacerlo, es necesario distinguir los hechos de las opiniones, reconocer posibles prejuicios y examinar las pruebas disponibles.\nIV. Esta habilidad no consiste en rechazar todas las ideas, sino en valorar su validez antes de aceptarlas o descartarlas.\nV. En la vida cotidiana, permite comparar distintas propuestas, detectar afirmaciones engañosas y resolver problemas con mayor fundamento.", "options": ["III - II - IV - V - I", "II - III - IV - V - I", "II - IV - I - III - V", "IV - II - V - III - I"], "answer": 1, "explanation": "Definición (II) → procedimiento (III) → aclaración (IV) → utilidad cotidiana (V) → conclusión (I)."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que presenta inatingencia de descripción (Tema: El colibrí):\nI. El colibrí es una de las aves más pequeñas del mundo.\nII. Los océanos contienen una gran diversidad de especies marinas.\nIII. Sus alas se mueven rápidamente durante el vuelo.\nIV. Se alimenta principalmente del néctar de las flores.", "options": ["I", "II", "III", "IV"], "answer": 1, "explanation": "La oración II describe los océanos, ajena a la descripción del colibrí."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que presenta inatingencia de hecho (Tema: La independencia del Ecuador):\nI. Ecuador alcanzó su independencia el 24 de mayo de 1822, tras la batalla de Pichincha.\nII. Antonio José de Sucre dirigió las fuerzas patriotas en dicha batalla.\nIII. La Revolución francesa comenzó en 1789 y transformó la organización política de Francia.\nIV. La batalla de Pichincha fue decisiva para la liberación de Quito.", "options": ["I", "II", "III", "IV"], "answer": 2, "explanation": "La oración III refiere a un hecho histórico distinto (Revolución francesa)."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que presenta inatingencia por inclusión (Tema: Los mamíferos):\nI. Los animales constituyen un reino de organismos con características muy diversas, que habitan prácticamente todos los ecosistemas del planeta.\nII. Los mamíferos son animales vertebrados.\nIII. Se caracterizan por alimentar a sus crías mediante glándulas mamarias.\nIV. Generalmente poseen pelo en alguna etapa de su vida.", "options": ["I", "II", "III", "IV"], "answer": 0, "explanation": "La oración I es demasiado general (todo el reino animal) frente al tema específico de los mamíferos."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «Los estudiantes deben desarrollar habilidades comunicativas; ________, necesitan fortalecer su pensamiento crítico.»", "options": ["Asimismo", "Porque", "No obstante", "Por consiguiente"], "answer": 0, "explanation": "«Asimismo» es un conector de adición que suma una segunda necesidad formativa."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «El docente orienta el proceso de enseñanza; ________, motiva a los estudiantes a construir sus propios conocimientos.»", "options": ["Por el contrario", "Además", "Por esta razón", "A pesar de ello"], "answer": 1, "explanation": "«Además» suma otra función complementaria del docente."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «La investigación científica permite generar nuevos conocimientos; ________, contribuye a solucionar problemas de la sociedad.»", "options": ["Pero", "Además", "Aunque", "Por consiguiente"], "answer": 1, "explanation": "«Además» enlaza dos aportes complementarios de la investigación científica."}]}, "C": {"title": "Examen Tipo C", "subtitle": "Evaluación Integral — Razonamiento Lógico y Razonamiento Verbal (60 Preguntas)", "questions": [{"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una computadora tiene un precio de $600 y se aplica un descuento del 10%. ¿Cuál es el precio final de la computadora?", "options": ["$520", "$540", "$550", "$560"], "answer": 1, "explanation": "El 10% de $600 es $60. Precio final: $600 - $60 = $540."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Un teléfono celular cuesta $400. Durante una promoción se aplica un descuento del 12%. ¿Cuál es el precio final?", "options": ["$340", "$348", "$352", "$360"], "answer": 2, "explanation": "El 12% de $400 es $48. Precio final: $400 - $48 = $352."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una tienda vende una chaqueta por $120 y ofrece un descuento del 25%. ¿Cuál es el valor del descuento y cuánto deberá pagar el cliente?", "options": ["Descuento de $25 y paga $95", "Descuento de $30 y paga $90", "Descuento de $35 y paga $85", "Descuento de $20 y paga $100"], "answer": 1, "explanation": "El 25% de $120 es $30 (descuento). Total a pagar: $120 - $30 = $90."}, {"area": "Razonamiento Lógico", "topic": "Porcentajes", "prompt": "Una bicicleta cuesta $500. Por una promoción especial, su precio se reduce en $75. ¿Qué porcentaje de descuento representa esta reducción?", "options": ["10%", "12%", "15%", "20%"], "answer": 2, "explanation": "(75 / 500) × 100 = 15% de descuento."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "En una carrera participan P, Q, R y S. P llegó inmediatamente antes que Q; R llegó después de Q; S llegó antes que P. ¿Cuál es el orden correcto?", "options": ["S - P - Q - R", "P - Q - S - R", "S - Q - P - R", "R - S - P - Q"], "answer": 0, "explanation": "S va antes que P, P inmediatamente antes que Q, y R después de Q: S - P - Q - R."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "En una carrera participan seis atletas: A, B, C, D, E y F. B llegó inmediatamente después de A; D llegó antes que A; F llegó después de B; C llegó después de D pero antes de A. ¿Cuál es un orden válido de llegada?", "options": ["D - C - A - B - F - E", "C - D - A - B - E - F", "D - A - C - B - F - E", "D - C - B - A - F - E"], "answer": 0, "explanation": "D - C - A - B - F - E cumple: D antes que C, C antes que A, A-B consecutivos y F después de B."}, {"area": "Razonamiento Lógico", "topic": "Ordenamiento Lógico", "prompt": "Siete corredores A, B, C, D, E, F y G participaron en una carrera: A llegó antes que D; B llegó inmediatamente después de C; E llegó antes que A; F llegó después de D; G llegó antes que E. ¿Cuál es un orden posible de llegada?", "options": ["G - A - E - D - F - C - B", "E - G - A - D - C - B - F", "G - E - C - B - A - D - F", "G - E - A - F - D - C - B"], "answer": 2, "explanation": "G - E - C - B - A - D - F respeta G < E < A < D < F y mantiene C-B consecutivos."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En una actividad escolar, los participantes se pueden ubicar en filas de 15 personas. Si se colocaran 3 personas menos en cada fila, sería necesario formar 2 filas adicionales. ¿Cuántas personas participan en la actividad?", "options": ["90 personas", "105 personas", "120 personas", "135 personas"], "answer": 2, "explanation": "15x = 12(x + 2) → 3x = 24 → x = 8 filas. Total: 8 × 15 = 120 personas."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "En un colegio, cierto número de estudiantes se distribuye en filas de 20. Si se colocaran 4 estudiantes menos en cada fila, sería necesario agregar 2 filas. ¿Cuántos estudiantes hay en total?", "options": ["140 estudiantes", "160 estudiantes", "180 estudiantes", "200 estudiantes"], "answer": 1, "explanation": "20x = 16(x + 2) → 4x = 32 → x = 8 filas. Total: 8 × 20 = 160 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "Un grupo de personas puede distribuirse en filas de 25. Si se colocaran 5 personas menos en cada fila, habría que formar 5 filas más. ¿Cuántas personas conforman el grupo?", "options": ["400 personas", "450 personas", "500 personas", "550 personas"], "answer": 2, "explanation": "25x = 20(x + 5) → 5x = 100 → x = 20 filas. Total: 20 × 25 = 500 personas."}, {"area": "Razonamiento Lógico", "topic": "Filas y Distribución", "prompt": "Un grupo de estudiantes puede organizarse en filas de 21. Si se colocaran 3 estudiantes menos en cada fila, sería necesario formar 4 filas más. ¿Cuántos estudiantes conforman el grupo?", "options": ["420 estudiantes", "462 estudiantes", "504 estudiantes", "525 estudiantes"], "answer": 2, "explanation": "21x = 18(x + 4) → 3x = 72 → x = 24 filas. Total: 24 × 21 = 504 estudiantes."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si X es mayor que Y, Z es menor que Y y W es mayor que X, ¿cuál de las siguientes afirmaciones es necesariamente verdadera?", "options": ["W es menor que Z", "Z es mayor que W", "W es mayor que Z", "Y es mayor que W"], "answer": 2, "explanation": "Se cumple W > X > Y > Z, por lo que W es necesariamente mayor que Z."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A es mayor que C, B nunca es mayor que C y D es mayor que A, ¿cuál es el orden correcto de mayor a menor?", "options": ["B > C > A > D", "D > A > C > B", "A > D > C > B", "D > C > A > B"], "answer": 1, "explanation": "Ordenando de mayor a menor: D > A > C ≥ B."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A < B, C > A, D > B y E < A, ¿qué afirmación es necesariamente verdadera?", "options": ["E > D", "D > E", "A > D", "C > D"], "answer": 1, "explanation": "Dado que D > B > A > E, se deduce necesariamente que D > E."}, {"area": "Razonamiento Lógico", "topic": "Relaciones de Orden", "prompt": "Si A > B, C < B, D > A, E < C y F > D, ¿cuál es el orden correcto de mayor a menor?", "options": ["F - D - A - B - C - E", "D - F - A - B - E - C", "F - A - D - B - C - E", "F - D - B - A - C - E"], "answer": 0, "explanation": "Orden descendente completo: F > D > A > B > C > E."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Un automóvil viaja a una velocidad constante de 80 km/h. ¿Qué distancia en kilómetros recorrerá en 3 horas?", "options": ["180 km", "200 km", "240 km", "280 km"], "answer": 2, "explanation": "Distancia = velocidad × tiempo = 80 km/h × 3 h = 240 km."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Para empaquetar 1.200 kg de azúcar, 6 empleados tardan 4 horas. ¿Cuántos kg de azúcar podrán empaquetar 8 empleados en 3 horas?", "options": ["1.200 kg", "1.500 kg", "1.600 kg", "1.800 kg"], "answer": 0, "explanation": "Horas-hombre iniciales: 6 × 4 = 24. Nuevas horas-hombre: 8 × 3 = 24. Empaquetan los mismos 1.200 kg."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Veinte obreros pueden producir 120 pares de zapatos en 18 días. ¿Cuántos obreros pueden producir 80 pares en 24 días?", "options": ["8 obreros", "10 obreros", "12 obreros", "15 obreros"], "answer": 1, "explanation": "x = 20 × (80/120) × (18/24) = 20 × (2/3) × (3/4) = 10 obreros."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "Para construir una casa de 120 m², 8 obreros tardan 30 días. ¿Cuántos obreros se necesitarán para construir una casa de 150 m² en 20 días?", "options": ["12 obreros", "15 obreros", "18 obreros", "20 obreros"], "answer": 1, "explanation": "x = 8 × (150/120) × (30/20) = 8 × 1,25 × 1,5 = 15 obreros."}, {"area": "Razonamiento Lógico", "topic": "Ecuaciones y Regla de 3 Compuesta", "prompt": "En una fábrica, 15 máquinas ensamblan 300 celulares en 2 días. ¿Cuántos días tardarán 10 máquinas en ensamblar 400 celulares?", "options": ["3 días", "4 días", "5 días", "6 días"], "answer": 1, "explanation": "Rendimiento: 300 / (15 × 2) = 10 celulares por máquina-día. Para 400 con 10 máquinas: 400 / 100 = 4 días."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Si 15 metros de tela cuestan $180, ¿cuánto costarán 22 metros de la misma tela?", "options": ["$240", "$252", "$264", "$270"], "answer": 2, "explanation": "Precio por metro: $180 / 15 = $12. Para 22 metros: 22 × $12 = $264."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Un vehículo consume 18 litros de combustible para recorrer 270 km. ¿Cuántos litros consumirá para recorrer 525 km, manteniendo el mismo consumo por kilómetro?", "options": ["30 litros", "32 litros", "35 litros", "36 litros"], "answer": 2, "explanation": "Rendimiento: 270 / 18 = 15 km/litro. Para 525 km: 525 / 15 = 35 litros."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Un automóvil tarda 6 horas en recorrer una distancia a una velocidad constante de 60 km/h. ¿Cuánto tardará en recorrer la misma distancia a 90 km/h?", "options": ["3 horas", "4 horas", "4,5 horas", "5 horas"], "answer": 1, "explanation": "Regla de tres inversa: (6 × 60) / 90 = 4 horas."}, {"area": "Razonamiento Lógico", "topic": "Regla de Tres Simple", "prompt": "Quince bombas iguales vacían una piscina en 4 horas. ¿Cuánto tiempo necesitarán 10 bombas iguales para vaciar la misma piscina?", "options": ["5 horas", "6 horas", "7 horas", "8 horas"], "answer": 1, "explanation": "Regla de tres inversa: (15 × 4) / 10 = 6 horas."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "Un conjunto tiene 6 elementos. ¿Cuántos subconjuntos tiene en total, incluido el vacío y el propio conjunto?", "options": ["12", "32", "36", "64"], "answer": 3, "explanation": "El número total de subconjuntos es 2⁶ = 64."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "En un grupo, todos practican fútbol o básquet. Si 32 practican fútbol, 26 básquet y 12 ambos deportes, ¿cuántas personas hay en el grupo?", "options": ["46", "58", "70", "20"], "answer": 0, "explanation": "n(F ∪ B) = 32 + 26 - 12 = 46 personas."}, {"area": "Razonamiento Lógico", "topic": "Teoría de Conjuntos", "prompt": "En un grupo de 70 aspirantes, 40 aprobaron Matemática, 35 aprobaron Lenguaje y 10 no aprobaron ninguna materia. ¿Cuántos aprobaron ambas materias?", "options": ["5", "10", "15", "20"], "answer": 2, "explanation": "Aprobaron al menos una: 70 - 10 = 60. Ambas: 40 + 35 - 60 = 15 aspirantes."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Calcula y simplifica: (2/3) × (9/10)", "options": ["3/5", "18/13", "11/15", "2/5"], "answer": 0, "explanation": "(2 × 9) / (3 × 10) = 18/30 = 3/5."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Calcula el resultado de: 1/2 + 2/3 - 1/4", "options": ["11/12", "7/12", "5/6", "1/12"], "answer": 0, "explanation": "MCM(2,3,4) = 12: (6 + 8 - 3)/12 = 11/12."}, {"area": "Razonamiento Lógico", "topic": "Fracciones", "prompt": "Un tanque está lleno hasta sus 3/5 partes. Si se utiliza 1/4 de la capacidad total, ¿qué fracción del tanque queda llena?", "options": ["7/20", "2/5", "17/20", "1/3"], "answer": 0, "explanation": "3/5 - 1/4 = (12 - 5)/20 = 7/20."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra MITIGAR:", "options": ["Agravar", "Intensificar", "Disminuir", "Aumentar"], "answer": 2, "explanation": "Mitigar significa aplacar, moderar o disminuir."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra IDÓNEO:", "options": ["Inadecuado", "Apropiado", "Incapaz", "Deficiente"], "answer": 1, "explanation": "Idóneo refiere a lo adecuado o apropiado para un fin."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra INEXORABLE:", "options": ["Flexible", "Implacable", "Compasivo", "Tolerante"], "answer": 1, "explanation": "Inexorable significa inevitable, riguroso o implacable."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra DIÁFANO:", "options": ["Oscuro", "Transparente", "Turbio", "Opaco"], "answer": 1, "explanation": "Diáfano describe a un cuerpo claro o transparente."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "Seleccione el sinónimo de la palabra EXIGUO:", "options": ["Abundante", "Escaso", "Enorme", "Numeroso"], "answer": 1, "explanation": "Exiguo significa insuficiente o escaso."}, {"area": "Razonamiento Verbal", "topic": "Sinónimos", "prompt": "En la oración: «El estudiante afrontó el problema con tenacidad», el sinónimo de TENACIDAD es:", "options": ["Perseverancia", "Debilidad", "Indecisión", "Desinterés"], "answer": 0, "explanation": "Tenacidad equivale a firmeza y perseverancia."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de EFÍMERO:", "options": ["Pasajero", "Breve", "Duradero", "Momentáneo"], "answer": 2, "explanation": "Duradero es lo contrario de efímero o fugaz."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de GENEROSO:", "options": ["Amable", "Caritativo", "Solidario", "Egoísta"], "answer": 3, "explanation": "Egoísta se opone a quien actúa con generosidad."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de SAGAZ:", "options": ["Astuto", "Perspicaz", "Ingenuo", "Inteligente"], "answer": 2, "explanation": "Ingenuo se opone a la astucia propia del sagaz."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de LACÓNICO:", "options": ["Breve", "Conciso", "Extenso", "Sucinto"], "answer": 2, "explanation": "Extenso es lo opuesto a la brevedad de lo lacónico."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "Seleccione el antónimo de CONTUMAZ:", "options": ["Persistente", "Obstinado", "Dócil", "Tenaz"], "answer": 2, "explanation": "Dócil se opone a la terquedad u obstinación del contumaz."}, {"area": "Razonamiento Verbal", "topic": "Antónimos", "prompt": "En la oración: «El candidato fue EXPLÍCITO en su respuesta», el antónimo de EXPLÍCITO es:", "options": ["Claro", "Directo", "Implícito", "Evidente"], "answer": 2, "explanation": "Implícito designa lo sobreentendido, opuesto a explícito."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: OJO : VER ::", "options": ["Oído : escuchar", "Boca : caminar", "Mano : oler", "Nariz : tocar"], "answer": 0, "explanation": "Relación órgano sensorial - función."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: LLAVE : PUERTA ::", "options": ["Contraseña : computadora", "Libro : biblioteca", "Zapato : pie", "Mesa : silla"], "answer": 0, "explanation": "Relación medio de acceso - sistema o espacio protegido."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: PRÓLOGO : LIBRO ::", "options": ["Introducción : discurso", "Final : comienzo", "Índice : palabra", "Título : capítulo"], "answer": 0, "explanation": "Relación parte inicial - obra completa."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: JUEZ : SENTENCIA ::", "options": ["Médico : diagnóstico", "Alumno : escuela", "Libro : lectura", "Agricultor : campo"], "answer": 0, "explanation": "Relación especialista - dictamen profesional."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: MÚSICA : OÍDO ::", "options": ["Pintura : vista", "Perfume : tacto", "Comida : oído", "Libro : gusto"], "answer": 0, "explanation": "Relación arte - sentido que lo percibe."}, {"area": "Razonamiento Verbal", "topic": "Analogías", "prompt": "Complete la analogía: Problema : solución :: pregunta : ?", "options": ["Duda", "Respuesta", "Confusión", "Problema"], "answer": 1, "explanation": "Relación planteamiento - resolución."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "El reciclaje", "passage": "Reciclar consiste en aprovechar materiales que ya han sido utilizados para convertirlos en nuevos productos. El papel, el cartón, el vidrio y algunos tipos de plástico pueden reciclarse. Para facilitar este proceso, es necesario separar correctamente los residuos y depositarlos en los recipientes correspondientes. El reciclaje reduce la cantidad de basura y ayuda a conservar los recursos naturales.", "prompt": "Según el texto anterior, ¿qué se necesita para facilitar el proceso de reciclaje?", "options": ["Mezclar todos los desechos en una sola bolsa.", "Separar correctamente los residuos y depositarlos en los recipientes correspondientes.", "Evitar el uso de papel y cartón en las escuelas.", "Quemar el plástico para reducir su volumen."], "answer": 1, "explanation": "Separar correctamente los residuos y depositarlos en los recipientes adecuados facilita el reciclaje."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "La música", "passage": "La música forma parte de la vida cotidiana de muchas personas. Puede utilizarse para expresar emociones, acompañar celebraciones o simplemente disfrutar de un momento agradable. Escuchar música también puede ayudar a relajarse y mejorar el estado de ánimo. Además, aprender a tocar un instrumento permite desarrollar habilidades como la concentración, la disciplina y la memoria.", "prompt": "De acuerdo con el texto anterior, ¿qué habilidades se desarrollan al aprender a tocar un instrumento musical?", "options": ["Fuerza física, velocidad y resistencia.", "Concentración, disciplina y memoria.", "Cálculo matemático y redacción literaria.", "Oratoria y liderazgo empresarial."], "answer": 1, "explanation": "El texto señala que tocar un instrumento desarrolla la concentración, la disciplina y la memoria."}, {"area": "Razonamiento Verbal", "topic": "Comprensión Lectora", "passageTitle": "Las mariposas", "passage": "Las mariposas son insectos que cumplen una función importante en la naturaleza. Durante su visita a las flores, ayudan a transportar polen de una planta a otra. Su vida comienza como un huevo, del que nace una oruga que posteriormente forma una crisálida. Después de un tiempo, emerge la mariposa adulta. Estos cambios forman parte de un proceso llamado metamorfosis.", "prompt": "Según el texto, ¿cómo se denomina el proceso de cambios por el que pasa una mariposa desde huevo hasta adulta?", "options": ["Polinización", "Fotosíntesis", "Metamorfosis", "Hibernación"], "answer": 2, "explanation": "El texto indica explícitamente que estos cambios forman parte de la metamorfosis."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La desinformación en las redes sociales»:\nI. Como consecuencia, las noticias falsas pueden influir en las opiniones, generar temor y dificultar la comprensión de los acontecimientos.\nII. La desinformación consiste en difundir información falsa o engañosa que puede distorsionar la percepción de la realidad.\nIII. Las redes sociales facilitan la circulación inmediata de contenidos, pero no garantizan que estos hayan sido verificados.\nIV. Por ello, antes de compartir una publicación, conviene comprobar su fuente, contrastarla con otros medios confiables y revisar la fecha de publicación.\nV. Cuando los usuarios comparten mensajes sin comprobar su veracidad, una afirmación engañosa puede llegar rápidamente a numerosas personas.", "options": ["III - II - V - IV - I", "II - V - III - I - IV", "II - III - V - I - IV", "II - III - I - IV - V"], "answer": 2, "explanation": "Definición (II) → contexto en redes (III) → propagación (V) → consecuencia (I) → recomendación (IV)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «El origen de la escritura»:\nI. Con el tiempo, estos sistemas evolucionaron y dieron lugar a diversas formas de escritura adaptadas a distintas lenguas.\nII. La escritura constituye uno de los avances más importantes en la historia de la humanidad.\nIII. Gracias a ella, las sociedades pudieron conservar leyes, conocimientos científicos, relatos históricos y tradiciones culturales.\nIV. En las primeras civilizaciones, surgió la necesidad de registrar operaciones comerciales, productos almacenados y acontecimientos importantes.\nV. De este modo, la escritura favoreció la transmisión del conocimiento y el desarrollo de las sociedades.", "options": ["II - IV - I - III - V", "IV - II - III - I - V", "II - I - IV - V - III", "II - IV - III - V - I"], "answer": 0, "explanation": "Presentación (II) → origen práctico (IV) → evolución (I) → función cultural (III) → síntesis (V)."}, {"area": "Razonamiento Verbal", "topic": "Plan de Redacción", "prompt": "Ordene los siguientes enunciados sobre «La economía circular»:\nI. Para ello, se promueven la reparación de productos, la reutilización de materiales y el reciclaje de residuos.\nII. La economía circular es un modelo de producción y consumo que busca aprovechar los recursos durante el mayor tiempo posible.\nIII. Este enfoque se diferencia del modelo lineal tradicional, basado en extraer recursos, fabricar productos, utilizarlos y desecharlos.\nIV. De esta manera, las empresas y los consumidores pueden contribuir a disminuir la generación de residuos y el consumo de materias primas.\nV. Su aplicación exige rediseñar productos, mejorar los procesos industriales y fomentar hábitos de consumo más responsables.", "options": ["II - I - III - V - IV", "III - II - V - I - IV", "II - III - V - I - IV", "II - V - I - IV - III"], "answer": 2, "explanation": "Definición (II) → contraste con modelo lineal (III) → requisitos (V) → prácticas concretas (I) → resultado (IV)."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que debe eliminarse por inatingencia temática (Tema: El uso responsable de Internet):\nI. Es importante verificar la información antes de compartirla.\nII. Las contraseñas seguras ayudan a proteger las cuentas personales.\nIII. La privacidad digital requiere cuidar los datos personales.\nIV. La fotosíntesis permite a las plantas producir sustancias orgánicas.", "options": ["I", "II", "III", "IV"], "answer": 3, "explanation": "La oración IV trata sobre fotosíntesis, ajena al uso responsable de Internet."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que presenta inatingencia por oposición (Tema: El trabajo en equipo):\nI. La colaboración permite alcanzar objetivos comunes.\nII. La cooperación impide alcanzar resultados satisfactorios.\nIII. La comunicación facilita la coordinación de actividades.\nIV. El respeto fortalece las relaciones entre los miembros del equipo.", "options": ["I", "II", "III", "IV"], "answer": 1, "explanation": "La oración II contradice las ventajas de la cooperación y el trabajo en equipo."}, {"area": "Razonamiento Verbal", "topic": "Oraciones Eliminadas", "prompt": "Identifique la oración que debe eliminarse por redundancia (Tema: La educación):\nI. Constituye un proceso fundamental para el desarrollo humano.\nII. Permite adquirir conocimientos, habilidades y valores.\nIII. La educación es un proceso educativo mediante el cual las personas reciben educación.\nIV. Contribuye al progreso económico y social de las comunidades.", "options": ["I", "II", "III", "IV"], "answer": 2, "explanation": "La oración III es una tautología redundante que no aporta información nueva."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «Es importante cuidar el medioambiente; ________, debemos promover el reciclaje y el uso responsable de los recursos naturales.»", "options": ["Asimismo", "No obstante", "Por el contrario", "Debido a que"], "answer": 0, "explanation": "«Asimismo» enlaza dos ideas complementarias sobre el cuidado ambiental."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «Una alimentación equilibrada favorece el desarrollo físico; ________, contribuye al bienestar mental.»", "options": ["También", "No obstante", "Por lo tanto", "En cambio"], "answer": 0, "explanation": "«También» funciona como conector de adición para sumar otro beneficio."}, {"area": "Razonamiento Verbal", "topic": "Conectores Lógicos", "prompt": "Complete la oración con el conector adecuado: «La tecnología transforma los procesos educativos; ________, facilita la comunicación entre docentes y estudiantes.»", "options": ["Porque", "Aunque", "De igual modo", "Por el contrario"], "answer": 2, "explanation": "«De igual modo» añade una idea paralela en el mismo sentido positivo."}]}};
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DE LA SESIÓN
+    // =========================================================================
+    let currentUser = null;
+    let activeExamMode = "A";     // "A", "B", "C" o "ALL"
+    let examQuestions = [];       // Lista de reactivos activos
+    let userAnswers = [];         // Respuestas seleccionadas por índice
+    let remainingSeconds = 3600;
+    let timerInterval = null;
+    let isExamFinished = false;
+    let finishReason = "";
+
+    // =========================================================================
+    // 4. INICIO DE SESIÓN Y CIERRE DE SESIÓN
+    // =========================================================================
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const codeInput = document.getElementById("accessCode").value.trim();
+      const errorBox = document.getElementById("loginError");
+
+      if (AUTHORIZED_USERS[codeInput]) {
+        const userCfg = AUTHORIZED_USERS[codeInput];
+        currentUser = {
+          code: codeInput,
+          name: userCfg.name,
+          examType: userCfg.examType,
+          label: userCfg.label
+        };
+        errorBox.style.display = "none";
+        document.getElementById("accessCode").value = "";
+        startExamSession(currentUser.examType);
+      } else {
+        errorBox.textContent = "⛔ Código de acceso no válido. Verifica tus credenciales de CETA Preuniversitario.";
+        errorBox.style.display = "block";
+      }
+    });
+
+    function confirmLogout() {
+      if (!isExamFinished) {
+        alert("Debes finalizar el examen antes de salir de la sesión.");
+        return;
+      }
+      if (confirm("¿Deseas cerrar la sesión actual y volver a la pantalla de ingreso?")) {
+        clearInterval(timerInterval);
+        currentUser = null;
+        isExamFinished = false;
+        document.getElementById("examApp").style.display = "none";
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("resultsPanel").style.display = "none";
+        document.getElementById("lockedBanner").style.display = "none";
+        document.getElementById("adminPanelBar").style.display = "none";
+      }
+    }
+
+    function switchAdminExam(mode) {
+      if (!currentUser || currentUser.examType !== "ALL") return;
+      if (mode === activeExamMode) return;
+      const answered = userAnswers.filter(a => a !== null).length;
+      if (!isExamFinished && answered > 0) {
+        if (!confirm("Al cambiar de vista se reiniciarán las respuestas actuales. ¿Deseas continuar?")) {
+          return;
+        }
+      }
+      startExamSession(mode);
+    }
+
+    function buildExamList(mode) {
+      const list = [];
+      let globalId = 1;
+      const keysToLoad = mode === "ALL" ? ["A", "B", "C"] : [mode];
+
+      keysToLoad.forEach((k) => {
+        const examObj = EXAM_BANK[k];
+        examObj.questions.forEach((q, localIdx) => {
+          list.push({
+            ...q,
+            id: globalId++,
+            examCode: k,
+            examTitle: examObj.title,
+            localNumber: localIdx + 1
+          });
+        });
+      });
+
+      return list;
+    }
+
+    function startExamSession(mode) {
+      clearInterval(timerInterval);
+      activeExamMode = mode;
+      isExamFinished = false;
+      finishReason = "";
+
+      examQuestions = buildExamList(mode);
+      userAnswers = new Array(examQuestions.length).fill(null);
+      remainingSeconds = examQuestions.length * 60; // 1 minuto por pregunta (60 min o 180 min)
+
+      // Mostrar interfaz principal
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("examApp").style.display = "block";
+      document.getElementById("resultsPanel").style.display = "none";
+      document.getElementById("lockedBanner").style.display = "none";
+      document.getElementById("timerBox").classList.remove("warning");
+
+      // Habilitar botones de finalización y bloquear TODOS los demás botones hasta finalizar
+      document.getElementById("btnFinishTop").disabled = false;
+      document.getElementById("btnFinishSide").disabled = false;
+      document.getElementById("btnFinishTop").textContent = "✅ Finalizar";
+      document.getElementById("btnFinishSide").textContent = "✅ Finalizar y Calificar";
+
+      const lockedDuringExam = [
+        "btnThemeTop",
+        "btnDownloadPdfTop",
+        "btnDownloadPdfSide",
+        "btnWhatsappTop",
+        "btnWhatsappSide",
+        "btnLogoutTop"
+      ];
+      lockedDuringExam.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.disabled = true;
+          el.title = "Se habilitará al finalizar el examen";
+        }
+      });
+
+      // Datos del usuario en topbar
+      document.getElementById("studentNameDisplay").textContent = currentUser.name;
+      document.getElementById("studentCodeDisplay").textContent = `Código: ${currentUser.code} · ${currentUser.label}`;
+
+      // Panel exclusivo de administrador
+      const adminBar = document.getElementById("adminPanelBar");
+      if (currentUser.examType === "ALL") {
+        adminBar.style.display = "block";
+        ["ALL", "A", "B", "C"].forEach(m => {
+          const tabBtn = document.getElementById(`tab-${m}`);
+          if (tabBtn) tabBtn.classList.toggle("active-tab", m === mode);
+        });
+      } else {
+        adminBar.style.display = "none";
+      }
+
+      // Banner del examen activo
+      const modeTitle = mode === "ALL"
+        ? "Todos los Exámenes Completos (Tipo A + Tipo B + Tipo C)"
+        : EXAM_BANK[mode].title;
+      document.getElementById("examBannerTitle").textContent =
+        `📋 ${modeTitle} (${examQuestions.length} Preguntas · 1 punto c/u)`;
+      document.getElementById("examAssignedBadge").textContent =
+        mode === "ALL" ? "90 R. Lógico + 90 R. Verbal" : "30 R. Lógico + 30 R. Verbal";
+      document.getElementById("totalCountDisplay").textContent = examQuestions.length;
+
+      renderQuestions();
+      updateProgressUI();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. MODO OSCURO / CLARO
+    // =========================================================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+    }
+
+    // =========================================================================
+    // 6. TEMPORIZADOR CON CALIFICACIÓN AUTOMÁTICA
+    // =========================================================================
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isExamFinished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          remainingSeconds = 0;
+          updateTimerUI();
+          finishExam("Tiempo agotado. Calificación automática ejecutada.");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = formatted;
+
+      const timerBox = document.getElementById("timerBox");
+      if (remainingSeconds <= 300) {
+        timerBox.classList.add("warning");
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERIZADO DE PREGUNTAS Y ACTUALIZACIÓN OPTIMIZADA
+    // =========================================================================
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      let currentExamCode = "";
+      let currentArea = "";
+
+      examQuestions.forEach((q, idx) => {
+        // Encabezado de Examen cuando el Admin está en modo ALL
+        if (activeExamMode === "ALL" && q.examCode !== currentExamCode) {
+          currentExamCode = q.examCode;
+          currentArea = "";
+          const grpHeader = document.createElement("div");
+          grpHeader.className = "exam-group-header";
+          grpHeader.innerHTML = `
+            <h2>${q.examTitle.toUpperCase()}</h2>
+            <span>60 Preguntas (30 Razonamiento Lógico + 30 Razonamiento Verbal)</span>
+          `;
+          container.appendChild(grpHeader);
+        }
+
+        // Separador de Área (Razonamiento Lógico / Razonamiento Verbal)
+        if (q.area !== currentArea) {
+          currentArea = q.area;
+          const isVerbal = q.area === "Razonamiento Verbal";
+          const startNum = idx + 1;
+          const endNum = idx + 30;
+          const divider = document.createElement("div");
+          divider.className = `section-divider ${isVerbal ? "verbal" : ""}`;
+          divider.innerHTML = `
+            <h3>${isVerbal ? "SECCIÓN II: RAZONAMIENTO VERBAL" : "SECCIÓN I: RAZONAMIENTO LÓGICO"}</h3>
+            <span>Preguntas ${startNum} a ${endNum} (30 puntos)</span>
+          `;
+          container.appendChild(divider);
+        }
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `question-card-${idx}`;
+
+        if (userAnswers[idx] !== null) {
+          card.classList.add("answered");
+        }
+        if (isExamFinished) {
+          card.classList.add(userAnswers[idx] === q.answer ? "correct-card" : "incorrect-card");
+        }
+
+        let passageHTML = "";
+        if (q.passage) {
+          passageHTML = `
+            <div class="reading-passage">
+              <strong>📖 Lectura — ${q.passageTitle || "Texto de comprensión"}</strong>
+              ${q.passage}
+            </div>
+          `;
+        }
+
+        let optionsHTML = `<div class="options-grid" id="opts-grid-${idx}">`;
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = userAnswers[idx] === optIdx;
+          let extraClasses = "";
+          if (isSelected) extraClasses += " selected";
+          if (isExamFinished) {
+            extraClasses += " locked";
+            if (optIdx === q.answer) {
+              extraClasses += " is-correct";
+            } else if (isSelected && optIdx !== q.answer) {
+              extraClasses += " is-wrong";
+            }
+          }
+
+          optionsHTML += `
+            <label class="option-label ${extraClasses}" id="opt-label-${idx}-${optIdx}">
+              <input type="radio" name="q_${idx}" value="${optIdx}" ${isSelected ? "checked" : ""} ${isExamFinished ? "disabled" : ""} onchange="selectOption(${idx}, ${optIdx})" />
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+        optionsHTML += `</div>`;
+
+        let feedbackHTML = "";
+        if (isExamFinished) {
+          const statusIcon = userAnswers[idx] === q.answer
+            ? "✅ Correcta (+1 pt)"
+            : (userAnswers[idx] === null ? "⚪ Sin responder (0 pts)" : "❌ Incorrecta (0 pts)");
+          feedbackHTML = `
+            <div class="feedback-note">
+              <strong>${statusIcon} — Respuesta correcta: ${letters[q.answer]}) ${q.options[q.answer]}</strong><br/>
+              ${q.explanation}
+            </div>
+          `;
+        }
+
+        const examTag = activeExamMode === "ALL"
+          ? `<span class="q-exam-badge">${q.examTitle} · #${q.localNumber}</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${q.id} de ${examQuestions.length} · (1 punto)</span>
+            <div class="q-badges">
+              ${examTag}
+              <span class="q-topic-badge">${q.topic}</span>
+            </div>
+          </div>
+          ${passageHTML}
+          <div class="q-prompt">${q.prompt}</div>
+          ${optionsHTML}
+          ${feedbackHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIndex, optIndex) {
+      if (isExamFinished) return; // Bloqueo estricto tras finalizar
+      userAnswers[qIndex] = optIndex;
+
+      // Actualización optimizada solo de la tarjeta modificada (sin re-renderizar todo)
+      const card = document.getElementById(`question-card-${qIndex}`);
+      if (card) card.classList.add("answered");
+
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById(`opt-label-${qIndex}-${i}`);
+        if (lbl) lbl.classList.toggle("selected", i === optIndex);
+      }
+
+      const dot = document.getElementById(`nav-dot-${qIndex}`);
+      if (dot) dot.classList.add("done");
+
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("progressBarFill").style.width = `${(answered / examQuestions.length) * 100}%`;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      examQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `nav-dot-${idx}`;
+        btn.className = "nav-dot";
+        btn.textContent = q.id;
+        btn.title = `Ir a pregunta ${q.id} (${q.examTitle} - ${q.topic})`;
+
+        if (isExamFinished) {
+          btn.classList.add(userAnswers[idx] === q.answer ? "res-ok" : "res-bad");
+        } else if (userAnswers[idx] !== null) {
+          btn.classList.add("done");
+        }
+
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${idx}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgressUI() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("progressBarFill").style.width = `${(answered / examQuestions.length) * 100}%`;
+      renderNavGrid();
+    }
+
+    // =========================================================================
+    // 8. FINALIZACIÓN, BLOQUEO DE RESPUESTAS Y CALIFICACIÓN
+    // =========================================================================
+    function confirmFinishExam() {
+      if (isExamFinished) return;
+      const total = examQuestions.length;
+      const answered = userAnswers.filter(a => a !== null).length;
+      const pending = total - answered;
+      const msg = pending > 0
+        ? `Tienes ${pending} pregunta(s) sin responder de ${total}. ¿Deseas finalizar y bloquear el examen ahora?`
+        : `Has completado las ${total} preguntas. ¿Deseas finalizar y calificar el examen ahora?`;
+
+      if (confirm(msg)) {
+        finishExam("Examen enviado manualmente.");
+      }
+    }
+
+    function calculateResults() {
+      let totalScore = 0;
+      const areaStats = {
+        "Razonamiento Lógico": { correct: 0, total: 0 },
+        "Razonamiento Verbal": { correct: 0, total: 0 }
+      };
+      const topicStats = {};
+
+      examQuestions.forEach((q, idx) => {
+        areaStats[q.area].total++;
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { correct: 0, total: 0, area: q.area };
+        }
+        topicStats[q.topic].total++;
+
+        if (userAnswers[idx] === q.answer) {
+          totalScore++;
+          areaStats[q.area].correct++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      return {
+        totalScore,
+        maxScore: examQuestions.length,
+        percentage: ((totalScore / examQuestions.length) * 100).toFixed(1),
+        areaStats,
+        topicStats
+      };
+    }
+
+    function finishExam(reason) {
+      if (isExamFinished) return;
+      isExamFinished = true;
+      finishReason = reason;
+      clearInterval(timerInterval);
+
+      // Bloqueo de interfaz
+      document.getElementById("lockedBanner").style.display = "block";
+      document.getElementById("btnFinishTop").disabled = true;
+      document.getElementById("btnFinishSide").disabled = true;
+      document.getElementById("btnFinishTop").textContent = "🔒 Finalizado";
+      document.getElementById("btnFinishSide").textContent = "🔒 Respuestas Bloqueadas";
+
+      // Habilitar TODOS los botones al finalizar el examen
+      const unlockAfterExam = [
+        { id: "btnThemeTop", title: "Cambiar Modo Oscuro / Claro" },
+        { id: "btnDownloadPdfTop", title: "Descargar Reporte Completo en PDF" },
+        { id: "btnDownloadPdfSide", title: "Descargar Reporte Completo en PDF" },
+        { id: "btnWhatsappTop", title: "Enviar reporte completo por WhatsApp (+593 98 846 8474)" },
+        { id: "btnWhatsappSide", title: "Enviar reporte completo por WhatsApp (+593 98 846 8474)" },
+        { id: "btnLogoutTop", title: "Cerrar sesión" }
+      ];
+      unlockAfterExam.forEach((item) => {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.disabled = false;
+          el.title = item.title;
+        }
+      });
+
+      const results = calculateResults();
+      const modeName = activeExamMode === "ALL" ? "Todos los Exámenes (A+B+C)" : EXAM_BANK[activeExamMode].title;
+
+      // Mostrar panel de resultados
+      const resultsPanel = document.getElementById("resultsPanel");
+      resultsPanel.style.display = "block";
+      document.getElementById("resStudentName").textContent = `${currentUser.name} (${currentUser.code})`;
+      document.getElementById("resReasonText").textContent =
+        `${modeName} · ${reason} · Tiempo restante: ${document.getElementById("timerDisplay").textContent}`;
+      document.getElementById("resTotalScore").textContent = results.totalScore;
+      document.getElementById("resMaxScore").textContent = results.maxScore;
+      document.getElementById("resPercentage").textContent =
+        `${results.percentage}% de efectividad (${results.totalScore} / ${results.maxScore} pts)`;
+
+      const breakdownContainer = document.getElementById("topicBreakdown");
+      breakdownContainer.innerHTML = "";
+      ["Razonamiento Lógico", "Razonamiento Verbal"].forEach((area) => {
+        const st = results.areaStats[area];
+        const pct = st.total > 0 ? ((st.correct / st.total) * 100).toFixed(0) : 0;
+        const div = document.createElement("div");
+        div.className = "topic-stat";
+        div.innerHTML = `
+          <h4>Área: ${area}</h4>
+          <div class="stat-val">${st.correct} / ${st.total} <span style="font-size: 0.85rem; color: var(--text-muted);">(${pct}%)</span></div>
+        `;
+        breakdownContainer.appendChild(div);
+      });
+
+      renderQuestions();
+      renderNavGrid();
+      runAIAnalysis();
+
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // 9. ANÁLISIS DE IA INTEGRADA (GEMINI API + MOTOR DIAGNÓSTICO LOCAL)
+    // =========================================================================
+    async function runAIAnalysis() {
+      const outputEl = document.getElementById("aiAnalysisOutput");
+      const results = calculateResults();
+      const apiKey = document.getElementById("geminiApiKey").value.trim();
+
+      outputEl.textContent = "⏳ Analizando desempeño académico y patrones de respuesta...";
+
+      const buildLocalDiagnostic = () => {
+        const topicEntries = Object.entries(results.topicStats).map(([topic, s]) => ({
+          topic,
+          area: s.area,
+          correct: s.correct,
+          total: s.total,
+          pct: Math.round((s.correct / s.total) * 100)
+        }));
+        topicEntries.sort((a, b) => b.pct - a.pct);
+
+        const best = topicEntries[0];
+        const weakest = topicEntries[topicEntries.length - 1];
+        const pctNum = parseFloat(results.percentage);
+
+        const level = pctNum >= 85 ? "Sobresaliente (Excelente preparación para admisión)"
+                    : pctNum >= 70 ? "Satisfactorio (Buen dominio general)"
+                    : pctNum >= 50 ? "En proceso (Requiere refuerzo focalizado)"
+                    : "Inicial (Necesita nivelación intensiva)";
+
+        const rl = results.areaStats["Razonamiento Lógico"];
+        const rv = results.areaStats["Razonamiento Verbal"];
+
+        const weakTopics = topicEntries.filter(t => t.pct < 70);
+        let plan = "";
+        if (weakTopics.length === 0) {
+          plan = "• Dominio sólido en todos los temas evaluados. Mantener la práctica cronometrada.";
+        } else {
+          weakTopics.slice(-5).reverse().forEach(t => {
+            plan += `• ${t.topic} (${t.area}): ${t.correct}/${t.total} (${t.pct}%) — Reforzar teoría y ejercicios aplicados del módulo CETA.\n`;
+          });
+        }
+
+        return `📊 DIAGNÓSTICO ACADÉMICO — ${currentUser.name}\n` +
+               `• Calificación Global: ${results.totalScore}/${results.maxScore} puntos (${results.percentage}%) — Nivel: ${level}.\n` +
+               `• Razonamiento Lógico: ${rl.correct}/${rl.total} (${Math.round((rl.correct / rl.total) * 100)}%) | Razonamiento Verbal: ${rv.correct}/${rv.total} (${Math.round((rv.correct / rv.total) * 100)}%).\n` +
+               `• Mayor Fortaleza: ${best.topic} (${best.correct}/${best.total}, ${best.pct}%).\n` +
+               `• Área Prioritaria de Mejora: ${weakest.topic} (${weakest.correct}/${weakest.total}, ${weakest.pct}%).\n\n` +
+               `🎯 PLAN DE REFUERZO RECOMENDADO (MÓDULOS CETA):\n${plan}`;
+      };
+
+      if (!apiKey) {
+        outputEl.textContent = buildLocalDiagnostic();
+        return;
+      }
+
+      try {
+        const topicSummary = Object.entries(results.topicStats)
+          .map(([t, s]) => `- ${t} (${s.area}): ${s.correct}/${s.total}`)
+          .join("\n");
+
+        const promptText = `Actúa como tutor experto en Razonamiento Lógico y Verbal de CETA Preuniversitario. Analiza los resultados del estudiante ${currentUser.name}:
+Puntaje total: ${results.totalScore}/${results.maxScore} (${results.percentage}%).
+Desglose por temas:
+${topicSummary}
+Genera un análisis conciso, motivador y técnico en español con: 1) Valoración general, 2) Fortalezas detectadas, y 3) Recomendaciones concretas de estudio para los temas con menor puntaje.`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        });
+
+        if (!response.ok) throw new Error("Error en la respuesta de Gemini API");
+        const data = await response.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        outputEl.textContent = aiText ? aiText : buildLocalDiagnostic();
+      } catch (err) {
+        outputEl.textContent = buildLocalDiagnostic() + "\n\n(Nota: Se utilizó el motor de diagnóstico local al no poder conectar con la API externa).";
+      }
+    }
+
+    // =========================================================================
+    // 10. EXPORTACIÓN COMPLETA A PDF (jsPDF)
+    // =========================================================================
+    function generateFullPDF() {
+      if (!isExamFinished) {
+        alert("Debes finalizar el examen primero para habilitar la descarga del PDF.");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const results = calculateResults();
+      const letters = ["A", "B", "C", "D"];
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const maxLineWidth = pageWidth - margin * 2;
+      let y = 18;
+
+      const checkPageBreak = (neededHeight = 12) => {
+        if (y + neededHeight > pageHeight - 15) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      const modeTitle = activeExamMode === "ALL"
+        ? "BANCO COMPLETO (EXÁMENES TIPO A, B Y C)"
+        : EXAM_BANK[activeExamMode].title.toUpperCase();
+
+      // Encabezado institucional
+      doc.setFillColor(27, 54, 93);
+      doc.rect(0, 0, pageWidth, 28, "F");
+      doc.setTextColor(250, 204, 21);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("CETA PREUNIVERSITARIO", margin, 12);
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(9.5);
+      doc.text(`EXAMEN INTEGRAL (R. LÓGICO Y R. VERBAL) — ${modeTitle}`, margin, 20);
+
+      y = 36;
+      doc.setTextColor(20, 20, 20);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Estudiante: ${currentUser.name}`, margin, y);
+      doc.text(`Código: ${currentUser.code}`, pageWidth - margin - 55, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.text(`Fecha de emisión: ${new Date().toLocaleString("es-EC")}`, margin, y);
+      doc.text(`Estado: ${isExamFinished ? "FINALIZADO Y CALIFICADO" : "EN CURSO (BORRADOR)"}`, pageWidth - margin - 75, y);
+      y += 8;
+
+      // Cuadro resumen de calificación
+      const rl = results.areaStats["Razonamiento Lógico"];
+      const rv = results.areaStats["Razonamiento Verbal"];
+      doc.setDrawColor(180, 180, 180);
+      doc.setFillColor(245, 247, 250);
+      doc.roundedRect(margin, y, maxLineWidth, 24, 3, 3, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(`Calificación Total: ${results.totalScore} / ${results.maxScore} puntos (${results.percentage}%)`, margin + 5, y + 8);
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Razonamiento Lógico: ${rl.correct}/${rl.total}   |   Razonamiento Verbal: ${rv.correct}/${rv.total}`, margin + 5, y + 16);
+      y += 31;
+
+      // Diagnóstico IA si finalizó
+      if (isExamFinished) {
+        const aiText = document.getElementById("aiAnalysisOutput").textContent;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text("ANÁLISIS PEDAGÓGICO DE IA:", margin, y);
+        y += 5;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        const aiLines = doc.splitTextToSize(aiText, maxLineWidth);
+        aiLines.forEach(line => {
+          checkPageBreak(5);
+          doc.text(line, margin, y);
+          y += 4.3;
+        });
+        y += 5;
+      }
+
+      // Listado completo de reactivos
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      checkPageBreak(10);
+      doc.text(`DETALLE COMPLETO DE LOS ${examQuestions.length} EJERCICIOS`, margin, y);
+      y += 7;
+
+      examQuestions.forEach((q, idx) => {
+        checkPageBreak(26);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.2);
+        if (q.area === "Razonamiento Lógico") {
+          doc.setTextColor(27, 54, 93);
+        } else {
+          doc.setTextColor(153, 27, 27);
+        }
+        const prefixTag = activeExamMode === "ALL" ? `[${q.examTitle}] ` : "";
+        doc.text(`Pregunta ${q.id} ${prefixTag}[${q.area} · ${q.topic}] — (1 pt)`, margin, y);
+        y += 4.5;
+
+        doc.setTextColor(25, 25, 25);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.7);
+
+        if (q.passage) {
+          const pLines = doc.splitTextToSize(`Lectura (${q.passageTitle}): ${q.passage}`, maxLineWidth);
+          pLines.forEach(pl => {
+            checkPageBreak(4.5);
+            doc.text(pl, margin, y);
+            y += 4.0;
+          });
+        }
+
+        const qLines = doc.splitTextToSize(q.prompt, maxLineWidth);
+        qLines.forEach(ql => {
+          checkPageBreak(4.5);
+          doc.text(ql, margin, y);
+          y += 4.1;
+        });
+
+        q.options.forEach((opt, oIdx) => {
+          checkPageBreak(4.5);
+          const isUser = userAnswers[idx] === oIdx;
+          const isRight = q.answer === oIdx;
+          let lineStr = `   ${letters[oIdx]}) ${opt}`;
+          if (isExamFinished) {
+            if (isRight) lineStr += "  [CORRECTA]";
+            if (isUser && !isRight) lineStr += "  [TU RESPUESTA]";
+            if (isUser && isRight) lineStr += "  [TU RESPUESTA - ACERTADA]";
+          } else if (isUser) {
+            lineStr += "  [SELECCIONADA]";
+          }
+          const optLines = doc.splitTextToSize(lineStr, maxLineWidth);
+          optLines.forEach(ol => {
+            checkPageBreak(4.3);
+            doc.text(ol, margin, y);
+            y += 4.0;
+          });
+        });
+
+        if (isExamFinished) {
+          checkPageBreak(5);
+          doc.setFont("helvetica", "italic");
+          doc.setTextColor(80, 80, 80);
+          const expLines = doc.splitTextToSize(`Sustento: ${q.explanation}`, maxLineWidth);
+          expLines.forEach(el => {
+            checkPageBreak(4.2);
+            doc.text(el, margin + 3, y);
+            y += 3.9;
+          });
+          doc.setTextColor(25, 25, 25);
+          doc.setFont("helvetica", "normal");
+        }
+
+        y += 3.5;
+      });
+
+      doc.save(`Examen_Integral_${activeExamMode}_${currentUser.code}_CETA.pdf`);
+    }
+
+    // =========================================================================
+    // 11. ENVÍO DIRECTO POR WHATSAPP (+593 98 846 8474) PARA ADJUNTAR EL PDF
+    // =========================================================================
+    function sendResultsViaWhatsApp() {
+      if (!isExamFinished) {
+        alert("Debes finalizar el examen primero para habilitar el envío por WhatsApp.");
+        return;
+      }
+
+      const results = calculateResults();
+      const modeName = activeExamMode === "ALL"
+        ? "Todos los Exámenes (Tipo A, B y C)"
+        : EXAM_BANK[activeExamMode].title;
+      const rl = results.areaStats["Razonamiento Lógico"];
+      const rv = results.areaStats["Razonamiento Verbal"];
+      const rlPct = rl.total > 0 ? Math.round((rl.correct / rl.total) * 100) : 0;
+      const rvPct = rv.total > 0 ? Math.round((rv.correct / rv.total) * 100) : 0;
+
+      const message =
+        `🎓 *CETA PREUNIVERSITARIO — ENTREGA DE EXAMEN*\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 *Estudiante:* ${currentUser.name}\n` +
+        `🔑 *Código:* ${currentUser.code}\n` +
+        `📝 *Examen:* ${modeName}\n` +
+        `📅 *Fecha:* ${new Date().toLocaleString("es-EC")}\n` +
+        `🏆 *Calificación:* ${results.totalScore} / ${results.maxScore} (${results.percentage}%)\n` +
+        `• Razonamiento Lógico: ${rl.correct}/${rl.total} (${rlPct}%)\n` +
+        `• Razonamiento Verbal: ${rv.correct}/${rv.total} (${rvPct}%)\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `📎 *Adjunto el archivo PDF con el reporte completo de mi examen.*`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+  </script>
+</body>
+</html>
