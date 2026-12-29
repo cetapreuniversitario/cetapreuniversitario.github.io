@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Simulador — Policía Nacional del Ecuador | CETA Preuniversitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #f4f6fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #eef1f7;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #991b1b;
+      --accent-gold: #d97706;
+      --accent-gold-bg: rgba(217, 119, 6, 0.12);
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+    }
+
+    html.dark {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #131a26;
+      --bg-tertiary: #1b2434;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #283548;
+      --accent-red: #dc2626;
+      --accent-red-hover: #ef4444;
+      --accent-gold: #f59e0b;
+      --accent-gold-bg: rgba(245, 158, 11, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(40%);
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Pantalla de acceso */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, rgba(185, 28, 28, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.12), transparent 45%),
+                  var(--bg-primary);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fef08a;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .login-card h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .exam-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-color);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .spec-item strong {
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .success-msg {
+      color: var(--success);
+      background-color: var(--success-bg);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Header fijo del examen */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #facc15;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .student-info h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .student-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      color: var(--accent-gold);
+    }
+
+    .timer-box.warning {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Layout principal */
+    .main-container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .standard-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Tarjetas de preguntas */
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .question-card.correct-card {
+      border-left: 4px solid var(--success);
+    }
+
+    .question-card.incorrect-card {
+      border-left: 4px solid var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+    }
+
+    .q-topic-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.94rem;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: var(--accent-gold);
+    }
+
+    .option-label.selected {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold-bg);
+      font-weight: 600;
+    }
+
+    .option-label.locked {
+      cursor: not-allowed;
+    }
+
+    .option-label.is-correct {
+      border-color: var(--success) !important;
+      background-color: var(--success-bg) !important;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .option-label.is-wrong {
+      border-color: var(--danger) !important;
+      background-color: var(--danger-bg) !important;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .option-label input[type="radio"] {
+      display: none;
+    }
+
+    .feedback-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* Panel lateral derecho */
+    .sidebar-card {
+      position: sticky;
+      top: 78px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-summary {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-tertiary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b91c1c, #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-dot {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-dot.done {
+      background-color: var(--accent-gold);
+      color: #111827;
+      border-color: var(--accent-gold);
+    }
+
+    .nav-dot.res-ok {
+      background-color: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .nav-dot.res-bad {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .lock-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* Panel de resultados e IA */
+    #resultsPanel {
+      display: none;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .score-circle .big-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #facc15;
+      line-height: 1.1;
+    }
+
+    .score-circle span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .topic-stat {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .topic-stat h4 {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .topic-stat .stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .ai-box {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .ai-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ai-box-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-gold);
+    }
+
+    .ai-api-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ai-api-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .ai-content {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .locked-banner {
+      display: none;
+      background-color: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--danger);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       MODAL CRUD DE CONFIRMACIÓN PARA FINALIZAR EXAMEN
+       ========================================================================= */
+    .crud-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .crud-modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .crud-modal-card {
+      width: 100%;
+      max-width: 490px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: slideUp 0.22s ease;
+    }
+
+    .crud-modal-header {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.3);
+    }
+
+    .crud-modal-header h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .crud-modal-close {
+      background: transparent;
+      border: none;
+      color: #fef08a;
+      font-size: 1.35rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .crud-modal-close:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .crud-modal-body {
+      padding: 22px;
+    }
+
+    .crud-modal-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .crud-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .crud-stat-box {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .crud-stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .crud-stat-box strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .crud-stat-box.pending strong {
+      color: var(--accent-gold);
+    }
+
+    .crud-stat-box.answered strong {
+      color: var(--success);
+    }
+
+    .crud-warning-note {
+      background-color: var(--accent-gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent-gold);
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .crud-modal-footer {
+      padding: 16px 22px;
+      background-color: var(--bg-tertiary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INGRESO (PASO 1: CÓDIGO -> PASO 2: NOMBRE OBLIGATORIO) -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="brand-badge">CETA PREUNIVERSITARIO</div>
+      <h1>Simulador Policía Nacional del Ecuador</h1>
+      <p class="subtitle">Banco Oficial de 1000 Reactivos — 6 Ejes Temáticos</p>
+
+      <div class="exam-specs">
+        <div class="spec-item">
+          <span>Reactivos</span>
+          <strong>100 / 1000</strong>
+        </div>
+        <div class="spec-item">
+          <span>Puntaje</span>
+          <strong>100 Puntos</strong>
+        </div>
+        <div class="spec-item">
+          <span>Duración</span>
+          <strong>80 Minutos</strong>
+        </div>
+      </div>
+
+      <div id="loginError" class="error-msg"></div>
+      <div id="loginSuccess" class="success-msg"></div>
+
+      <!-- PASO 1: VALIDACIÓN DE CÓDIGO -->
+      <form id="codeForm">
+        <div class="form-group">
+          <label for="accessCode">Código de Acceso</label>
+          <input type="password" id="accessCode" class="form-control" placeholder="Ingresa el código de acceso" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          Validar Código
+        </button>
+      </form>
+
+      <!-- PASO 2: NOMBRE OBLIGATORIO (OCULTO HASTA VALIDAR CÓDIGO) -->
+      <form id="nameForm" style="display: none;">
+        <div class="form-group">
+          <label for="studentName">Nombre Completo del Estudiante (Obligatorio)</label>
+          <input type="text" id="studentName" class="form-control" placeholder="Ej: Carlos Andrés Pérez López" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; margin-bottom: 8px;">
+          Iniciar Examen (80 Minutos)
+        </button>
+        <button type="button" class="btn btn-secondary" style="width: 100%; padding: 10px;" onclick="resetLoginStep()">
+          Cambiar Código
+        </button>
+      </form>
+
+      <div style="margin-top: 18px; display: flex; justify-content: center;">
+        <button type="button" class="btn btn-secondary" onclick="toggleTheme()" style="font-size: 0.82rem; padding: 7px 14px;">
+          🌓 Cambiar Modo Oscuro / Claro
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERFAZ DEL EXAMEN -->
+  <div id="examApp" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-title">
+          <div class="logo-box">CETA</div>
+          <div class="student-info">
+            <h2 id="studentNameDisplay">Postulante</h2>
+            <span id="studentCodeDisplay">Código: ---</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div id="timerBox" class="timer-box" title="Tiempo restante">
+            ⏱️ <span id="timerDisplay">80:00</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleTheme()">
+            🌓 Modo
+          </button>
+          <button type="button" id="btnNewAttempt" class="btn btn-secondary" onclick="restartNewAttempt()" disabled title="Se activa al finalizar el examen">
+            🔄 Nuevas 100
+          </button>
+          <button type="button" id="btnDownloadPdfTop" class="btn btn-gold" onclick="generateFullPDF()" disabled title="Se activa al finalizar el examen">
+            📄 Descargar PDF
+          </button>
+          <button type="button" id="btnWhatsappTop" class="btn btn-whatsapp" onclick="sendWhatsAppResults()" disabled title="Se activa al finalizar el examen">
+            📲 WhatsApp
+          </button>
+          <button type="button" id="btnFinishTop" class="btn btn-primary" onclick="openFinishCrudModal()">
+            ✅ Finalizar Examen
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div>
+        <div id="lockedBanner" class="locked-banner">
+          🔒 Examen finalizado y bloqueado. No se permiten modificaciones en las respuestas. Ya puedes descargar tu PDF y enviar tu resultado por WhatsApp.
+        </div>
+
+        <!-- PANEL DE RESULTADOS Y ANÁLISIS DE IA -->
+        <section id="resultsPanel">
+          <div class="results-header">
+            <div>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase;">Acta de Calificación Oficial</span>
+              <h2 id="resStudentName" style="font-size: 1.45rem; font-weight: 800; margin-top: 2px;">Postulante</h2>
+              <p id="resReasonText" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;"></p>
+            </div>
+            <div class="score-circle">
+              <div class="big-score"><span id="resTotalScore" style="font-size: 2rem; opacity: 1;">0</span> / 100</div>
+              <span id="resPercentage">0.0% de acierto</span>
+            </div>
+          </div>
+
+          <div class="topic-breakdown" id="topicBreakdown"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" id="btnDownloadPdfPanel" class="btn btn-gold" onclick="generateFullPDF()" disabled>
+              📥 Descargar Reporte Completo en PDF
+            </button>
+            <button type="button" id="btnWhatsappPanel" class="btn btn-whatsapp" onclick="sendWhatsAppResults()" disabled>
+              📲 Enviar Resultado por WhatsApp (+593 98 846 8474)
+            </button>
+            <button type="button" id="btnAiPanel" class="btn btn-secondary" onclick="runAIAnalysis()" disabled>
+              🤖 Regenerar Análisis Pedagógico con IA
+            </button>
+            <button type="button" id="btnNewAttemptPanel" class="btn btn-primary" onclick="restartNewAttempt()" disabled>
+              🔄 Generar Nuevo Simulacro (100 Aleatorias)
+            </button>
+          </div>
+
+          <div class="ai-box">
+            <div class="ai-box-header">
+              <h3>✨ Análisis Psicopedagógico de IA Integrada</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Diagnóstico personalizado por eje temático</span>
+            </div>
+            <div class="ai-api-row">
+              <input type="password" id="geminiApiKey" placeholder="Opcional: Pega tu API Key de Google Gemini para análisis generativo en vivo" />
+              <button type="button" id="btnGeminiLive" class="btn btn-secondary" onclick="runAIAnalysis()" style="padding: 8px 14px; font-size: 0.83rem;" disabled>
+                Analizar con Gemini AI
+              </button>
+            </div>
+            <div id="aiAnalysisOutput" class="ai-content">
+              Finaliza el examen para generar el diagnóstico inteligente de fortalezas y áreas de mejora.
+            </div>
+          </div>
+        </section>
+
+        <!-- ENCABEZADO DEL EXAMEN COMPLETO -->
+        <div class="exam-banner">
+          <div class="exam-banner-title">
+            <span>📋 Examen Aleatorio (100 Preguntas · 1 punto c/u · Base de 1000 reactivos)</span>
+          </div>
+          <span class="standard-pill" id="bankInfoBadge">Banco Activo: 1000 preguntas</span>
+        </div>
+
+        <!-- CONTENEDOR DE PREGUNTAS -->
+        <div id="questionsContainer"></div>
+      </div>
+
+      <!-- BARRA LATERAL DE NAVEGACIÓN -->
+      <aside class="sidebar-card">
+        <h3>Navegador de Reactivos</h3>
+        <div class="progress-summary">
+          Respondidas: <strong id="answeredCount">0</strong> de <strong>100</strong>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+        <button type="button" id="btnFinishSide" class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" onclick="openFinishCrudModal()">
+          ✅ Finalizar y Calificar
+        </button>
+        <button type="button" id="btnDownloadPdfSide" class="btn btn-gold" style="width: 100%; margin-bottom: 8px;" onclick="generateFullPDF()" disabled>
+          📄 Descargar PDF Completo
+        </button>
+        <button type="button" id="btnWhatsappSide" class="btn btn-whatsapp" style="width: 100%;" onclick="sendWhatsAppResults()" disabled>
+          📲 Enviar por WhatsApp
+        </button>
+        <p id="lockHintText" class="lock-hint">
+          🔒 Los botones de PDF, WhatsApp y Nuevo Simulacro se activarán al finalizar el examen.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL CRUD DE CONFIRMACIÓN PARA FINALIZAR EXAMEN -->
+  <div id="finishCrudModal" class="crud-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="finishModalTitle" onclick="handleModalBackdropClick(event)">
+    <div class="crud-modal-card">
+      <div class="crud-modal-header">
+        <h3 id="finishModalTitle">⚠️ Confirmar Finalización del Examen</h3>
+        <button type="button" class="crud-modal-close" aria-label="Cerrar" onclick="closeFinishCrudModal()">&times;</button>
+      </div>
+      <div class="crud-modal-body">
+        <p class="crud-modal-text" id="crudModalMessage">
+          ¿Estás seguro de que deseas finalizar y calificar tu examen ahora?
+        </p>
+        <div class="crud-stats-grid">
+          <div class="crud-stat-box answered">
+            <span>Respondidas</span>
+            <strong id="modalAnsweredCount">0</strong>
+          </div>
+          <div class="crud-stat-box pending">
+            <span>Sin Responder</span>
+            <strong id="modalPendingCount">100</strong>
+          </div>
+          <div class="crud-stat-box">
+            <span>Tiempo Rest.</span>
+            <strong id="modalTimeLeft">80:00</strong>
+          </div>
+        </div>
+        <div class="crud-warning-note">
+          🔒 Al confirmar, tus respuestas quedarán bloqueadas y se habilitarán las opciones de <strong>Descargar PDF</strong>, <strong>Enviar por WhatsApp</strong> y <strong>Nuevo Simulacro</strong>.
+        </div>
+      </div>
+      <div class="crud-modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeFinishCrudModal()">
+          ↩️ Cancelar y Seguir
+        </button>
+        <button type="button" class="btn btn-primary" onclick="confirmFinishFromCrud()">
+          ✅ Confirmar y Finalizar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN GENERAL
+    // =========================================================================
+    const ACCESS_CODE = "CETAPRE2026";
+    const WHATSAPP_NUMBER = "593988468474"; // +593 98 846 8474
+    const TOTAL_EXAM_QUESTIONS = 100;
+    const TOTAL_EXAM_SECONDS = 80 * 60; // 80 minutos exactos
+
+    // =========================================================================
+    // 2. GENERADOR DE BASE DE 1000 PREGUNTAS (6 EJES TEMÁTICOS)
+    // =========================================================================
+    const TOPICS = [
+      "Matemática y Razonamiento Numérico",
+      "Lengua y Literatura / Comprensión Lectora",
+      "Estudios Sociales, Historia y Realidad Nacional",
+      "Física / Ciencias",
+      "Inglés Básico",
+      "Razonamiento Lógico y Psicométrico"
+    ];
+
+    function createSeededRandom(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function shuffleWithRng(arr, rng) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeMcq(topic, prompt, correctVal, distractors, explanation, rng) {
+      const uniqueDistractors = [];
+      for (const d of distractors) {
+        const ds = String(d);
+        if (ds !== String(correctVal) && !uniqueDistractors.includes(ds)) {
+          uniqueDistractors.push(ds);
+        }
+      }
+      let fallbackNum = 1;
+      while (uniqueDistractors.length < 3) {
+        const cand = String(correctVal + (fallbackNum++));
+        if (cand !== String(correctVal) && !uniqueDistractors.includes(cand)) {
+          uniqueDistractors.push(cand);
+        }
+      }
+      const rawOptions = shuffleWithRng([String(correctVal), ...uniqueDistractors.slice(0, 3)], rng);
+      return {
+        topic,
+        prompt,
+        options: rawOptions,
+        answer: rawOptions.indexOf(String(correctVal)),
+        explanation
+      };
+    }
+
+    function build1000QuestionBank() {
+      const rng = createSeededRandom(20261229);
+      const bank = [];
+
+      // A. LENGUA Y LITERATURA / COMPRENSIÓN LECTORA (170 preguntas)
+      const lenguaTopic = TOPICS[1];
+      const sinPairs = [
+        ["DILIGENTE", "Aplicado", "Perezoso", "Descuidado", "Negligente"],
+        ["EFÍMERO", "Pasajero", "Eterno", "Duradero", "Permanente"],
+        ["HOSTIL", "Adverso", "Amistoso", "Cordial", "Agradable"],
+        ["PERSUADIR", "Convencer", "Rechazar", "Ignorar", "Contradecir"],
+        ["ADVERSIDAD", "Dificultad", "Ventaja", "Éxito", "Beneficio"],
+        ["MITIGAR", "Disminuir", "Agravar", "Intensificar", "Aumentar"],
+        ["VERAZ", "Sincero", "Falso", "Engañoso", "Mentiroso"],
+        ["OBSOLETO", "Anticuado", "Moderno", "Actual", "Innovador"],
+        ["IDÓNEO", "Apropiado", "Inadecuado", "Incapaz", "Deficiente"],
+        ["SAGAZ", "Astuto", "Ingenuo", "Torpe", "Despistado"],
+        ["PERSPICAZ", "Agudo", "Ingenuo", "Desatento", "Torpe"],
+        ["RETICENTE", "Reservado", "Comunicativo", "Expresivo", "Entusiasta"],
+        ["LACÓNICO", "Breve", "Extenso", "Detallado", "Prolongado"],
+        ["CONSPICUO", "Destacado", "Oculto", "Desconocido", "Insignificante"],
+        ["INEXORABLE", "Implacable", "Flexible", "Compasivo", "Tolerante"],
+        ["PRÍSTINO", "Original", "Deteriorado", "Usado", "Moderno"],
+        ["ACIAGO", "Desafortunado", "Feliz", "Favorable", "Venturoso"],
+        ["PARSIMONIA", "Lentitud", "Rapidez", "Violencia", "Energía"],
+        ["FÚTIL", "Trivial", "Importante", "Fundamental", "Esencial"],
+        ["DIÁFANO", "Claro", "Confuso", "Oscuro", "Ambiguo"],
+        ["EQUITATIVO", "Justo", "Parcial", "Injusto", "Arbitrario"],
+        ["PROBIDAD", "Honestidad", "Corrupción", "Engaño", "Malicia"],
+        ["TENAZ", "Constante", "Inconstante", "Débil", "Indeciso"],
+        ["PRUDENTE", "Cauto", "Imprudente", "Temerario", "Impulsivo"],
+        ["ELOCUENTE", "Expresivo", "Callado", "Torpe", "Lacónico"]
+      ];
+      const antPairs = [
+        ["ABUNDANTE", "Escaso", "Numeroso", "Excesivo", "Suficiente"],
+        ["VALIENTE", "Cobarde", "Audaz", "Intrépido", "Decidido"],
+        ["SERENO", "Agitado", "Tranquilo", "Calmado", "Pacífico"],
+        ["HUMILDE", "Soberbio", "Sencillo", "Modesto", "Respetuoso"],
+        ["LOCUAZ", "Callado", "Hablador", "Comunicativo", "Expresivo"],
+        ["EXPLÍCITO", "Implícito", "Claro", "Directo", "Evidente"],
+        ["ECUÁNIME", "Parcial", "Imparcial", "Justo", "Equitativo"],
+        ["CONTUMAZ", "Dócil", "Persistente", "Obstinado", "Tenaz"],
+        ["EFÍMERO", "Duradero", "Pasajero", "Breve", "Momentáneo"],
+        ["OPTIMISTA", "Pesimista", "Positivo", "Alegre", "Entusiasta"],
+        ["ORDENADO", "Caótico", "Pulcro", "Organizado", "Metódico"],
+        ["ALTRUISTA", "Egoísta", "Solidario", "Generoso", "Bondadoso"],
+        ["LÍCITO", "Ilegal", "Legal", "Permitido", "Correcto"],
+        ["UNÁNIME", "Dividido", "Consensuado", "Total", "Acordado"],
+        ["DISCRETO", "Indiscreto", "Reservado", "Prudente", "Cauto"],
+        ["VIGOROSO", "Débil", "Fuerte", "Enérgico", "Robusto"],
+        ["AUMENTAR", "Disminuir", "Incrementar", "Elevar", "Crecer"],
+        ["CENSURAR", "Aprobar", "Criticar", "Reprochar", "Condenar"],
+        ["FRÁGIL", "Resistente", "Delicado", "Quebradizo", "Débil"],
+        ["RIGUROSO", "Flexible", "Estricto", "Severo", "Exacto"]
+      ];
+      const analogias = [
+        ["LIBRO : LEER ::", "Lápiz : escribir", "Mesa : dormir", "Zapato : comer", "Ventana : correr", "Relación objeto - función principal."],
+        ["MÉDICO : HOSPITAL ::", "Profesor : escuela", "Agricultor : avión", "Cocinero : biblioteca", "Alumno : farmacia", "Relación agente - lugar de trabajo."],
+        ["PÁGINA : LIBRO ::", "Rueda : automóvil", "Motor : gasolina", "Árbol : bosque", "Casa : ciudad", "Relación parte - todo."],
+        ["MARTILLO : CLAVO ::", "Tijera : papel", "Libro : lápiz", "Mesa : silla", "Puerta : ventana", "Relación herramienta - objeto sobre el que actúa."],
+        ["SEMILLA : ÁRBOL ::", "Huevo : ave", "Agua : vaso", "Libro : página", "Casa : puerta", "Relación origen - ser desarrollado."],
+        ["PIEL : CUERPO ::", "Corteza : árbol", "Hoja : bosque", "Agua : río", "Techo : casa", "Relación cubierta protectora externa - organismo."],
+        ["SOLDADO : EJÉRCITO ::", "Jugador : equipo", "Médico : enfermedad", "Profesor : examen", "Libro : biblioteca", "Relación elemento - conjunto."],
+        ["PULMÓN : RESPIRACIÓN ::", "Corazón : circulación", "Estómago : pensamiento", "Cerebro : digestión", "Ojo : audición", "Relación órgano - función."],
+        ["JUEZ : SENTENCIA ::", "Médico : diagnóstico", "Alumno : escuela", "Libro : lectura", "Agricultor : campo", "Relación autoridad - dictamen."],
+        ["BRÚJULA : ORIENTACIÓN ::", "Termómetro : temperatura", "Reloj : distancia", "Balanza : tiempo", "Microscopio : peso", "Relación instrumento - magnitud medida."],
+        ["PREGUNTA : RESPUESTA ::", "Problema : solución", "Camino : automóvil", "Libro : biblioteca", "Médico : hospital", "Relación planteamiento - resolución."],
+        ["POLICÍA : SEGURIDAD ::", "Bombero : rescate", "Pintor : ruido", "Escritor : enfermedad", "Chofer : librería", "Relación servidor público - función esencial."]
+      ];
+      const ortografiaBase = [
+        ["Seleccione la palabra correctamente escrita:", "Decisión", "Desición", "Decición", "Desisión", "Se escribe con 'c' y 's': decisión."],
+        ["Seleccione la palabra correctamente escrita:", "Excepción", "Escepción", "Exepción", "Escepsión", "La forma correcta es excepción."],
+        ["Seleccione la oración con uso correcto de la tilde:", "Él llegó temprano a la formación.", "El llego temprano a la formacion.", "Él llego temprano a la formación.", "El llegó temprano a la formacion.", "'Él' (pronombre), 'llegó' (aguda terminada en vocal) y 'formación' (aguda terminada en n) llevan tilde."],
+        ["¿Cuál de las siguientes palabras es esdrújula?", "Público", "Camino", "Ciudad", "Reloj", "Las esdrújulas llevan la sílaba tónica en la antepenúltima sílaba y siempre se tildan."],
+        ["¿Cuál de las siguientes palabras es aguda y lleva tilde?", "Nación", "Árbol", "Lápiz", "Casa", "Las palabras agudas llevan tilde cuando terminan en n, s o vocal."],
+        ["En 'El policía cumplió con su deber', el sujeto es:", "El policía", "cumplió", "con su deber", "deber", "El sujeto es quien realiza la acción del verbo."],
+        ["¿Qué signo de puntuación se usa para separar elementos de una enumeración?", "Coma", "Punto y aparte", "Dos puntos", "Comillas", "La coma separa elementos dentro de una misma enumeración."],
+        ["Seleccione la palabra homófona correcta: '___ que llegar puntuales al pase de lista'.", "Hay", "Ahí", "Ay", "Ahy", "'Hay' proviene del verbo haber."]
+      ];
+
+      for (const [w, ok, d1, d2, d3] of sinPairs) {
+        bank.push(makeMcq(lenguaTopic, `Seleccione el sinónimo de: ${w}`, ok, [d1, d2, d3], `"${ok}" guarda relación de sinonimia con "${w}".`, rng));
+      }
+      for (const [w, ok, d1, d2, d3] of antPairs) {
+        bank.push(makeMcq(lenguaTopic, `Seleccione el antónimo de: ${w}`, ok, [d1, d2, d3], `"${ok}" expresa el significado opuesto a "${w}".`, rng));
+      }
+      for (const [p, ok, d1, d2, d3, exp] of analogias) {
+        bank.push(makeMcq(lenguaTopic, p, ok, [d1, d2, d3], exp, rng));
+      }
+      for (const [p, ok, d1, d2, d3, exp] of ortografiaBase) {
+        bank.push(makeMcq(lenguaTopic, p, ok, [d1, d2, d3], exp, rng));
+      }
+      for (let i = 0; bank.filter(q => q.topic === lenguaTopic).length < 170; i++) {
+        const mode = i % 3;
+        if (mode === 0) {
+          const [w, ok, d1, d2, d3] = sinPairs[i % sinPairs.length];
+          const contextos = [
+            `En el informe institucional se destacó su actitud ${w.toLowerCase()}. ¿Qué palabra reemplaza mejor a "${w}"?`,
+            `Durante la evaluación, el desempeño del postulante fue ${w.toLowerCase()}. El sinónimo adecuado es:`,
+            `El jefe de unidad solicitó un reporte ${w.toLowerCase()}. ¿Cuál término mantiene el sentido?`
+          ];
+          bank.push(makeMcq(lenguaTopic, contextos[i % contextos.length], ok, [d1, d2, d3], `Por contexto léxico, "${ok}" es sinónimo de "${w}".`, rng));
+        } else if (mode === 1) {
+          const [w, ok, d1, d2, d3] = antPairs[i % antPairs.length];
+          const contextos = [
+            `Si en un texto se describe una acción como "${w.toLowerCase()}", ¿cuál es su opuesto exacto?`,
+            `En la oración: "La respuesta fue ${w.toLowerCase()}", el antónimo de la palabra destacada es:`
+          ];
+          bank.push(makeMcq(lenguaTopic, contextos[i % contextos.length], ok, [d1, d2, d3], `El antónimo directo de "${w}" es "${ok}".`, rng));
+        } else {
+          const conectores = [
+            ["Estudió con disciplina durante meses; ___, obtuvo un excelente puntaje.", "por consiguiente", "sin embargo", "aunque", "no obstante", "La relación es de causa-efecto, por eso corresponde 'por consiguiente'."],
+            ["Llegó temprano al recinto; ___, había olvidado su documento de identidad.", "sin embargo", "por lo tanto", "en consecuencia", "es decir", "Existe una oposición o contraste entre ambas ideas."],
+            ["El patrullaje preventivo reduce el delito; ___, fortalece la confianza ciudadana.", "además", "pero", "en cambio", "aunque", "El conector 'además' añade información complementaria."]
+          ];
+          const [pr, ok, d1, d2, d3, exp] = conectores[i % conectores.length];
+          bank.push(makeMcq(lenguaTopic, `Complete la oración con el conector adecuado: "${pr}"`, ok, [d1, d2, d3], exp, rng));
+        }
+      }
+
+      // B. ESTUDIOS SOCIALES, HISTORIA Y REALIDAD NACIONAL (170 preguntas)
+      const socialesTopic = TOPICS[2];
+      const socialesCore = [
+        ["¿Cuál es la capital constitucional de la República del Ecuador?", "Quito", "Guayaquil", "Cuenca", "Portoviejo", "Quito es la capital constitucional del Ecuador."],
+        ["¿Cuántas provincias tiene actualmente el Ecuador?", "24", "22", "25", "20", "Ecuador se divide administrativamente en 24 provincias."],
+        ["¿En qué año se proclamó la independencia de Quito (Primer Grito de Independencia)?", "1809", "1820", "1822", "1830", "El Primer Grito de Independencia ocurrió el 10 de agosto de 1809."],
+        ["¿En qué batalla se selló la independencia del territorio que hoy es Ecuador?", "Batalla de Pichincha", "Batalla de Tarqui", "Batalla de Ayacucho", "Batalla de Boyacá", "La Batalla de Pichincha tuvo lugar el 24 de mayo de 1822."],
+        ["¿En qué año se constituyó Ecuador como república independiente?", "1830", "1822", "1824", "1835", "La primera Asamblea Constituyente se reunió en Riobamba en 1830."],
+        ["¿Cuántas funciones del Estado establece la Constitución del Ecuador de 2008?", "5", "3", "4", "6", "Ejecutiva, Legislativa, Judicial, Electoral y de Transparencia y Control Social."],
+        ["¿Qué función del Estado ecuatoriano se encarga de elaborar y aprobar las leyes?", "Función Legislativa", "Función Ejecutiva", "Función Judicial", "Función Electoral", "La Asamblea Nacional ejerce la Función Legislativa."],
+        ["¿Quién ejerce la máxima autoridad de la Función Ejecutiva en Ecuador?", "Presidente de la República", "Presidente de la Asamblea", "Fiscal General del Estado", "Contralor General", "El Presidente de la República es jefe de Estado y de Gobierno."],
+        ["¿Cuál es el nombre oficial de la actual moneda de curso legal en Ecuador?", "Dólar estadounidense", "Sucre", "Peso ecuatoriano", "Euro", "Desde el año 2000 circula el dólar estadounidense."],
+        ["¿En qué región natural del Ecuador se encuentran las islas Galápagos?", "Región Insular", "Región Litoral", "Región Interandina", "Región Amazónica", "El archipiélago de Galápagos constituye la Región Insular."],
+        ["¿Cuál es el río más largo de la costa ecuatoriana?", "Río Guayas", "Río Esmeraldas", "Río Napo", "Río Chone", "La cuenca del río Guayas es la más extensa de la costa."],
+        ["¿Qué fecha se celebra la Independencia de Guayaquil?", "9 de octubre", "10 de agosto", "24 de mayo", "3 de noviembre", "Guayaquil proclamó su independencia el 9 de octubre de 1820."],
+        ["¿Qué fecha se celebra la Independencia de Cuenca?", "3 de noviembre", "9 de octubre", "10 de agosto", "24 de mayo", "Cuenca se independizó el 3 de noviembre de 1820."],
+        ["¿En qué artículo se establece que Ecuador es un Estado constitucional de derechos y justicia?", "Artículo 1 de la Constitución", "Artículo 100", "Artículo 240", "Artículo 390", "El Art. 1 define al Ecuador como un Estado constitucional de derechos y justicia."],
+        ["¿Qué institución tiene la misión constitucional de atender la seguridad ciudadana y el orden público?", "Policía Nacional", "Fuerzas Armadas", "Aduana del Ecuador", "Registro Civil", "Según la Constitución, la Policía Nacional protege los derechos, libertades y garantías de los ciudadanos."],
+        ["¿Cuál es el puerto marítimo principal del Ecuador?", "Guayaquil", "Manta", "Esmeraldas", "Puerto Bolívar", "Guayaquil concentra la mayor actividad portuaria comercial del país."],
+        ["¿En qué provincia se encuentra la ciudad de Chone?", "Manabí", "Guayas", "Los Ríos", "Esmeraldas", "Chone pertenece a la provincia de Manabí."],
+        ["¿Quién fue el líder de la Revolución Liberal en Ecuador en 1895?", "Eloy Alfaro", "Gabriel García Moreno", "Vicente Rocafuerte", "Juan José Flores", "Eloy Alfaro encabezó la Revolución Liberal de 1895."],
+        ["¿Qué derecho fundamental garantiza el debido proceso en Ecuador?", "Derecho a la defensa y presunción de inocencia", "Trabajo forzoso", "Prisión sin juicio", "Censura previa", "Toda persona se presume inocente mientras no se declare su responsabilidad mediante sentencia ejecutoriada."],
+        ["¿Cuál es el volcán activo más alto del Ecuador?", "Cotopaxi", "Chimborazo", "Tungurahua", "Sangay", "El Cotopaxi (5897 m) es el volcán activo más alto del Ecuador; el Chimborazo es la elevación más alta."]
+      ];
+      for (const [p, ok, d1, d2, d3, exp] of socialesCore) {
+        bank.push(makeMcq(socialesTopic, p, ok, [d1, d2, d3], exp, rng));
+      }
+      const provinciasCapitales = [
+        ["Pichincha", "Quito"], ["Guayas", "Guayaquil"], ["Azuay", "Cuenca"], ["Manabí", "Portoviejo"],
+        ["El Oro", "Machala"], ["Esmeraldas", "Esmeraldas"], ["Loja", "Loja"], ["Tungurahua", "Ambato"],
+        ["Chimborazo", "Riobamba"], ["Imbabura", "Ibarra"], ["Cotopaxi", "Latacunga"], ["Los Ríos", "Babahoyo"],
+        ["Santa Elena", "Santa Elena"], ["Santo Domingo de los Tsáchilas", "Santo Domingo"],
+        ["Carchi", "Tulcán"], ["Bolívar", "Guaranda"], ["Cañar", "Azogues"], ["Morona Santiago", "Macas"],
+        ["Napo", "Tena"], ["Pastaza", "Puyo"], ["Orellana", "Puerto Francisco de Orellana"],
+        ["Sucumbíos", "Nueva Loja"], ["Zamora Chinchipe", "Zamora"], ["Galápagos", "Puerto Baquerizo Moreno"]
+      ];
+      const allCaps = provinciasCapitales.map(x => x[1]);
+      for (let i = 0; i < provinciasCapitales.length; i++) {
+        const [prov, cap] = provinciasCapitales[i];
+        const dist = shuffleWithRng(allCaps.filter(c => c !== cap), rng).slice(0, 3);
+        bank.push(makeMcq(socialesTopic, `¿Cuál es la capital de la provincia de ${prov}?`, cap, dist, `La capital provincial de ${prov} es ${cap}.`, rng));
+      }
+      for (let i = 0; bank.filter(q => q.topic === socialesTopic).length < 170; i++) {
+        const [prov, cap] = provinciasCapitales[i % provinciasCapitales.length];
+        if (i % 2 === 0) {
+          const allProvs = provinciasCapitales.map(x => x[0]).filter(x => x !== prov);
+          const dist = shuffleWithRng(allProvs, rng).slice(0, 3);
+          bank.push(makeMcq(socialesTopic, `La ciudad de ${cap} es la capital de la provincia de:`, prov, dist, `${cap} corresponde a la provincia de ${prov}.`, rng));
+        } else {
+          const [p, ok, d1, d2, d3, exp] = socialesCore[i % socialesCore.length];
+          bank.push(makeMcq(socialesTopic, `[Actualidad y Civismo #${i + 1}] ${p}`, ok, [d1, d2, d3], exp, rng));
+        }
+      }
+
+      // C. FÍSICA / CIENCIAS (160 preguntas)
+      const fisicaTopic = TOPICS[3];
+      for (let i = 0; i < 160; i++) {
+        const tipo = i % 5;
+        if (tipo === 0) {
+          const v = 5 + (i % 20) * 2;
+          const t = 2 + (i % 8);
+          const d = v * t;
+          bank.push(makeMcq(fisicaTopic, `Un móvil se desplaza en MRU con rapidez constante de ${v} m/s durante ${t} s. ¿Qué distancia recorre?`, `${d} m`, [`${d + v} m`, `${d - t} m`, `${v + t} m`], `En MRU, d = v × t = ${v} × ${t} = ${d} m.`, rng));
+        } else if (tipo === 1) {
+          const m = 2 + (i % 15);
+          const a = 2 + (i % 6);
+          const F = m * a;
+          bank.push(makeMcq(fisicaTopic, `Según la segunda ley de Newton, ¿qué fuerza neta se requiere para acelerar una masa de ${m} kg a razón de ${a} m/s²?`, `${F} N`, [`${F + m} N`, `${m + a} N`, `${Math.max(1, F - a)} N`], `F = m × a = ${m} × ${a} = ${F} N.`, rng));
+        } else if (tipo === 2) {
+          const m = 10 + (i % 20) * 5;
+          const P = m * 10;
+          bank.push(makeMcq(fisicaTopic, `Usando g = 10 m/s², ¿cuál es el peso de un cuerpo de ${m} kg?`, `${P} N`, [`${m} N`, `${P / 2} N`, `${P + 50} N`], `El peso es P = m × g = ${m} × 10 = ${P} N.`, rng));
+        } else if (tipo === 3) {
+          const k = [36, 54, 72, 90, 108, 126, 144][i % 7];
+          const ms = k / 3.6;
+          bank.push(makeMcq(fisicaTopic, `Convierta ${k} km/h a m/s:`, `${ms} m/s`, [`${ms + 5} m/s`, `${ms * 2} m/s`, `${Math.max(1, ms - 4)} m/s`], `Para convertir km/h a m/s se divide entre 3.6: ${k} / 3.6 = ${ms} m/s.`, rng));
+        } else {
+          const conceptos = [
+            ["¿Cuál es la unidad de fuerza en el Sistema Internacional (SI)?", "Newton (N)", "Joule (J)", "Watt (W)", "Pascal (Pa)", "La fuerza se mide en newtons (N)."],
+            ["¿Cuál es la unidad de trabajo y energía en el SI?", "Joule (J)", "Newton (N)", "Amperio (A)", "Voltio (V)", "El trabajo y la energía se expresan en joules (J)."],
+            ["¿Qué magnitud es de tipo vectorial?", "Velocidad", "Masa", "Temperatura", "Tiempo", "La velocidad tiene módulo, dirección y sentido."],
+            ["La Primera Ley de Newton también se conoce como:", "Ley de inercia", "Ley de acción y reacción", "Ley de gravitación", "Ley de Ohm", "Un cuerpo mantiene su estado de reposo o MRU si la fuerza neta es cero."],
+            ["¿Cuál es la fórmula de la energía cinética?", "Ec = ½ m v²", "Ec = m g h", "Ec = F × d", "Ec = m × a", "La energía cinética depende de la masa y del cuadrado de la rapidez."]
+          ];
+          const [pr, ok, d1, d2, d3, exp] = conceptos[i % conceptos.length];
+          bank.push(makeMcq(fisicaTopic, pr, ok, [d1, d2, d3], exp, rng));
+        }
+      }
+
+      // D. INGLÉS BÁSICO (160 preguntas)
+      const inglesTopic = TOPICS[4];
+      const inglesItems = [
+        ["Choose the correct form of 'to be': She ___ a police officer.", "is", "are", "am", "be", "Con 'she' se utiliza 'is'."],
+        ["Choose the correct form of 'to be': They ___ ready for the test.", "are", "is", "am", "was", "Con 'they' se utiliza 'are'."],
+        ["What is the plural of 'child'?", "children", "childs", "childes", "childrens", "'Child' tiene plural irregular: children."],
+        ["Select the simple past of 'go': Yesterday I ___ to the academy.", "went", "goed", "gone", "going", "El pasado simple de 'go' es 'went'."],
+        ["Select the correct translation of 'Good morning':", "Buenos días", "Buenas tardes", "Buenas noches", "Hasta luego", "'Good morning' significa buenos días."],
+        ["Choose the correct auxiliary: ___ you speak English?", "Do", "Does", "Is", "Are", "Con 'you' en presente simple se usa 'Do'."],
+        ["Choose the correct auxiliary: ___ he live in Quito?", "Does", "Do", "Is", "Are", "Con 'he/she/it' en presente simple se usa 'Does'."],
+        ["What is the opposite of 'fast'?", "slow", "quick", "big", "high", "Lo opuesto de 'fast' (rápido) es 'slow' (lento)."],
+        ["What is the opposite of 'strong'?", "weak", "tall", "happy", "new", "Lo opuesto de 'strong' (fuerte) es 'weak' (débil)."],
+        ["Complete: We have a meeting ___ Monday.", "on", "in", "at", "to", "Se usa 'on' para los días de la semana."],
+        ["Complete: The exam starts ___ 8:00 a.m.", "at", "on", "in", "for", "Se usa 'at' para horas exactas."],
+        ["Complete: My birthday is ___ December.", "in", "on", "at", "by", "Se usa 'in' para meses y años."],
+        ["What does 'safe' mean in Spanish?", "Seguro", "Peligroso", "Rápido", "Difícil", "'Safe' significa seguro."],
+        ["What does 'rules' mean in Spanish?", "Reglas", "Juegos", "Libros", "Amigos", "'Rules' significa reglas o normas."],
+        ["Choose the possessive adjective: This is ___ book (de ella).", "her", "his", "my", "our", "'Her' corresponde a 'de ella'."],
+        ["Select the correct sentence:", "He works every day.", "He work every day.", "He working every day.", "He to work every day.", "En tercera persona singular se agrega -s al verbo: works."]
+      ];
+      for (let i = 0; i < 160; i++) {
+        const [pr, ok, d1, d2, d3, exp] = inglesItems[i % inglesItems.length];
+        bank.push(makeMcq(inglesTopic, pr, ok, [d1, d2, d3], exp, rng));
+      }
+
+      // E. MATEMÁTICA Y RAZONAMIENTO NUMÉRICO (170 preguntas)
+      const mateTopic = TOPICS[0];
+      for (let i = 0; i < 170; i++) {
+        const tipo = i % 5;
+        if (tipo === 0) {
+          const pct = [10, 15, 20, 25, 30, 40, 50][i % 7];
+          const base = 100 + (i % 15) * 40;
+          const res = (pct * base) / 100;
+          bank.push(makeMcq(mateTopic, `¿Cuál es el ${pct}% de ${base}?`, `${res}`, [`${res + 10}`, `${Math.max(1, res - 5)}`, `${res * 2}`], `${pct}% de ${base} = (${pct} × ${base}) / 100 = ${res}.`, rng));
+        } else if (tipo === 1) {
+          const a = 2 + (i % 5);
+          const x = 3 + (i % 12);
+          const b = 4 + (i % 9);
+          const c = a * x + b;
+          bank.push(makeMcq(mateTopic, `Resuelva la ecuación: ${a}x + ${b} = ${c}. ¿Cuál es el valor de x?`, `${x}`, [`${x + 1}`, `${x - 1}`, `${x + 2}`], `${a}x = ${c} - ${b} = ${c - b} ⇒ x = ${c - b}/${a} = ${x}.`, rng));
+        } else if (tipo === 2) {
+          const cant1 = 2 + (i % 5);
+          const precioUnit = 3 + (i % 8);
+          const costo1 = cant1 * precioUnit;
+          const cant2 = cant1 + 3 + (i % 4);
+          const costo2 = cant2 * precioUnit;
+          bank.push(makeMcq(mateTopic, `Si ${cant1} cuadernos cuestan $${costo1}, ¿cuánto costarán ${cant2} cuadernos al mismo precio?`, `$${costo2}`, [`$${costo2 + precioUnit}`, `$${costo2 - precioUnit}`, `$${costo2 + 5}`], `Precio unitario = ${costo1}/${cant1} = $${precioUnit}. Para ${cant2}: ${cant2} × ${precioUnit} = $${costo2}.`, rng));
+        } else if (tipo === 3) {
+          const l = 5 + (i % 15);
+          const w = 3 + (i % 10);
+          const area = l * w;
+          bank.push(makeMcq(mateTopic, `Un terreno rectangular mide ${l} m de largo y ${w} m de ancho. ¿Cuál es su área?`, `${area} m²`, [`${2 * (l + w)} m²`, `${area + l} m²`, `${Math.max(1, area - w)} m²`], `Área = largo × ancho = ${l} × ${w} = ${area} m².`, rng));
+        } else {
+          const n = 3 + (i % 4);
+          let fact = 1;
+          for (let k = 2; k <= n; k++) fact *= k;
+          bank.push(makeMcq(mateTopic, `¿De cuántas formas distintas pueden ordenarse en fila ${n} postulantes?`, `${fact}`, [`${n * n}`, `${fact + n}`, `${Math.max(1, fact - n)}`], `El número de permutaciones de ${n} elementos es ${n}! = ${fact}.`, rng));
+        }
+      }
+
+      // F. RAZONAMIENTO LÓGICO Y PSICOMÉTRICO (170 preguntas)
+      const logicoTopic = TOPICS[5];
+      for (let i = 0; i < 170; i++) {
+        const tipo = i % 4;
+        if (tipo === 0) {
+          const start = 2 + (i % 15);
+          const step = 3 + (i % 9);
+          const seq = [start, start + step, start + 2 * step, start + 3 * step];
+          const next = start + 4 * step;
+          bank.push(makeMcq(logicoTopic, `¿Qué número continúa en la sucesión? ${seq.join(", ")}, ?`, `${next}`, [`${next + step}`, `${next - 1}`, `${next + 2}`], `Es una progresión aritmética con diferencia constante +${step}.`, rng));
+        } else if (tipo === 1) {
+          const start = 1 + (i % 5);
+          const r = 2 + (i % 2);
+          const seq = [start, start * r, start * r * r, start * r * r * r];
+          const next = start * Math.pow(r, 4);
+          bank.push(makeMcq(logicoTopic, `Halle el término que sigue: ${seq.join(", ")}, ?`, `${next}`, [`${next + r}`, `${next - start}`, `${next * r}`], `Cada término se obtiene multiplicando el anterior por ${r}.`, rng));
+        } else if (tipo === 2) {
+          const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+          const startIdx = i % 10;
+          const step = 2;
+          const seq = [alpha[startIdx], alpha[startIdx + step], alpha[startIdx + 2 * step], alpha[startIdx + 3 * step]];
+          const next = alpha[startIdx + 4 * step];
+          bank.push(makeMcq(logicoTopic, `¿Qué letra continúa la serie? ${seq.join(", ")}, ?`, next, [alpha[startIdx + 4 * step + 1], alpha[startIdx + 4 * step - 1], alpha[startIdx + 4 * step + 2]], `Se avanza de ${step} en ${step} posiciones en el alfabeto.`, rng));
+        } else {
+          const logItems = [
+            ["Si todos los cadetes son disciplinados y Carlos es cadete, entonces:", "Carlos es disciplinado", "Carlos no es disciplinado", "Todos los disciplinados son cadetes", "No se puede concluir", "Por silogismo deductivo, Carlos pertenece al conjunto de los disciplinados."],
+            ["Si A es mayor que B, y B es mayor que C, entonces:", "A es mayor que C", "C es mayor que A", "A es igual a C", "B es mayor que A", "Propiedad transitiva de la desigualdad: A > B > C ⇒ A > C."],
+            ["Un reloj marca las 3:00. ¿Qué ángulo forman las manecillas?", "90°", "60°", "120°", "180°", "A las 3:00 la hora y el minutero forman un ángulo recto (90°)."]
+          ];
+          const [pr, ok, d1, d2, d3, exp] = logItems[i % logItems.length];
+          bank.push(makeMcq(logicoTopic, pr, ok, [d1, d2, d3], exp, rng));
+        }
+      }
+
+      return bank.slice(0, 1000).map((q, idx) => ({ ...q, bankId: idx + 1 }));
+    }
+
+    const FULL_1000_BANK = build1000QuestionBank();
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DE LA SESIÓN
+    // =========================================================================
+    let currentUser = null;
+    let validatedAccessCode = null;
+    let examQuestions = [];
+    let userAnswers = new Array(TOTAL_EXAM_QUESTIONS).fill(null);
+    let remainingSeconds = TOTAL_EXAM_SECONDS;
+    let timerInterval = null;
+    let isExamFinished = false;
+    let finishReason = "";
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom100Questions() {
+      const shuffled = shuffleArray(FULL_1000_BANK);
+      examQuestions = shuffled.slice(0, TOTAL_EXAM_QUESTIONS).map((q, i) => ({
+        ...q,
+        id: i + 1
+      }));
+      userAnswers = new Array(TOTAL_EXAM_QUESTIONS).fill(null);
+    }
+
+    function setPostExamButtonsEnabled(enabled) {
+      const ids = [
+        "btnNewAttempt",
+        "btnDownloadPdfTop",
+        "btnWhatsappTop",
+        "btnDownloadPdfSide",
+        "btnWhatsappSide",
+        "btnDownloadPdfPanel",
+        "btnWhatsappPanel",
+        "btnAiPanel",
+        "btnNewAttemptPanel",
+        "btnGeminiLive"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !enabled;
+      });
+      const hint = document.getElementById("lockHintText");
+      if (hint) {
+        hint.textContent = enabled
+          ? "✅ Examen finalizado. Ya puedes descargar el PDF, enviar por WhatsApp o iniciar un nuevo simulacro."
+          : "🔒 Los botones de PDF, WhatsApp y Nuevo Simulacro se activarán al finalizar el examen.";
+      }
+    }
+
+    // =========================================================================
+    // 4. ACCESO EN 2 PASOS: 1) CÓDIGO "CETAPRE2026" -> 2) NOMBRE OBLIGATORIO
+    // =========================================================================
+    document.getElementById("codeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const codeInput = document.getElementById("accessCode").value.trim();
+      const errorBox = document.getElementById("loginError");
+      const successBox = document.getElementById("loginSuccess");
+
+      if (codeInput === ACCESS_CODE) {
+        validatedAccessCode = codeInput;
+        errorBox.style.display = "none";
+        successBox.textContent = "✅ Código validado correctamente. Ahora ingresa tu nombre completo para comenzar.";
+        successBox.style.display = "block";
+        document.getElementById("codeForm").style.display = "none";
+        document.getElementById("nameForm").style.display = "block";
+        document.getElementById("studentName").focus();
+      } else {
+        successBox.style.display = "none";
+        errorBox.textContent = "⛔ Código de acceso no válido. Verifica tus credenciales de CETA Preuniversitario.";
+        errorBox.style.display = "block";
+      }
+    });
+
+    document.getElementById("nameForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("studentName").value.trim();
+      const errorBox = document.getElementById("loginError");
+
+      if (!nameInput || nameInput.length < 3) {
+        errorBox.textContent = "⚠️ Debes ingresar el nombre completo del estudiante de manera obligatoria.";
+        errorBox.style.display = "block";
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      if (validatedAccessCode !== ACCESS_CODE) {
+        resetLoginStep();
+        return;
+      }
+
+      currentUser = {
+        code: validatedAccessCode,
+        name: nameInput
+      };
+      errorBox.style.display = "none";
+      document.getElementById("loginSuccess").style.display = "none";
+      startExamSession();
+    });
+
+    function resetLoginStep() {
+      validatedAccessCode = null;
+      document.getElementById("accessCode").value = "";
+      document.getElementById("studentName").value = "";
+      document.getElementById("nameForm").style.display = "none";
+      document.getElementById("codeForm").style.display = "block";
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("loginSuccess").style.display = "none";
+    }
+
+    function startExamSession() {
+      isExamFinished = false;
+      finishReason = "";
+      remainingSeconds = TOTAL_EXAM_SECONDS;
+      clearInterval(timerInterval);
+      closeFinishCrudModal();
+
+      pickRandom100Questions();
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("examApp").style.display = "block";
+      document.getElementById("studentNameDisplay").textContent = currentUser.name;
+      document.getElementById("studentCodeDisplay").textContent = `Código: ${currentUser.code}`;
+      document.getElementById("bankInfoBadge").textContent = `Banco Activo: ${FULL_1000_BANK.length} preguntas`;
+
+      document.getElementById("lockedBanner").style.display = "none";
+      document.getElementById("resultsPanel").style.display = "none";
+      document.getElementById("btnFinishTop").disabled = false;
+      document.getElementById("btnFinishSide").disabled = false;
+      document.getElementById("btnFinishTop").textContent = "✅ Finalizar Examen";
+      document.getElementById("btnFinishSide").textContent = "✅ Finalizar y Calificar";
+      document.getElementById("timerBox").classList.remove("warning");
+
+      setPostExamButtonsEnabled(false);
+
+      renderQuestions();
+      updateProgressUI();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartNewAttempt() {
+      if (!isExamFinished) return;
+      startExamSession();
+    }
+
+    // =========================================================================
+    // 5. MODO OSCURO / CLARO
+    // =========================================================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+    }
+
+    // =========================================================================
+    // 6. TEMPORIZADOR DE 80 MINUTOS CON CALIFICACIÓN AUTOMÁTICA
+    // =========================================================================
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isExamFinished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerUI();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          remainingSeconds = 0;
+          updateTimerUI();
+          closeFinishCrudModal();
+          finishExam("Tiempo agotado (80:00 minutos cumplidos). Calificación automática ejecutada.");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = formatted;
+      const modalTime = document.getElementById("modalTimeLeft");
+      if (modalTime) modalTime.textContent = formatted;
+
+      if (remainingSeconds <= 300) {
+        document.getElementById("timerBox").classList.add("warning");
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERIZADO DE LAS 100 PREGUNTAS
+    // =========================================================================
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      examQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `question-card-${idx}`;
+
+        if (userAnswers[idx] !== null) {
+          card.classList.add("answered");
+        }
+        if (isExamFinished) {
+          card.classList.add(userAnswers[idx] === q.answer ? "correct-card" : "incorrect-card");
+        }
+
+        let optionsHTML = `<div class="options-grid">`;
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = userAnswers[idx] === optIdx;
+          let extraClasses = "";
+          if (isSelected) extraClasses += " selected";
+          if (isExamFinished) {
+            extraClasses += " locked";
+            if (optIdx === q.answer) {
+              extraClasses += " is-correct";
+            } else if (isSelected && optIdx !== q.answer) {
+              extraClasses += " is-wrong";
+            }
+          }
+
+          optionsHTML += `
+            <label class="option-label ${extraClasses}" onclick="selectOption(${idx}, ${optIdx})">
+              <input type="radio" name="q_${idx}" value="${optIdx}" ${isSelected ? "checked" : ""} ${isExamFinished ? "disabled" : ""} />
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+        optionsHTML += `</div>`;
+
+        let feedbackHTML = "";
+        if (isExamFinished) {
+          const statusIcon = userAnswers[idx] === q.answer
+            ? "✅ Correcta (+1 pt)"
+            : (userAnswers[idx] === null ? "⚪ Sin responder (0 pts)" : "❌ Incorrecta (0 pts)");
+          feedbackHTML = `
+            <div class="feedback-note">
+              <strong>${statusIcon} — Respuesta correcta: ${letters[q.answer]}) ${q.options[q.answer]}</strong><br/>
+              ${q.explanation}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Pregunta ${q.id} de 100 · (ID Banco #${q.bankId}) · 1 punto</span>
+            <span class="q-topic-badge">${q.topic}</span>
+          </div>
+          <div class="q-prompt">${q.prompt}</div>
+          ${optionsHTML}
+          ${feedbackHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIndex, optIndex) {
+      if (isExamFinished) return;
+      userAnswers[qIndex] = optIndex;
+      updateProgressUI();
+      renderQuestions();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      examQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        btn.textContent = q.id;
+        btn.title = `Ir a pregunta ${q.id} (${q.topic})`;
+
+        if (isExamFinished) {
+          btn.classList.add(userAnswers[idx] === q.answer ? "res-ok" : "res-bad");
+        } else if (userAnswers[idx] !== null) {
+          btn.classList.add("done");
+        }
+
+        btn.onclick = () => {
+          const target = document.getElementById(`question-card-${idx}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgressUI() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("progressBarFill").style.width = `${(answered / TOTAL_EXAM_QUESTIONS) * 100}%`;
+      renderNavGrid();
+    }
+
+    // =========================================================================
+    // 8. MODAL CRUD DE CONFIRMACIÓN Y CALIFICACIÓN SOBRE 100 PUNTOS
+    // =========================================================================
+    function openFinishCrudModal() {
+      if (isExamFinished) return;
+      const answered = userAnswers.filter(a => a !== null).length;
+      const pending = TOTAL_EXAM_QUESTIONS - answered;
+
+      document.getElementById("modalAnsweredCount").textContent = answered;
+      document.getElementById("modalPendingCount").textContent = pending;
+      document.getElementById("modalTimeLeft").textContent = document.getElementById("timerDisplay").textContent;
+
+      const msgEl = document.getElementById("crudModalMessage");
+      if (pending > 0) {
+        msgEl.textContent = `Aún tienes ${pending} pregunta(s) sin responder de 100. ¿Deseas confirmar y finalizar el examen de todos modos, o cancelar para continuar respondiendo?`;
+      } else {
+        msgEl.textContent = `¡Excelente! Has respondido las 100 preguntas. ¿Deseas confirmar y calificar tu examen ahora?`;
+      }
+
+      document.getElementById("finishCrudModal").classList.add("active");
+    }
+
+    function closeFinishCrudModal() {
+      document.getElementById("finishCrudModal").classList.remove("active");
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "finishCrudModal") {
+        closeFinishCrudModal();
+      }
+    }
+
+    function confirmFinishFromCrud() {
+      closeFinishCrudModal();
+      finishExam("Examen confirmado y enviado manualmente por el estudiante.");
+    }
+
+    // Cerrar modal con tecla Escape
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeFinishCrudModal();
+      }
+    });
+
+    function calculateResults() {
+      let totalScore = 0;
+      const topicStats = {};
+      TOPICS.forEach(t => {
+        topicStats[t] = { correct: 0, total: 0 };
+      });
+
+      examQuestions.forEach((q, idx) => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+        topicStats[q.topic].total++;
+        if (userAnswers[idx] === q.answer) {
+          totalScore++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      return {
+        totalScore,
+        percentage: ((totalScore / TOTAL_EXAM_QUESTIONS) * 100).toFixed(1),
+        topicStats
+      };
+    }
+
+    function finishExam(reason) {
+      if (isExamFinished) return;
+      isExamFinished = true;
+      finishReason = reason;
+      clearInterval(timerInterval);
+
+      document.getElementById("lockedBanner").style.display = "block";
+      document.getElementById("btnFinishTop").disabled = true;
+      document.getElementById("btnFinishSide").disabled = true;
+      document.getElementById("btnFinishTop").textContent = "🔒 Examen Finalizado";
+      document.getElementById("btnFinishSide").textContent = "🔒 Respuestas Bloqueadas";
+
+      setPostExamButtonsEnabled(true);
+
+      const results = calculateResults();
+      const resultsPanel = document.getElementById("resultsPanel");
+      resultsPanel.style.display = "block";
+      document.getElementById("resStudentName").textContent = `${currentUser.name} (${currentUser.code})`;
+      document.getElementById("resReasonText").textContent = `${reason} · Tiempo restante: ${document.getElementById("timerDisplay").textContent}`;
+      document.getElementById("resTotalScore").textContent = results.totalScore;
+      document.getElementById("resPercentage").textContent = `${results.percentage}% de efectividad (${results.totalScore} / 100 pts)`;
+
+      const breakdownContainer = document.getElementById("topicBreakdown");
+      breakdownContainer.innerHTML = "";
+      TOPICS.forEach((topic) => {
+        const st = results.topicStats[topic];
+        if (!st || st.total === 0) return;
+        const pct = ((st.correct / st.total) * 100).toFixed(0);
+        const div = document.createElement("div");
+        div.className = "topic-stat";
+        div.innerHTML = `
+          <h4>${topic}</h4>
+          <div class="stat-val">${st.correct} / ${st.total} <span style="font-size: 0.85rem; color: var(--text-muted);">(${pct}%)</span></div>
+        `;
+        breakdownContainer.appendChild(div);
+      });
+
+      renderQuestions();
+      renderNavGrid();
+      runAIAnalysis();
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // 9. ENVÍO DE RESULTADOS POR WHATSAPP (+593 98 846 8474)
+    // =========================================================================
+    function sendWhatsAppResults() {
+      if (!isExamFinished) return;
+      const results = calculateResults();
+      const fecha = new Date().toLocaleString("es-EC");
+      const tiempoRestante = document.getElementById("timerDisplay").textContent;
+
+      let desglose = "";
+      TOPICS.forEach(t => {
+        const st = results.topicStats[t];
+        if (st && st.total > 0) {
+          desglose += `• ${t}: ${st.correct}/${st.total}\n`;
+        }
+      });
+
+      const mensaje =
+        `*RESULTADO SIMULADOR POLICÍA NACIONAL — CETA PREUNIVERSITARIO*\n` +
+        `👤 *Estudiante:* ${currentUser.name}\n` +
+        `🔑 *Código:* ${currentUser.code}\n` +
+        `📅 *Fecha:* ${fecha}\n` +
+        `⏱️ *Tiempo restante:* ${tiempoRestante}\n` +
+        `🏆 *Calificación:* ${results.totalScore} / 100 puntos (${results.percentage}%)\n\n` +
+        `📊 *Desglose por áreas:*\n${desglose}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    // =========================================================================
+    // 10. ANÁLISIS DE IA INTEGRADA
+    // =========================================================================
+    async function runAIAnalysis() {
+      if (!isExamFinished) return;
+      const outputEl = document.getElementById("aiAnalysisOutput");
+      const results = calculateResults();
+      const apiKey = document.getElementById("geminiApiKey").value.trim();
+
+      outputEl.textContent = "⏳ Analizando desempeño académico y patrones de respuesta...";
+
+      const buildLocalDiagnostic = () => {
+        const entries = Object.entries(results.topicStats)
+          .filter(([, s]) => s.total > 0)
+          .map(([topic, s]) => ({
+            topic,
+            correct: s.correct,
+            total: s.total,
+            pct: Math.round((s.correct / s.total) * 100)
+          }))
+          .sort((a, b) => b.pct - a.pct);
+
+        const best = entries[0];
+        const weakest = entries[entries.length - 1];
+        const level = results.totalScore >= 85 ? "Sobresaliente (Excelente proyección)"
+                    : results.totalScore >= 70 ? "Satisfactorio (Buen dominio general)"
+                    : results.totalScore >= 50 ? "En proceso (Requiere refuerzo focalizado)"
+                    : "Inicial (Necesita nivelación intensiva)";
+
+        let plan = "";
+        entries.forEach(item => {
+          if (item.pct < 70) {
+            plan += `• ${item.topic}: ${item.correct}/${item.total} (${item.pct}%). Reforzar teoría base y resolver 20 ejercicios cronometrados.\n`;
+          }
+        });
+        if (!plan) {
+          plan = "• Mantener el ritmo con simulacros cronometrados de 100 preguntas en 80 minutos.";
+        }
+
+        return `📊 DIAGNÓSTICO ACADÉMICO — ${currentUser.name}\n` +
+               `• Calificación Global: ${results.totalScore}/100 puntos (${results.percentage}%) — Nivel: ${level}.\n` +
+               `• Mayor Fortaleza: ${best.topic} (${best.correct}/${best.total} aciertos, ${best.pct}%).\n` +
+               `• Área Prioritaria de Mejora: ${weakest.topic} (${weakest.correct}/${weakest.total} aciertos, ${weakest.pct}%).\n\n` +
+               `🎯 PLAN DE ESTUDIO RECOMENDADO (CETA PREUNIVERSITARIO):\n${plan}`;
+      };
+
+      if (!apiKey) {
+        outputEl.textContent = buildLocalDiagnostic();
+        return;
+      }
+
+      try {
+        const promptText = `Actúa como tutor experto de CETA Preuniversitario para el ingreso a la Policía Nacional del Ecuador. Analiza los resultados del postulante ${currentUser.name}:
+Puntaje total: ${results.totalScore}/100 (${results.percentage}%).
+Desglose por temas:
+${Object.entries(results.topicStats).filter(([, s]) => s.total > 0).map(([t, s]) => `- ${t}: ${s.correct}/${s.total}`).join("\n")}
+Genera un análisis conciso, motivador y técnico en español con: 1) Valoración general, 2) Fortalezas detectadas y 3) Recomendaciones concretas de estudio.`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        });
+
+        if (!response.ok) throw new Error("Error en la respuesta de Gemini API");
+        const data = await response.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        outputEl.textContent = aiText ? aiText : buildLocalDiagnostic();
+      } catch (err) {
+        outputEl.textContent = buildLocalDiagnostic() + "\n\n(Nota: Se utilizó el motor de diagnóstico local al no poder conectar con la API externa).";
+      }
+    }
+
+    // =========================================================================
+    // 11. EXPORTACIÓN COMPLETA A PDF (jsPDF)
+    // =========================================================================
+    function generateFullPDF() {
+      if (!isExamFinished) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const results = calculateResults();
+      const letters = ["A", "B", "C", "D"];
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const maxLineWidth = pageWidth - margin * 2;
+      let y = 18;
+
+      const checkPageBreak = (neededHeight = 12) => {
+        if (y + neededHeight > pageHeight - 15) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      doc.setFillColor(153, 27, 27);
+      doc.rect(0, 0, pageWidth, 28, "F");
+      doc.setTextColor(250, 204, 21);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("CETA PREUNIVERSITARIO", margin, 12);
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(10);
+      doc.text("SIMULADOR POLICÍA NACIONAL DEL ECUADOR (100 PREGUNTAS / 100 PUNTOS)", margin, 20);
+
+      y = 36;
+      doc.setTextColor(20, 20, 20);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Estudiante: ${currentUser.name}`, margin, y);
+      doc.text(`Código: ${currentUser.code}`, pageWidth - margin - 55, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.text(`Fecha de emisión: ${new Date().toLocaleString("es-EC")}`, margin, y);
+      doc.text(`Estado: FINALIZADO Y CALIFICADO`, pageWidth - margin - 75, y);
+      y += 8;
+
+      doc.setDrawColor(180, 180, 180);
+      doc.setFillColor(245, 247, 250);
+      doc.roundedRect(margin, y, maxLineWidth, 20, 3, 3, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(`Calificación Total: ${results.totalScore} / 100 puntos (${results.percentage}%)`, margin + 5, y + 8);
+      doc.setFontSize(8.2);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Base de datos: 1000 reactivos | Tiempo reglamentario: 80 minutos`, margin + 5, y + 15);
+      y += 27;
+
+      const aiText = document.getElementById("aiAnalysisOutput").textContent;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("ANÁLISIS PEDAGÓGICO DE IA:", margin, y);
+      y += 5;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      const aiLines = doc.splitTextToSize(aiText, maxLineWidth);
+      aiLines.forEach(line => {
+        checkPageBreak(5);
+        doc.text(line, margin, y);
+        y += 4.3;
+      });
+      y += 5;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      checkPageBreak(10);
+      doc.text("DETALLE COMPLETO DE LAS 100 PREGUNTAS", margin, y);
+      y += 7;
+
+      examQuestions.forEach((q, idx) => {
+        checkPageBreak(26);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.2);
+        doc.setTextColor(153, 27, 27);
+        doc.text(`Pregunta ${q.id} [${q.topic}] (Banco #${q.bankId}) — 1 pt`, margin, y);
+        y += 4.5;
+
+        doc.setTextColor(25, 25, 25);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.8);
+
+        const qLines = doc.splitTextToSize(q.prompt, maxLineWidth);
+        qLines.forEach(ql => {
+          checkPageBreak(4.5);
+          doc.text(ql, margin, y);
+          y += 4.2;
+        });
+
+        q.options.forEach((opt, oIdx) => {
+          checkPageBreak(4.5);
+          const isUser = userAnswers[idx] === oIdx;
+          const isRight = q.answer === oIdx;
+          let prefix = `   ${letters[oIdx]}) ${opt}`;
+          if (isRight) prefix += "  [CORRECTA]";
+          if (isUser && !isRight) prefix += "  [TU RESPUESTA]";
+          if (isUser && isRight) prefix += "  [TU RESPUESTA - ACERTADA]";
+          doc.text(prefix, margin, y);
+          y += 4.1;
+        });
+
+        checkPageBreak(5);
+        doc.setFont("helvetica", "italic");
+        doc.setTextColor(80, 80, 80);
+        const expLines = doc.splitTextToSize(`Sustento: ${q.explanation}`, maxLineWidth);
+        expLines.forEach(el => {
+          checkPageBreak(4.2);
+          doc.text(el, margin + 3, y);
+          y += 4;
+        });
+        doc.setTextColor(25, 25, 25);
+        doc.setFont("helvetica", "normal");
+
+        y += 3.5;
+      });
+
+      const safeName = currentUser.name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, "_");
+      doc.save(`Simulador_Policia_Nacional_${safeName}_CETA.pdf`);
+    }
+  </script>
+</body>
+</html>
